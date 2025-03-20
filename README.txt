@@ -1,1 +1,1 @@
-This is Spring project using JAVA
+This is Spring project usnig JAVA
