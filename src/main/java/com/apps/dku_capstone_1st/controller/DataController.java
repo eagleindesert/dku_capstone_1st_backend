@@ -4,11 +4,13 @@ import com.apps.dku_capstone_1st.entity.Data;
 import com.apps.dku_capstone_1st.service.DataService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
 
+@Controller
 public class DataController {
     private final DataService dataService;
 

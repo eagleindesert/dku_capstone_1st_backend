@@ -18,7 +18,7 @@ public class FileUploadController {
     @Autowired
     private FileStorageService fileStorageService;
 
-    @GetMapping("/")
+    @GetMapping("/test1")
     public String showUploadForm() {
         return "upload";
     }
