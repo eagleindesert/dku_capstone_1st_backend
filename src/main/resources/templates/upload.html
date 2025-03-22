@@ -1,269 +1,270 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>APK 파일 업로더</title>
+  <head>
+    <meta charset="UTF-8" />
+    <title>파일 업로더</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 20px;
-            background-color: #f5f5f5;
-        }
-        
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        h1 {
-            text-align: center;
-            color: #333;
-        }
-        
-        .upload-area {
-            border: 2px dashed #ccc;
-            border-radius: 5px;
-            padding: 50px;
-            text-align: center;
-            margin: 20px 0;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-        
-        .upload-area:hover, .upload-area.dragover {
-            background-color: #f0f8ff;
-            border-color: #4a90e2;
-        }
-        
-        .upload-icon {
-            font-size: 48px;
-            color: #4a90e2;
-            margin-bottom: 10px;
-        }
-        
-        #file-input {
-            display: none;
-        }
-        
-        .uploaded-files {
-            margin-top: 20px;
-        }
-        
-        .file-item {
-            background-color: #f9f9f9;
-            border-radius: 5px;
-            padding: 10px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .file-name {
-            word-break: break-all;
-        }
-        
-        .alert {
-            padding: 15px;
-            margin-bottom: 20px;
-            border-radius: 5px;
-        }
-        
-        .alert-success {
-            background-color: #d4edda;
-            color: #155724;
-        }
-        
-        .alert-danger {
-            background-color: #f8d7da;
-            color: #721c24;
-        }
-        
-        .progress-container {
-            width: 100%;
-            margin-top: 20px;
-            display: none;
-        }
-        
-        .progress-bar {
-            height: 20px;
-            background-color: #4a90e2;
-            width: 0;
-            border-radius: 5px;
-            text-align: center;
-            color: white;
-            line-height: 20px;
-        }
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+      }
+
+      .upload-area {
+        border: 2px dashed #ccc;
+        border-radius: 5px;
+        padding: 50px;
+        text-align: center;
+        margin: 20px 0;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .upload-area:hover,
+      .upload-area.dragover {
+        background-color: #f0f8ff;
+        border-color: #4a90e2;
+      }
+
+      .upload-icon {
+        font-size: 48px;
+        color: #4a90e2;
+        margin-bottom: 10px;
+      }
+
+      #file-input {
+        display: none;
+      }
+
+      .uploaded-files {
+        margin-top: 20px;
+      }
+
+      .file-item {
+        background-color: #f9f9f9;
+        border-radius: 5px;
+        padding: 10px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .file-name {
+        word-break: break-all;
+      }
+
+      .alert {
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 5px;
+      }
+
+      .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+      }
+
+      .alert-danger {
+        background-color: #f8d7da;
+        color: #721c24;
+      }
+
+      .progress-container {
+        width: 100%;
+        margin-top: 20px;
+        display: none;
+      }
+
+      .progress-bar {
+        height: 20px;
+        background-color: #4a90e2;
+        width: 0;
+        border-radius: 5px;
+        text-align: center;
+        color: white;
+        line-height: 20px;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <div class="container">
-        <h1>APK 파일 업로더</h1>
-        
-        <div id="upload-area" class="upload-area">
-            <div class="upload-icon">📁</div>
-            <p>APK 파일을 여기에 드래그하거나 클릭하여 선택하세요</p>
-            <p><small>(.apk 파일만 허용됩니다)</small></p>
-            <input type="file" id="file-input" accept=".apk" />
-        </div>
-        
-        <div class="progress-container" id="progress-container">
-            <div class="progress-bar" id="progress-bar">0%</div>
-        </div>
-        
-        <div id="alert-container"></div>
-        
-        <div class="uploaded-files">
-            <h3>업로드된 파일:</h3>
-            <div id="file-list"></div>
-        </div>
+      <h1>파일 업로더</h1>
+
+      <div id="upload-area" class="upload-area">
+        <div class="upload-icon">📁</div>
+        <p>파일을 여기에 드래그하거나 클릭하여 선택하세요</p>
+        <!-- <p><small>(.apk 파일만 허용됩니다)</small></p> -->
+        <input type="file" id="file-input" />
+      </div>
+
+      <div class="progress-container" id="progress-container">
+        <div class="progress-bar" id="progress-bar">0%</div>
+      </div>
+
+      <div id="alert-container"></div>
+
+      <div class="uploaded-files">
+        <h3>업로드된 파일:</h3>
+        <div id="file-list"></div>
+      </div>
     </div>
 
     <script th:inline="javascript">
-        document.addEventListener('DOMContentLoaded', function() {
-            const uploadArea = document.getElementById('upload-area');
-            const fileInput = document.getElementById('file-input');
-            const fileList = document.getElementById('file-list');
-            const alertContainer = document.getElementById('alert-container');
-            const progressContainer = document.getElementById('progress-container');
-            const progressBar = document.getElementById('progress-bar');
-            
-            // 드래그 앤 드롭 이벤트 처리
-            uploadArea.addEventListener('dragover', function(e) {
-                e.preventDefault();
-                this.classList.add('dragover');
-            });
-            
-            uploadArea.addEventListener('dragleave', function() {
-                this.classList.remove('dragover');
-            });
-            
-            uploadArea.addEventListener('drop', function(e) {
-                e.preventDefault();
-                this.classList.remove('dragover');
-                
-                if (e.dataTransfer.files.length > 0) {
-                    handleFiles(e.dataTransfer.files);
-                }
-            });
-            
-            uploadArea.addEventListener('click', function() {
-                fileInput.click();
-            });
-            
-            fileInput.addEventListener('change', function() {
-                if (this.files.length > 0) {
-                    handleFiles(this.files);
-                }
-            });
-            
-            function handleFiles(files) {
-                for (let i = 0; i < files.length; i++) {
-                    const file = files[i];
-                    
-                    // APK 확장자 확인
-                    if (!file.name.toLowerCase().endsWith('.apk')) {
+      document.addEventListener("DOMContentLoaded", function () {
+        const uploadArea = document.getElementById("upload-area");
+        const fileInput = document.getElementById("file-input");
+        const fileList = document.getElementById("file-list");
+        const alertContainer = document.getElementById("alert-container");
+        const progressContainer = document.getElementById("progress-container");
+        const progressBar = document.getElementById("progress-bar");
+
+        // 드래그 앤 드롭 이벤트 처리
+        uploadArea.addEventListener("dragover", function (e) {
+          e.preventDefault();
+          this.classList.add("dragover");
+        });
+
+        uploadArea.addEventListener("dragleave", function () {
+          this.classList.remove("dragover");
+        });
+
+        uploadArea.addEventListener("drop", function (e) {
+          e.preventDefault();
+          this.classList.remove("dragover");
+
+          if (e.dataTransfer.files.length > 0) {
+            handleFiles(e.dataTransfer.files);
+          }
+        });
+
+        uploadArea.addEventListener("click", function () {
+          fileInput.click();
+        });
+
+        fileInput.addEventListener("change", function () {
+          if (this.files.length > 0) {
+            handleFiles(this.files);
+          }
+        });
+
+        function handleFiles(files) {
+          for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+
+            // APK 확장자 확인
+            /* if (!file.name.toLowerCase().endsWith('.apk')) {
                         showAlert('Error: 오직 APK 파일만 업로드할 수 있습니다.', 'danger');
                         continue;
-                    }
-                    
-                    uploadFile(file);
+                    } */
+
+            uploadFile(file);
+          }
+        }
+
+        function uploadFile(file) {
+          const formData = new FormData();
+          formData.append("file", file);
+
+          // AJAX 요청을 사용하여 파일 업로드
+          const xhr = new XMLHttpRequest();
+
+          // 업로드 진행률 표시
+          xhr.upload.addEventListener("progress", function (e) {
+            if (e.lengthComputable) {
+              progressContainer.style.display = "block";
+              const percentComplete = Math.round((e.loaded / e.total) * 100);
+              progressBar.style.width = percentComplete + "%";
+              progressBar.textContent = percentComplete + "%";
+            }
+          });
+
+          xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4) {
+              progressContainer.style.display = "none";
+
+              if (xhr.status === 200) {
+                const response = JSON.parse(xhr.responseText);
+                showAlert(response.message, "success");
+                addFileToList(file.name);
+              } else {
+                let errorMsg = "파일 업로드 중 오류가 발생했습니다.";
+                try {
+                  const response = JSON.parse(xhr.responseText);
+                  if (response.message) {
+                    errorMsg = response.message;
+                  }
+                } catch (e) {
+                  console.error("Response parsing error:", e);
                 }
+                showAlert("Error: " + errorMsg, "danger");
+              }
             }
-            
-            function uploadFile(file) {
-                const formData = new FormData();
-                formData.append('file', file);
-                
-                // AJAX 요청을 사용하여 파일 업로드
-                const xhr = new XMLHttpRequest();
-                
-                // 업로드 진행률 표시
-                xhr.upload.addEventListener('progress', function(e) {
-                    if (e.lengthComputable) {
-                        progressContainer.style.display = 'block';
-                        const percentComplete = Math.round((e.loaded / e.total) * 100);
-                        progressBar.style.width = percentComplete + '%';
-                        progressBar.textContent = percentComplete + '%';
-                    }
-                });
-                
-                xhr.onreadystatechange = function() {
-                    if (xhr.readyState === 4) {
-                        progressContainer.style.display = 'none';
-                        
-                        if (xhr.status === 200) {
-                            const response = JSON.parse(xhr.responseText);
-                            showAlert(response.message, 'success');
-                            addFileToList(file.name);
-                        } else {
-                            let errorMsg = '파일 업로드 중 오류가 발생했습니다.';
-                            try {
-                                const response = JSON.parse(xhr.responseText);
-                                if (response.message) {
-                                    errorMsg = response.message;
-                                }
-                            } catch(e) {
-                                console.error('Response parsing error:', e);
-                            }
-                            showAlert('Error: ' + errorMsg, 'danger');
-                        }
-                    }
-                };
-                
-                xhr.open('POST', '/upload', true);
-                xhr.send(formData);
-            }
-            
-            function showAlert(message, type) {
-                const alertDiv = document.createElement('div');
-                alertDiv.className = 'alert alert-' + type;
-                alertDiv.textContent = message;
-                
-                // 이전 알림 제거
-                while (alertContainer.firstChild) {
-                    alertContainer.removeChild(alertContainer.firstChild);
-                }
-                
-                // 새 알림 추가
-                alertContainer.appendChild(alertDiv);
-                
-                // 3초 후 알림 사라지게 하기
-                setTimeout(function() {
-                    alertDiv.style.opacity = '0';
-                    alertDiv.style.transition = 'opacity 0.5s';
-                    setTimeout(function() {
-                        if (alertContainer.contains(alertDiv)) {
-                            alertContainer.removeChild(alertDiv);
-                        }
-                    }, 500);
-                }, 3000);
-            }
-            
-            function addFileToList(fileName) {
-                const fileItem = document.createElement('div');
-                fileItem.className = 'file-item';
-                
-                const fileNameSpan = document.createElement('span');
-                fileNameSpan.className = 'file-name';
-                fileNameSpan.textContent = fileName;
-                
-                const timestamp = document.createElement('small');
-                timestamp.textContent = new Date().toLocaleString();
-                timestamp.style.marginLeft = '10px';
-                timestamp.style.color = '#666';
-                
-                fileItem.appendChild(fileNameSpan);
-                fileItem.appendChild(timestamp);
-                fileList.appendChild(fileItem);
-            }
-        });
+          };
+
+          xhr.open("POST", "/upload", true);
+          xhr.send(formData);
+        }
+
+        function showAlert(message, type) {
+          const alertDiv = document.createElement("div");
+          alertDiv.className = "alert alert-" + type;
+          alertDiv.textContent = message;
+
+          // 이전 알림 제거
+          while (alertContainer.firstChild) {
+            alertContainer.removeChild(alertContainer.firstChild);
+          }
+
+          // 새 알림 추가
+          alertContainer.appendChild(alertDiv);
+
+          // 3초 후 알림 사라지게 하기
+          setTimeout(function () {
+            alertDiv.style.opacity = "0";
+            alertDiv.style.transition = "opacity 0.5s";
+            setTimeout(function () {
+              if (alertContainer.contains(alertDiv)) {
+                alertContainer.removeChild(alertDiv);
+              }
+            }, 500);
+          }, 3000);
+        }
+
+        function addFileToList(fileName) {
+          const fileItem = document.createElement("div");
+          fileItem.className = "file-item";
+
+          const fileNameSpan = document.createElement("span");
+          fileNameSpan.className = "file-name";
+          fileNameSpan.textContent = fileName;
+
+          const timestamp = document.createElement("small");
+          timestamp.textContent = new Date().toLocaleString();
+          timestamp.style.marginLeft = "10px";
+          timestamp.style.color = "#666";
+
+          fileItem.appendChild(fileNameSpan);
+          fileItem.appendChild(timestamp);
+          fileList.appendChild(fileItem);
+        }
+      });
     </script>
-</body>
+  </body>
 </html>

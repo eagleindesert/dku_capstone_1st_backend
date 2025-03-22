@@ -33,13 +33,15 @@ public class FileStorageService {
     public String storeFile(MultipartFile file) {
         try {
             // 파일 확장자 체크
-            if (!file.getOriginalFilename().endsWith(".apk")) {
-                throw new RuntimeException("Only APK files are allowed");
-            }
+            /*
+             * if (!file.getOriginalFilename().endsWith(".apk")) {
+             * throw new RuntimeException("Only APK files are allowed");
+             * }
+             */
 
             // 파일명 충돌 방지를 위해 고유 이름 생성
             String fileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
-            
+
             // 파일 저장
             Path targetLocation = fileStoragePath.resolve(fileName);
             Files.copy(file.getInputStream(), targetLocation, StandardCopyOption.REPLACE_EXISTING);
