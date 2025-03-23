@@ -8,6 +8,7 @@ public class DkuCapstone1stApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(DkuCapstone1stApplication.class, args);
+		
 	}
 
 }
