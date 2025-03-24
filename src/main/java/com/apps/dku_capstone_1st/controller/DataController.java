@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
+@RequestMapping("/data")
 public class DataController {
     private final DataService dataService;
 
@@ -23,7 +24,7 @@ public class DataController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Data> getUserById(@PathVariable Long id) {
+    public ResponseEntity<Data> getUserById(@PathVariable("id") Long id) {
         Optional<Data> user = dataService.getUserById(id);
         return user.map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
@@ -36,7 +37,7 @@ public class DataController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Data> updateUser(@PathVariable Long id, @RequestBody Data userDetails) {
+    public ResponseEntity<Data> updateUser(@PathVariable("id") Long id, @RequestBody Data userDetails) {
         Optional<Data> optionalUser = dataService.getUserById(id);
         if (optionalUser.isPresent()) {
             Data existingUser = optionalUser.get();
@@ -49,7 +50,7 @@ public class DataController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteUser(@PathVariable("id") Long id) {
         Optional<Data> user = dataService.getUserById(id);
         if (user.isPresent()) {
             dataService.deleteUser(id);
