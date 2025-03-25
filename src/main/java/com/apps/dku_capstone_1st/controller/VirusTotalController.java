@@ -15,7 +15,7 @@ import java.io.IOException;
 @RequestMapping("/api/virustotal")
 public class VirusTotalController {
 
-    private final VirusTotalService virusTotalService;
+    private VirusTotalService virusTotalService;
 
     public VirusTotalController(VirusTotalService virusTotalService) {
         this.virusTotalService = virusTotalService;

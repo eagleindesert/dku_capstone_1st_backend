@@ -12,7 +12,7 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/data")
 public class DataController {
-    private final DataService dataService;
+    private DataService dataService;
 
     public DataController(DataService userService) {
         this.dataService = userService;

@@ -1,75 +1,87 @@
 package com.apps.dku_capstone_1st.controller;
 
-import com.apps.dku_capstone_1st.entity.VTApiReport;
-import com.apps.dku_capstone_1st.service.JsonService;
+import org.bson.Document;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import com.apps.dku_capstone_1st.service.JsonService;
+
+import java.util.HashMap;
 import java.util.List;
-import java.util.Optional;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/json")
 public class JsonController {
-    
-    private final JsonService jsonservice;
-    
-    public JsonController(JsonService jsonservice) {
-        this.jsonservice = jsonservice;
+
+    @Autowired
+    private JsonService documentService;
+
+    /**
+     * 컬렉션의 모든 문서를 조회합니다.
+     */
+    @GetMapping("/{collectionName}")
+    public ResponseEntity<List<Document>> getAllDocuments(
+            @PathVariable("collectionName") String collectionName) {
+        return ResponseEntity.ok(documentService.findAllDocuments(collectionName));
+    }
+
+    /**
+     * ID로 특정 문서를 조회합니다.
+     */
+    @GetMapping("/{collectionName}/{id}")
+    public ResponseEntity<?> getDocumentById(
+            @PathVariable("collectionName") String collectionName,
+            @PathVariable("id") String id) {
+        return documentService.findDocumentById(collectionName, id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    /**
+     * 필드 값으로 문서를 검색합니다.
+     */
+    @GetMapping("/{collectionName}/search")
+    public ResponseEntity<List<Document>> searchDocuments(
+            @PathVariable("collectionName") String collectionName,
+            @RequestParam("field") String field,
+            @RequestParam("value") String value) {
+        return ResponseEntity.ok(
+                documentService.findDocumentsByField(collectionName, field, value));
+    }
+
+    /**
+     * 페이지네이션을 적용하여 문서를 조회합니다.
+     */
+    @GetMapping("/{collectionName}/page")
+    public ResponseEntity<Map<String, Object>> getDocumentsWithPagination(
+            @PathVariable("collectionName") String collectionName,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        
+        List<Document> documents = documentService.findDocumentsWithPagination(
+                collectionName, page, size);
+        long totalItems = documentService.countDocuments(collectionName);
+        long totalPages = (long) Math.ceil((double) totalItems / size);
+        
+        Map<String, Object> response = new HashMap<>();
+        response.put("documents", documents);
+        response.put("currentPage", page);
+        response.put("totalItems", totalItems);
+        response.put("totalPages", totalPages);
+        
+        return ResponseEntity.ok(response);
     }
     
-    // 모든 사용자 조회
-    @GetMapping
-    public ResponseEntity<List<VTApiReport>> getAllUsers() {
-        List<VTApiReport> users = jsonservice.findAllUsers();
-        return new ResponseEntity<>(users, HttpStatus.OK);
-    }
-    
-    // ID로 사용자 조회
-    @GetMapping("/{id}")
-    public ResponseEntity<VTApiReport> getUserById(@PathVariable("id") String id) {
-        Optional<VTApiReport> user = jsonservice.findUserById(id);
-        return user.map(value -> new ResponseEntity<>(value, HttpStatus.OK))
-                .orElseGet(() -> new ResponseEntity<>(HttpStatus.NOT_FOUND));
-    }
-    
-    // 이름으로 사용자 조회
-    @GetMapping("/byName/{name}")
-    public ResponseEntity<List<VTApiReport>> getUsersByName(@PathVariable("name") String name) {
-        List<VTApiReport> users = jsonservice.findUsersByName(name);
-        return new ResponseEntity<>(users, HttpStatus.OK);
-    }
-    
-    // 사용자 저장
-    @PostMapping
-    public ResponseEntity<VTApiReport> createUser(@RequestBody VTApiReport vtApiReport) {
-        VTApiReport savedUser = jsonservice.saveUser(vtApiReport);
-        return new ResponseEntity<>(savedUser, HttpStatus.CREATED);
-    }
-    
-    // 사용자 정보 갱신
-    @PutMapping("/{id}")
-    public ResponseEntity<VTApiReport> updateUser(@PathVariable("id") String id, @RequestBody VTApiReport vtApiReport) {
-        Optional<VTApiReport> existingUser = jsonservice.findUserById(id);
-        if (existingUser.isPresent()) {
-            vtApiReport.setId(id);
-            VTApiReport updatedUser = jsonservice.saveUser(vtApiReport);
-            return new ResponseEntity<>(updatedUser, HttpStatus.OK);
-        } else {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
-    }
-    
-    // 사용자 삭제
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable("id") String id) {
-        Optional<VTApiReport> existingUser = jsonservice.findUserById(id);
-        if (existingUser.isPresent()) {
-            jsonservice.deleteUser(id);
-            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-        } else {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
+    /**
+     * 에러 처리를 위한 예외 핸들러
+     */
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<String> handleExceptions(Exception ex) {
+        return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body("오류 발생: " + ex.getMessage());
     }
 }

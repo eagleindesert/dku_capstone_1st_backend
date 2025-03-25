@@ -10,7 +10,7 @@ import java.util.Optional;
 @Service
 public class DataService {
     
-    private final DataRepository userRepository;
+    private DataRepository userRepository;
     
     public DataService(DataRepository userRepository) {
         this.userRepository = userRepository;
