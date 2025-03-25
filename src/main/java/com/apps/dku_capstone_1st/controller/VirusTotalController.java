@@ -2,7 +2,6 @@ package com.apps.dku_capstone_1st.controller;
 
 import com.apps.dku_capstone_1st.service.VirusTotalService;
 
-import org.springframework.context.annotation.Bean;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
