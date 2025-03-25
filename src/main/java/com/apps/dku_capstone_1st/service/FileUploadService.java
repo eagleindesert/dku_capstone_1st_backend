@@ -13,7 +13,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.UUID;
 
 @Service
-public class FileStorageService {
+public class FileUploadService {
 
     @Value("${file.upload-dir}")
     private String uploadDir;

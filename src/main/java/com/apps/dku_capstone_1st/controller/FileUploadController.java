@@ -1,6 +1,6 @@
 package com.apps.dku_capstone_1st.controller;
 
-import com.apps.dku_capstone_1st.service.FileStorageService;
+import com.apps.dku_capstone_1st.service.FileUploadService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -13,7 +13,7 @@ import java.util.Map;
 public class FileUploadController {
 
     @Autowired
-    private FileStorageService fileStorageService;
+    private FileUploadService fileStorageService;
 
     @GetMapping("/testUpload")   //임시로 추가한 부분
     public String showUploadForm() {
