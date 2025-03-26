@@ -1,11 +1,12 @@
 package com.apps.dku_capstone_1st.controller;
 
 import org.bson.Document;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import com.apps.dku_capstone_1st.entity.vtoriginreport.ScanResult;
+import com.apps.dku_capstone_1st.repository.ScanResultRepository.ScanResultRepository;
 import com.apps.dku_capstone_1st.service.JsonService;
 
 import java.util.HashMap;
@@ -16,16 +17,30 @@ import java.util.Map;
 @RequestMapping("/json")
 public class JsonController {
 
-    @Autowired
-    private JsonService documentService;
+    private JsonService jsonService;
+    private ScanResultRepository scanResultRepository;
+
+    public JsonController(JsonService jsonService, ScanResultRepository scanResultRepository) {
+        this.jsonService = jsonService;
+        this.scanResultRepository = scanResultRepository;
+    }
 
     /**
      * 컬렉션의 모든 문서를 조회합니다.
      */
+    /*
+     * @GetMapping("/{collectionName}")
+     * public ResponseEntity<List<Document>> getAllDocuments(
+     * 
+     * @PathVariable("collectionName") String collectionName) {
+     * return ResponseEntity.ok(documentService.findAllDocuments(collectionName));
+     * }
+     */
+
+    // 모든 스캔 결과 조회
     @GetMapping("/{collectionName}")
-    public ResponseEntity<List<Document>> getAllDocuments(
-            @PathVariable("collectionName") String collectionName) {
-        return ResponseEntity.ok(documentService.findAllDocuments(collectionName));
+    public ResponseEntity<List<ScanResult>> getAllScanResults() {
+        return ResponseEntity.ok(scanResultRepository.findAll());
     }
 
     /**
@@ -35,7 +50,7 @@ public class JsonController {
     public ResponseEntity<?> getDocumentById(
             @PathVariable("collectionName") String collectionName,
             @PathVariable("id") String id) {
-        return documentService.findDocumentById(collectionName, id)
+        return jsonService.findDocumentById(collectionName, id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
@@ -49,7 +64,7 @@ public class JsonController {
             @RequestParam("field") String field,
             @RequestParam("value") String value) {
         return ResponseEntity.ok(
-                documentService.findDocumentsByField(collectionName, field, value));
+                jsonService.findDocumentsByField(collectionName, field, value));
     }
 
     /**
@@ -60,21 +75,21 @@ public class JsonController {
             @PathVariable("collectionName") String collectionName,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
-        
-        List<Document> documents = documentService.findDocumentsWithPagination(
+
+        List<Document> documents = jsonService.findDocumentsWithPagination(
                 collectionName, page, size);
-        long totalItems = documentService.countDocuments(collectionName);
+        long totalItems = jsonService.countDocuments(collectionName);
         long totalPages = (long) Math.ceil((double) totalItems / size);
-        
+
         Map<String, Object> response = new HashMap<>();
         response.put("documents", documents);
         response.put("currentPage", page);
         response.put("totalItems", totalItems);
         response.put("totalPages", totalPages);
-        
+
         return ResponseEntity.ok(response);
     }
-    
+
     /**
      * 에러 처리를 위한 예외 핸들러
      */

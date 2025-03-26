@@ -5,6 +5,7 @@ import okhttp3.Request;
 import okhttp3.Response;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.bson.Document;
 
@@ -36,6 +37,7 @@ public class VirusTotalService {
             if (!response.isSuccessful()) {
                 throw new IOException("Unexpected code " + response);
             }
+            
             String responseBody = response.body().string();
             saveFileReport(responseBody);
             return responseBody;
@@ -43,9 +45,10 @@ public class VirusTotalService {
     }
 
     public void saveFileReport(String jsonString) {
-          // String을 MongoDB Document로 변환
-          Document document = Document.parse(jsonString);
-          // 컬렉션에 저장
-          mongoTemplate.save(document, "VTApiReports"); //대소문자 구별
+        
+        // String을 MongoDB Document로 변환
+        Document document = Document.parse(jsonString);
+        // 컬렉션에 저장
+        mongoTemplate.save(document, "vtapireports"); 
     }
 }
