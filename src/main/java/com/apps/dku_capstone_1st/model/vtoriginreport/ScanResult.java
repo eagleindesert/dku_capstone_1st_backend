@@ -21,8 +21,8 @@ public class ScanResult {
     @Data
     public static class ReportData {
         private String id;
-        private Links links;
         private String type;
+        private Links links;
         private Attributes attributes;
 
         @Data
