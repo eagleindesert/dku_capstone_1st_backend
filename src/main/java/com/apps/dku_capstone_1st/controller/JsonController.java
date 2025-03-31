@@ -5,7 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.apps.dku_capstone_1st.entity.vtoriginreport.ScanResult;
+import com.apps.dku_capstone_1st.model.vtoriginreport.ScanResult;
 import com.apps.dku_capstone_1st.repository.ScanResultRepository.ScanResultRepository;
 import com.apps.dku_capstone_1st.service.JsonService;
 

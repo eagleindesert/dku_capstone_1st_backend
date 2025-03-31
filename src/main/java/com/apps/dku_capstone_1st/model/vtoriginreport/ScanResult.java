@@ -1,10 +1,11 @@
-package com.apps.dku_capstone_1st.entity.vtoriginreport;
+package com.apps.dku_capstone_1st.model.vtoriginreport;
 
-import com.apps.dku_capstone_1st.entity.vtoriginreport.embedded.*;
 import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
+
+import com.apps.dku_capstone_1st.model.vtoriginreport.embedded.*;
 
 import java.util.List;
 import java.util.Map;

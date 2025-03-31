@@ -1,4 +1,4 @@
-package com.apps.dku_capstone_1st.entity;
+package com.apps.dku_capstone_1st.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

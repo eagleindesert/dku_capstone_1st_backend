@@ -1,6 +1,6 @@
 package com.apps.dku_capstone_1st.service;
 
-import com.apps.dku_capstone_1st.entity.Data;
+import com.apps.dku_capstone_1st.model.Data;
 import com.apps.dku_capstone_1st.repository.DataRepository;
 import org.springframework.stereotype.Service;
 
