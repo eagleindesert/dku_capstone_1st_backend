@@ -12,7 +12,7 @@ import java.util.Map;
 
 @Data
 @Document(collection = "vtapireports")
-public class ScanResult {
+public class VtoriginReport {
 
     @Id
     private String id; // 자동 생성되는 MongoDB ID

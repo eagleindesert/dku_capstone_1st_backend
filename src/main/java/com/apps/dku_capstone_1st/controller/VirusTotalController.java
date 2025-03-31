@@ -12,6 +12,7 @@ import java.io.IOException;
 
 @RestController
 @RequestMapping("/api/virustotal")
+//테스트용 컨트롤러러
 public class VirusTotalController {
 
     private VirusTotalService virusTotalService;
