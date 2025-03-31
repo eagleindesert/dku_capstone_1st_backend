@@ -3,8 +3,8 @@ package com.apps.dku_capstone_1st.entity.vtoriginreport;
 import com.apps.dku_capstone_1st.entity.vtoriginreport.embedded.*;
 import lombok.Data;
 import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.util.List;
 import java.util.Map;
@@ -15,15 +15,14 @@ public class ScanResult {
 
     @Id
     private String id; // 자동 생성되는 MongoDB ID
-
     private ReportData data;
 
     @Data
     public static class ReportData {
-        private Attributes attributes;
-        private String id; // SHA256
+        private String id;
         private Links links;
         private String type;
+        private Attributes attributes;
 
         @Data
         public static class Links {
@@ -33,46 +32,40 @@ public class ScanResult {
 
     @Data
     public static class Attributes {
-        private List<String> capabilitiesTags;
-        private Long creationDate;
-        private List<CrowdsourcedIdsResult> crowdsourcedIdsResults;
-        private CrowdsourcedIdsStats crowdsourcedIdsStats;
-        private List<CrowdsourcedYaraResult> crowdsourcedYaraResults;
-        private Boolean downloadable;
-        private Long firstSubmissionDate;
-        private Long lastAnalysisDate;
         private Map<String, AnalysisResult> lastAnalysisResults;
-        private AnalysisStats lastAnalysisStats;
-        private Long lastModificationDate;
-        private Long lastSubmissionDate;
-
-        @Indexed
-        private String md5;
-
-        private String meaningfulName;
-        private List<String> names;
-        private String permhash;
-        private Integer reputation;
-        private Map<String, SandboxVerdict> sandboxVerdicts;
-
-        @Indexed
-        private String sha1;
-
-        @Indexed
-        private String sha256;
-
-        private List<SigmaAnalysisResult> sigmaAnalysisResults;
-        private SigmaAnalysisStats sigmaAnalysisStats;
-        private Map<String, SigmaAnalysisSummary> sigmaAnalysisSummary;
-        private Long size;
-        private List<String> tags;
-        private Integer timesSubmitted;
-        private String tlsh;
-        private TotalVotes totalVotes;
-        private String typeDescription;
-        private String typeExtension;
-        private String typeTag;
-        private Integer uniqueSources;
-        private String vhash;
+        /*
+         * private List<String> capabilitiesTags;
+         * private Long creationDate;
+         * private List<CrowdsourcedIdsResult> crowdsourcedIdsResults;
+         * private CrowdsourcedIdsStats crowdsourcedIdsStats;
+         * private List<CrowdsourcedYaraResult> crowdsourcedYaraResults;
+         * private Boolean downloadable;
+         * private Long firstSubmissionDate;
+         * private Long lastAnalysisDate;
+         * private AnalysisStats lastAnalysisStats;
+         * private Long lastModificationDate;
+         * private Long lastSubmissionDate;
+         * private String meaningfulName;
+         * private List<String> names;
+         * private String permhash;
+         * private Integer reputation;
+         * private Map<String, SandboxVerdict> sandboxVerdicts;
+         * private String md5;
+         * private String sha1;
+         * private String sha256;
+         * private List<SigmaAnalysisResult> sigmaAnalysisResults;
+         * private SigmaAnalysisStats sigmaAnalysisStats;
+         * private Map<String, SigmaAnalysisSummary> sigmaAnalysisSummary;
+         * private Long size;
+         * private List<String> tags;
+         * private Integer timesSubmitted;
+         * private String tlsh;
+         * private TotalVotes totalVotes;
+         * private String typeDescription;
+         * private String typeExtension;
+         * private String typeTag;
+         * private Integer uniqueSources;
+         * private String vhash;
+         */
     }
 }

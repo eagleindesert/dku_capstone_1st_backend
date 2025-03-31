@@ -11,7 +11,7 @@ import java.util.Optional;
 @Repository
 public interface ScanResultRepository extends MongoRepository<ScanResult, String> {
 
-    // SHA256으로 검색
+    /* // SHA256으로 검색
     Optional<ScanResult> findByDataId(String sha256);
     
     // SHA1으로 검색
@@ -29,5 +29,5 @@ public interface ScanResultRepository extends MongoRepository<ScanResult, String
     
     // 악성으로 판정된 결과만 검색 (malicious 수가 특정 임계값 이상)
     @Query("{'data.attributes.lastAnalysisStats.malicious': {$gte: ?0}}")
-    List<ScanResult> findMaliciousResults(Integer minMaliciousCount);
+    List<ScanResult> findMaliciousResults(Integer minMaliciousCount); */
 }

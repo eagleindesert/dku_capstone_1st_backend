@@ -12,6 +12,7 @@ import org.bson.Document;
 import java.io.IOException;
 
 @Service
+//파일 리포트를 받으면 사용자에게 전송하는 동시에 MongoDB에 저장하는 서비스
 public class VirusTotalService {
 
     private OkHttpClient okHttpClient;
