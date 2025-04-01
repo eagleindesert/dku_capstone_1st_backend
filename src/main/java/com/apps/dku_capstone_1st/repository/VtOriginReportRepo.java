@@ -17,7 +17,8 @@ public interface VtOriginReportRepo extends MongoRepository<VtoriginReport, Stri
     // ID로 검색
     Optional<VtoriginReport> findBy_id(String id);
 
-    // 기존 attributes에 개별 필드 추가
+    // 기존 attributes에 개별 필드 추가 
+    // .bkav. 에서 bkav를 매개변수화 시켜서 사용할 수 있도록 함.
     @Query(value = "{'_id': ?0}")
     @Update("{ '$set': { 'data.attributes.lastAnalysisResults.bkav.?1': ?2 } }")
     void addAttributeField(String id, String fieldName, String fieldValue);

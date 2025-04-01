@@ -39,7 +39,7 @@ public class FinalReportController {
         return ResponseEntity.ok(scanResult);
     }
 
-    // 특정 스캔 결과의 필드 추가
+    // 특정 스캔 결과의 필드 추가 (임시)
     @PostMapping("/add/{id}")
     public ResponseEntity<String> addFieldToScanResult(@PathVariable("id") String id, @RequestBody Map<String, String> field) {
         String fieldName = field.keySet().iterator().next(); // 첫 번째 키를 가져옴
