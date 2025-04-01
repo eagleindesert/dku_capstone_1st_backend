@@ -10,4 +10,5 @@ public class AnalysisResult {
     private String engineVersion;
     private String method;
     private String result;
-}
+    private String description;
+} 

@@ -22,4 +22,8 @@ public class FinalReportService {
     public List<VtoriginReport> findAllDocuments() {
         return vtOriginReportRepo.findAll();
     }
+
+    public VtoriginReport findDocumentById(String id) {
+        return vtOriginReportRepo.findById(id).orElse(null);
+    }
 }

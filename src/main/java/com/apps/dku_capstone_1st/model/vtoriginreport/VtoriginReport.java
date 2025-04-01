@@ -15,11 +15,12 @@ import java.util.Map;
 public class VtoriginReport {
 
     @Id
-    private String id; // 자동 생성되는 MongoDB ID
+    private String _id; // 자동 생성되는 MongoDB ID
     private ReportData data;
 
     @Data
     public static class ReportData {
+        @Field("id")
         private String id;
         private String type;
         private Links links;
@@ -33,7 +34,8 @@ public class VtoriginReport {
 
     @Data
     public static class Attributes {
-        private Map<String, AnalysisResult> lastAnalysisResults;
+        //private Map<String, AnalysisResult> lastAnalysisResults;    //Map이라 경로가 잘 안먹나 하는 의심이 드는데, 이거 맞나? 모델을 손보자
+        private EnginesList lastAnalysisResults; 
         /*
          * private List<String> capabilitiesTags;
          * private Long creationDate;

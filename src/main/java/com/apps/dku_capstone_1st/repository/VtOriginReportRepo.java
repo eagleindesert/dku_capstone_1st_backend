@@ -2,18 +2,27 @@ package com.apps.dku_capstone_1st.repository;
 
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
+import org.springframework.data.mongodb.repository.Update;
 import org.springframework.stereotype.Repository;
 
 import com.apps.dku_capstone_1st.model.vtoriginreport.VtoriginReport;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Repository
 public interface VtOriginReportRepo extends MongoRepository<VtoriginReport, String> {
 
     // ID로 검색
-    Optional<VtoriginReport> findById(String id);
+    Optional<VtoriginReport> findBy_id(String id);
+
+    // 기존 attributes에 개별 필드 추가
+    @Query(value = "{'_id': ?0}")
+    @Update("{ '$set': { 'data.attributes.lastAnalysisResults.bkav.?1': ?2 } }")
+    void addAttributeField(String id, String fieldName, String fieldValue);
+
+
     /*
      * // SHA1으로 검색
      * Optional<ScanResult> findByDataAttributesSha1(String sha1);
