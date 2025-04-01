@@ -10,5 +10,5 @@ public class AnalysisResult {
     private String engineVersion;
     private String method;
     private String result;
-    private String description;
+    private String description; //바이러스에 대한 설명이 들어갈 것
 } 
