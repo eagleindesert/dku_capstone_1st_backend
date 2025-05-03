@@ -3,22 +3,28 @@ package com.apps.dku_capstone_1st.service.fileuploadservice;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-
+import com.apps.dku_capstone_1st.service.fileuploadservice.components.FileHashService;
 import jakarta.annotation.PostConstruct;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.security.NoSuchAlgorithmException;
 import java.util.UUID;
 
 @Service
 public class FileUploadService {
 
+
     @Value("${file.upload-dir}")
     private String uploadDir;
-
     private Path fileStoragePath;
+    private FileHashService fileHashService;
+
+    public FileUploadService(FileHashService fileHashService) {
+        this.fileHashService = fileHashService;
+    }
 
     @PostConstruct
     public void init() {
@@ -30,7 +36,7 @@ public class FileUploadService {
         }
     }
 
-    public String storeFile(MultipartFile file) {
+    public String storeFile(MultipartFile file) throws NoSuchAlgorithmException {
         try {
             // 파일 확장자 체크
             /*
@@ -46,6 +52,9 @@ public class FileUploadService {
             Path targetLocation = fileStoragePath.resolve(fileName);
             Files.copy(file.getInputStream(), targetLocation, StandardCopyOption.REPLACE_EXISTING);
 
+            System.out.println("hashtest -> " + fileHashService.calculateSHA256Hash(fileName));
+
+            // 파일 저장 경로 반환
             return fileName;
         } catch (IOException ex) {
             throw new RuntimeException("Could not store file", ex);

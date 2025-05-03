@@ -26,7 +26,7 @@ public class VirusTotalService {
     @Value("${virustotal.api.key}")
     private String apiKey;
 
-    public String getFileReport(String fileId) throws IOException {
+    public String getFileReport(String fileId) throws IOException { //WebClient로 바꿔서 구현해보기
         Request request = new Request.Builder()
                 .url("https://www.virustotal.com/api/v3/files/" + fileId)
                 .get()
