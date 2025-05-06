@@ -1,6 +1,5 @@
 package com.apps.dku_capstone_1st.controller;
 
-import org.bson.Document;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -9,7 +8,6 @@ import com.apps.dku_capstone_1st.model.vtoriginreport.VtoriginReport;
 import com.apps.dku_capstone_1st.repository.VtOriginReportRepo;
 import com.apps.dku_capstone_1st.service.FinalReportService;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -39,7 +37,7 @@ public class FinalReportController {
         return ResponseEntity.ok(scanResult);
     }
 
-    // 특정 스캔 결과의 필드 추가 (임시)
+    // 특정 스캔 결과의 필드의 값을 수정하거나, 새로운 필드와 그 값을 추가
     @PostMapping("/add/{id}")
     public ResponseEntity<String> addFieldToScanResult(@PathVariable("id") String id, @RequestBody Map<String, String> field) {
         String fieldName = field.keySet().iterator().next(); // 첫 번째 키를 가져옴

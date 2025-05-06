@@ -1,0 +1,49 @@
+package com.apps.dku_capstone_1st.service;
+
+import java.io.IOException;
+import java.security.NoSuchAlgorithmException;
+
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.apps.dku_capstone_1st.model.vtoriginreport.VtoriginReport;
+
+// 이 서비스는 MainService1의 비즈니스 로직을 처리함
+// 파일 업로드, 분석 요청, 결과 저장, 결과 리턴 등의 일련의 과정을 처리하는 서비스
+@Service
+public class MainService1 {
+    private FileUploadService fileUploadService;
+    private VirusTotalService virusTotalService;
+    private FinalReportService finalReportService;
+    private FileHashService fileHashService;
+    private ReportSaveService reportSaveService;
+
+    public MainService1(FileUploadService fileUploadService, VirusTotalService virusTotalService,
+            FinalReportService finalReportService, FileHashService fileHashService, ReportSaveService reportSaveService) {
+        this.fileUploadService = fileUploadService;
+        this.virusTotalService = virusTotalService;
+        this.finalReportService = finalReportService;
+        this.fileHashService = fileHashService;
+        this.reportSaveService = reportSaveService;
+    }
+
+    public VtoriginReport mainServiceLogic1(MultipartFile file) throws NoSuchAlgorithmException, IOException {
+        // 1. 파일 업로드 후 DB에 저장
+        String fileName = fileUploadService.storeFile(file);
+
+        // 2. FileHashService를 사용하여 파일 해시값 계산
+        String fileHash = fileHashService.calculateSHA256Hash(fileName);
+
+        // 3. VirusTotalService를 사용하여 파일 해시값을 VirusTotal에 전송하고 보고서 받음
+        String vtResponse = virusTotalService.getFileReport(fileHash);
+
+        // 4. ReportSaveService를 사용하여 보고서를 MongoDB에 저장
+        String reportId = reportSaveService.saveFileReport(vtResponse);
+
+        // 5. MongoDB에 저장된 보고서를 FinalReportService를 사용하여 조회
+        VtoriginReport finalReport = finalReportService.findDocumentById(reportId);
+
+        // 6. 보고서를 사용자에게 리턴 (프로토타입 로직)
+        return finalReport;
+    }
+}

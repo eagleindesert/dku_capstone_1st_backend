@@ -7,9 +7,6 @@ import org.springframework.data.mongodb.core.mapping.Field;
 
 import com.apps.dku_capstone_1st.model.vtoriginreport.embedded.*;
 
-import java.util.List;
-import java.util.Map;
-
 @Data
 @Document(collection = "vtapireports")
 public class VtoriginReport {

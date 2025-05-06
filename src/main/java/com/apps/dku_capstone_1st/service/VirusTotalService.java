@@ -7,26 +7,23 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import org.springframework.data.mongodb.core.MongoTemplate;
-import org.bson.Document;
-
 import java.io.IOException;
 
-@Service
 //파일 리포트를 받으면 사용자에게 전송하는 동시에 MongoDB에 저장하는 서비스
+@Service
 public class VirusTotalService {
 
     private OkHttpClient okHttpClient;
-    private MongoTemplate mongoTemplate;
 
     public VirusTotalService(OkHttpClient okHttpClient, MongoTemplate mongoTemplate) {
         this.okHttpClient = okHttpClient;
-        this.mongoTemplate = mongoTemplate;
+
     }
 
     @Value("${virustotal.api.key}")
     private String apiKey;
 
-    public String getFileReport(String fileId) throws IOException { //WebClient로 바꿔서 구현해보기
+    public String getFileReport(String fileId) throws IOException { // WebClient로 바꿔서 구현해보기
         Request request = new Request.Builder()
                 .url("https://www.virustotal.com/api/v3/files/" + fileId)
                 .get()
@@ -38,18 +35,9 @@ public class VirusTotalService {
             if (!response.isSuccessful()) {
                 throw new IOException("Unexpected code " + response);
             }
-            
+
             String responseBody = response.body().string();
-            saveFileReport(responseBody);
             return responseBody;
         }
-    }
-
-    public void saveFileReport(String jsonString) {
-        
-        // String을 MongoDB Document로 변환
-        Document document = Document.parse(jsonString);
-        // 컬렉션에 저장
-        mongoTemplate.save(document, "vtapireports"); 
     }
 }

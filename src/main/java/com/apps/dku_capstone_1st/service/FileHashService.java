@@ -1,4 +1,4 @@
-package com.apps.dku_capstone_1st.service.fileuploadservice.components;
+package com.apps.dku_capstone_1st.service;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
