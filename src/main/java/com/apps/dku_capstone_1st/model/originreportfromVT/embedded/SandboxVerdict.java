@@ -1,4 +1,4 @@
-package com.apps.dku_capstone_1st.model.vtoriginreport.embedded;
+package com.apps.dku_capstone_1st.model.originreportfromVT.embedded;
 
 import lombok.Data;
 import java.util.List;

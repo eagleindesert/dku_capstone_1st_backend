@@ -53,8 +53,6 @@ public class FileUploadService {
             // 파일 저장
             Path targetLocation = fileStoragePath.resolve(fileName);
             Files.copy(file.getInputStream(), targetLocation, StandardCopyOption.REPLACE_EXISTING);
-            // System.out.println("hashtest -> " +
-            // fileHashService.calculateSHA256Hash(fileName));
 
             /*
              * //파일 해시 디버깅용
@@ -62,7 +60,7 @@ public class FileUploadService {
              * System.out.println("hashValue -> " + hashValue);
              */
 
-            // 파일 저장 이름 반환
+            // 파일 저장 이름과 apk 여부를 반환
             return response;
         } catch (IOException ex) {
             throw new RuntimeException("Could not store file", ex);

@@ -4,8 +4,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.apps.dku_capstone_1st.model.vtoriginreport.VtoriginReport;
-import com.apps.dku_capstone_1st.repository.VtOriginReportRepo;
+import com.apps.dku_capstone_1st.model.originreportfromVT.OriginReportFromVT;
+import com.apps.dku_capstone_1st.repository.OriginReportFromVTRepo;
 import com.apps.dku_capstone_1st.service.FinalReportService;
 
 import java.util.List;
@@ -16,24 +16,24 @@ import java.util.Map;
 public class FinalReportController {
 
     private FinalReportService finalReportService;
-    private VtOriginReportRepo vtOriginReportRepo;
+    private OriginReportFromVTRepo vtOriginReportRepo;
 
-    public FinalReportController(FinalReportService jsonService, VtOriginReportRepo scanResultRepository) {
+    public FinalReportController(FinalReportService jsonService, OriginReportFromVTRepo scanResultRepository) {
         this.finalReportService = jsonService;
         this.vtOriginReportRepo = scanResultRepository;
     }
 
     // 모든 스캔 결과 조회
     @GetMapping("/scanresults")
-    public ResponseEntity<List<VtoriginReport>> getAllScanResults() {
-        List<VtoriginReport> scanResults = finalReportService.findAllDocuments();
+    public ResponseEntity<List<OriginReportFromVT>> getAllScanResults() {
+        List<OriginReportFromVT> scanResults = finalReportService.findAllDocuments();
         return ResponseEntity.ok(scanResults);
     }
 
     // 특정 스캔 결과 조회
     @GetMapping("/scanresults/{id}")
-    public ResponseEntity<VtoriginReport> getScanResultById(@PathVariable("id") String id) {
-        VtoriginReport scanResult = finalReportService.findDocumentById(id);
+    public ResponseEntity<OriginReportFromVT> getScanResultById(@PathVariable("id") String id) {
+        OriginReportFromVT scanResult = finalReportService.findDocumentById(id);
         return ResponseEntity.ok(scanResult);
     }
 

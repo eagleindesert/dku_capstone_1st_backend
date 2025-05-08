@@ -5,15 +5,15 @@ import org.springframework.data.mongodb.repository.Query;
 import org.springframework.data.mongodb.repository.Update;
 import org.springframework.stereotype.Repository;
 
-import com.apps.dku_capstone_1st.model.vtoriginreport.VtoriginReport;
+import com.apps.dku_capstone_1st.model.originreportfromVT.OriginReportFromVT;
 
 import java.util.Optional;
 
 @Repository
-public interface VtOriginReportRepo extends MongoRepository<VtoriginReport, String> {
+public interface OriginReportFromVTRepo extends MongoRepository<OriginReportFromVT, String> {
 
     // ID로 검색
-    Optional<VtoriginReport> findBy_id(String id);
+    Optional<OriginReportFromVT> findBy_id(String id);
 
     // 기존 attributes의 값을 수정 혹은 새 attribute와 그 값을 추가하는 메소드
     // .lionic. 에서 lionic를 매개변수화 시켜서 사용할 수 있도록 함.
