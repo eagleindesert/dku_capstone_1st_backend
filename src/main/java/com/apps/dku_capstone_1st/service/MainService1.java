@@ -8,7 +8,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.apps.dku_capstone_1st.model.originreportfromVT.OriginReportFromVT;
+import com.apps.dku_capstone_1st.model.finalreport.FinalReport;
 
 // 이 서비스는 MainService1의 비즈니스 로직을 처리함
 // 파일 업로드, 분석 요청, 결과 저장, 결과 리턴 등의 일련의 과정을 처리하는 서비스
@@ -36,7 +36,7 @@ public class MainService1 {
     }
 
     // finalReport를 리턴하는 메인 로직
-    public OriginReportFromVT mainServiceLogic1(MultipartFile file) throws NoSuchAlgorithmException, IOException {
+    public FinalReport mainServiceLogic1(MultipartFile file) throws NoSuchAlgorithmException, IOException {
         // 1. 파일 업로드 후 디렉토리에 저장, 파일 이름 리턴
         Map<String, String> response = fileUploadService.storeFile(file);
 
@@ -56,7 +56,7 @@ public class MainService1 {
         String reportId = reportSaveService.saveFileReport(vtResponse);
 
         // 5. MongoDB에 저장된 보고서를 FinalReportService를 사용하여 조회, 최종 보고서 리턴
-        OriginReportFromVT finalReport = finalReportService.findDocumentById(reportId);
+        FinalReport finalReport = finalReportService.findDocumentById(reportId);
 
         // 6. 보고서를 사용자에게 리턴 (프로토타입 로직)
         return finalReport;

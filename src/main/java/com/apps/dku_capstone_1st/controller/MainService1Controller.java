@@ -5,7 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.apps.dku_capstone_1st.model.originreportfromVT.OriginReportFromVT;
+import com.apps.dku_capstone_1st.model.finalreport.FinalReport;
 import com.apps.dku_capstone_1st.service.MainService1;
 
 import java.util.HashMap;
@@ -31,7 +31,7 @@ public class MainService1Controller {
     public ResponseEntity<?> uploadFile(@RequestParam("file") MultipartFile file) {
         Map<String, Object> response = new HashMap<>();
         try {
-            OriginReportFromVT report = mainService1.mainServiceLogic1(file);
+            FinalReport report = mainService1.mainServiceLogic1(file);
             return ResponseEntity.ok(report);
         } catch (Exception ex) {
             response.put("success", false);
