@@ -13,11 +13,12 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.security.NoSuchAlgorithmException;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 @Service
 public class FileUploadService {
-
     @Value("${file.upload-dir}")
     private String uploadDir;
     private Path fileStoragePath;
@@ -36,17 +37,18 @@ public class FileUploadService {
         }
     }
 
-    public String storeFile(MultipartFile file) throws NoSuchAlgorithmException {
+    public Map<String, String> storeFile(MultipartFile file) throws NoSuchAlgorithmException {
         try {
-            // 파일 확장자 체크
-            /*
-             * if (!file.getOriginalFilename().endsWith(".apk")) {
-             * throw new RuntimeException("Only APK files are allowed");
-             * }
-             */
+            Map<String, String> response = new HashMap<>();
+
+            // apk 파일인지 체크
+            if (file.getOriginalFilename().endsWith(".apk")) {
+                response.put("isApk", "true");
+            }
 
             // 파일명 충돌 방지를 위해 고유 이름 생성
             String fileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
+            response.put("fileName", fileName);
 
             // 파일 저장
             Path targetLocation = fileStoragePath.resolve(fileName);
@@ -61,7 +63,7 @@ public class FileUploadService {
              */
 
             // 파일 저장 이름 반환
-            return fileName;
+            return response;
         } catch (IOException ex) {
             throw new RuntimeException("Could not store file", ex);
         }

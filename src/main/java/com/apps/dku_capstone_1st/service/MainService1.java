@@ -2,6 +2,7 @@ package com.apps.dku_capstone_1st.service;
 
 import java.io.IOException;
 import java.security.NoSuchAlgorithmException;
+import java.util.Map;
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -19,7 +20,8 @@ public class MainService1 {
     private ReportSaveService reportSaveService;
 
     public MainService1(FileUploadService fileUploadService, VirusTotalService virusTotalService,
-            FinalReportService finalReportService, FileHashService fileHashService, ReportSaveService reportSaveService) {
+            FinalReportService finalReportService, FileHashService fileHashService,
+            ReportSaveService reportSaveService) {
         this.fileUploadService = fileUploadService;
         this.virusTotalService = virusTotalService;
         this.finalReportService = finalReportService;
@@ -27,12 +29,18 @@ public class MainService1 {
         this.reportSaveService = reportSaveService;
     }
 
+    // finalReport를 리턴하는 메소드
     public VtoriginReport mainServiceLogic1(MultipartFile file) throws NoSuchAlgorithmException, IOException {
-        // 1. 파일 업로드 후 DB에 저장
-        String fileName = fileUploadService.storeFile(file);
+        // 1. 파일 업로드 후 디렉토리에 저장, 파일 이름 리턴
+        Map<String, String> response = fileUploadService.storeFile(file);
+        
+        /* if(response.get("isApk") == "true") {
+            //System.out.println("apk임");
+            mainServiceLogic2(response.get("fileName"));
+        } */
 
         // 2. FileHashService를 사용하여 파일 해시값 계산
-        String fileHash = fileHashService.calculateSHA256Hash(fileName);
+        String fileHash = fileHashService.calculateSHA256Hash(response.get("fileName"));
 
         // 3. VirusTotalService를 사용하여 파일 해시값을 VirusTotal에 전송하고 보고서 받음
         String vtResponse = virusTotalService.getFileReport(fileHash);
@@ -46,4 +54,9 @@ public class MainService1 {
         // 6. 보고서를 사용자에게 리턴 (프로토타입 로직)
         return finalReport;
     }
+
+    /* // 파일을 머신러닝모델에 전달하여 그에 대한 정보를 반환받는 메소드
+    public VtoriginReport mainServiceLogic2(String fileName) throws NoSuchAlgorithmException, IOException {
+      
+    } */
 }
