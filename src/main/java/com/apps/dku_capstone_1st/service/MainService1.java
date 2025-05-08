@@ -6,7 +6,6 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.apps.dku_capstone_1st.model.originreportfromVT.OriginReportFromVT;
@@ -23,15 +22,17 @@ public class MainService1 {
     private FinalReportService finalReportService;
     private FileHashService fileHashService;
     private ReportSaveService reportSaveService;
+    private ReportFromMLService reportFromMLService;
 
     public MainService1(FileUploadService fileUploadService, VirusTotalService virusTotalService,
             FinalReportService finalReportService, FileHashService fileHashService,
-            ReportSaveService reportSaveService) {
+            ReportSaveService reportSaveService, ReportFromMLService reportFromMLService) {
         this.fileUploadService = fileUploadService;
         this.virusTotalService = virusTotalService;
         this.finalReportService = finalReportService;
         this.fileHashService = fileHashService;
         this.reportSaveService = reportSaveService;
+        this.reportFromMLService = reportFromMLService;
     }
 
     // finalReport를 리턴하는 메인 로직
@@ -39,15 +40,17 @@ public class MainService1 {
         // 1. 파일 업로드 후 디렉토리에 저장, 파일 이름 리턴
         Map<String, String> response = fileUploadService.storeFile(file);
 
+        // 1-1. apk 파일인지 체크 후, apk 파일이면 머신러닝 모델에 전달하는 로직 
         if (response.get("isApk") == "true") {
             mainServiceLogic2(response.get("fileName"));
-        }
+        } 
 
         // 2. FileHashService를 사용하여 파일 해시값 계산, SHA-256 해시값 리턴
         String fileHash = fileHashService.calculateSHA256Hash(response.get("fileName"));
 
         // 3. VirusTotalService를 사용하여 파일 해시값을 VirusTotal에 전송하고 보고서 받음
-        String vtResponse = virusTotalService.getFileReport(fileHash);
+        // String vtResponse = virusTotalService.getFileReport(fileHash);
+        String vtResponse = null; // 임시로 null로 설정
 
         // 4. ReportSaveService를 사용하여 보고서를 MongoDB에 저장, 보고서의 ObjectId 리턴
         String reportId = reportSaveService.saveFileReport(vtResponse);
@@ -60,8 +63,8 @@ public class MainService1 {
     }
 
     // 파일을 머신러닝모델에 전달하여 그에 대한 정보를 반환받는 로직
-    public OriginReportFromVT mainServiceLogic2(String fileName) throws NoSuchAlgorithmException, IOException {
-
-        return null;
+    public String mainServiceLogic2(String fileName) throws NoSuchAlgorithmException, IOException {
+        String report = reportFromMLService.getReportFromML(fileName);
+        return report;
     }
 }
