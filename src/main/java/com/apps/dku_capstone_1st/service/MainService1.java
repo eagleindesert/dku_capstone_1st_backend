@@ -40,10 +40,10 @@ public class MainService1 {
         // 1. 파일 업로드 후 디렉토리에 저장, 파일 이름 리턴
         Map<String, String> response = fileUploadService.storeFile(file);
 
-        // 1-1. apk 파일인지 체크 후, apk 파일이면 머신러닝 모델에 전달하는 로직 
+        // 1-1. apk 파일인지 체크 후, apk 파일이면 머신러닝 모델에 전달하는 로직
         if (response.get("isApk") == "true") {
             mainServiceLogic2(response.get("fileName"));
-        } 
+        }
 
         // 2. FileHashService를 사용하여 파일 해시값 계산, SHA-256 해시값 리턴
         String fileHash = fileHashService.calculateSHA256Hash(response.get("fileName"));
