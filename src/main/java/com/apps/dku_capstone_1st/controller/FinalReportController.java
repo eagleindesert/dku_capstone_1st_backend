@@ -4,9 +4,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.apps.dku_capstone_1st.model.finalreport.FinalReport;
-import com.apps.dku_capstone_1st.repository.OriginReportFromVTRepo;
-import com.apps.dku_capstone_1st.service.FinalReportService;
+import com.apps.dku_capstone_1st.model.reportfromVT.ReportFromVT;
+import com.apps.dku_capstone_1st.repository.ReportFromVTRepo;
+import com.apps.dku_capstone_1st.service.ReportFromVTService;
 
 import java.util.List;
 import java.util.Map;
@@ -15,25 +15,25 @@ import java.util.Map;
 @RequestMapping("/json")
 public class FinalReportController {
 
-    private FinalReportService finalReportService;
-    private OriginReportFromVTRepo vtOriginReportRepo;
+    private ReportFromVTService finalReportService;
+    private ReportFromVTRepo vtOriginReportRepo;
 
-    public FinalReportController(FinalReportService jsonService, OriginReportFromVTRepo scanResultRepository) {
+    public FinalReportController(ReportFromVTService jsonService, ReportFromVTRepo scanResultRepository) {
         this.finalReportService = jsonService;
         this.vtOriginReportRepo = scanResultRepository;
     }
 
     // 모든 스캔 결과 조회
     @GetMapping("/scanresults")
-    public ResponseEntity<List<FinalReport>> getAllScanResults() {
-        List<FinalReport> scanResults = finalReportService.findAllDocuments();
+    public ResponseEntity<List<ReportFromVT>> getAllScanResults() {
+        List<ReportFromVT> scanResults = finalReportService.findAllDocuments();
         return ResponseEntity.ok(scanResults);
     }
 
     // 특정 스캔 결과 조회
     @GetMapping("/scanresults/{id}")
-    public ResponseEntity<FinalReport> getScanResultById(@PathVariable("id") String id) {
-        FinalReport scanResult = finalReportService.findDocumentById(id);
+    public ResponseEntity<ReportFromVT> getScanResultById(@PathVariable("id") String id) {
+        ReportFromVT scanResult = finalReportService.findDocumentById(id);
         return ResponseEntity.ok(scanResult);
     }
 

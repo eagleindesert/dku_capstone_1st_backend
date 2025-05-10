@@ -12,11 +12,11 @@ public class ReportSaveService {
         this.mongoTemplate = mongoTemplate;
     }
 
-    public String saveFileReport(String jsonString) {
+    public String saveFileReportFromVT(String jsonString, String collectionName) {
         // String을 MongoDB Document로 변환
         Document document = Document.parse(jsonString);
         // 컬렉션에 저장
-        Document savedDocument = mongoTemplate.save(document, "vtapireports"); 
+        Document savedDocument = mongoTemplate.save(document, collectionName); 
 
         return savedDocument.get("_id").toString(); // 저장된 문서의 ID를 반환
     }

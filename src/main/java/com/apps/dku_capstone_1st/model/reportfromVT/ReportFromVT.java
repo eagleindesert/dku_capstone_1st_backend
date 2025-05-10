@@ -1,15 +1,15 @@
-package com.apps.dku_capstone_1st.model.finalreport;
+package com.apps.dku_capstone_1st.model.reportfromVT;
 
 import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import com.apps.dku_capstone_1st.model.finalreport.embedded.*;
+import com.apps.dku_capstone_1st.model.reportfromVT.embedded.*;
 
 @Data
 @Document(collection = "vtapireports")
-public class FinalReport {
+public class ReportFromVT {
 
     @Id
     private String _id; // 자동 생성되는 MongoDB ID

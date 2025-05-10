@@ -1,4 +1,4 @@
-package com.apps.dku_capstone_1st.model.finalreport.embedded;
+package com.apps.dku_capstone_1st.model.reportfromVT.embedded;
 
 import lombok.Data;
 
