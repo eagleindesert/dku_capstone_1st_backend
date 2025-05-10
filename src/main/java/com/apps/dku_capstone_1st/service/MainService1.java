@@ -8,8 +8,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import com.fasterxml.jackson.databind.ObjectMapper; // Add this import
-import com.fasterxml.jackson.core.JsonProcessingException; // Add this import for exception handling
-
 import com.apps.dku_capstone_1st.model.ReportFromML;
 import com.apps.dku_capstone_1st.model.reportfromVT.ReportFromVT;
 import com.apps.dku_capstone_1st.repository.ReportFromMLRepo;
@@ -24,7 +22,6 @@ public class MainService1 {
 
     private FileUploadService fileUploadService;
     private ReportFromVTService virusTotalService;
-    private ReportSearchFromVTRepoService reportFromVTService;
     private FileHashService fileHashService;
     private ReportSaveService reportSaveService;
     private ReportFromMLService reportFromMLService;
@@ -33,13 +30,11 @@ public class MainService1 {
     private ReportFromVTRepo reportFromVTRepo;
 
     public MainService1(FileUploadService fileUploadService, ReportFromVTService virusTotalService,
-            ReportSearchFromVTRepoService reportFromVTService, FileHashService fileHashService,
-            ReportSaveService reportSaveService, ReportFromMLService reportFromMLService,
-            ObjectMapper objectMapper, ReportFromMLRepo reportFromMLRepo,
+            FileHashService fileHashService, ReportSaveService reportSaveService,
+            ReportFromMLService reportFromMLService, ObjectMapper objectMapper, ReportFromMLRepo reportFromMLRepo,
             ReportFromVTRepo reportFromVTRepo) {
         this.fileUploadService = fileUploadService;
         this.virusTotalService = virusTotalService;
-        this.reportFromVTService = reportFromVTService;
         this.fileHashService = fileHashService;
         this.reportSaveService = reportSaveService;
         this.reportFromMLService = reportFromMLService;
@@ -50,7 +45,6 @@ public class MainService1 {
 
     // FinalReport를 리턴하는 메인 로직
     public String mainServiceLogic1(MultipartFile file) throws NoSuchAlgorithmException, IOException {
-        String responseFromML = null;
 
         // 파일 업로드 후 디렉토리에 저장, 파일 이름 리턴
         Map<String, String> response = fileUploadService.storeFile(file);
@@ -66,11 +60,12 @@ public class MainService1 {
         String reportIdFromVT = reportSaveService.saveFileReport(responseFromVT, "vtapireports");
 
         // apk 파일인지 체크 후, apk 파일이면 머신러닝 모델에 전송하고 보고서 받음
+        String responseFromML = null;
         if (response.get("isApk") == "true") {
             responseFromML = reportFromMLService.getReportFromML(response.get("fileName"));
         }
 
-        // ReportSaveService를 사용하여 머신러닝 모델에서 받은 보고서를 MongoDB에 저장
+        // ReportSaveService를 사용하여 머신러닝 모델에서 받은 보고서를 MongoDB에 저장, 보고서의 ObjectId 리턴
         String reportIdFromML = reportSaveService.saveFileReport(responseFromML, "reportfromML");
 
         // MongoDB에 저장된 보고서를 ReportFromVTRepo를 사용하여 조회, 최종 보고서 리턴
@@ -79,6 +74,8 @@ public class MainService1 {
         // MongoDB에 저장된 보고서를 ReportFromMLRepo를 사용하여 조회, 최종 보고서 리턴
         ReportFromML reportFromML = reportFromMLRepo.findById(reportIdFromML).orElse(null);
 
+        // ObjectMapper를 사용하여 reportFromVT와 reportFromML 객체를 JSON 문자열로 변환
+        // 후에 둘을 합친 JSON 문자열을 최종 보고서로 리턴
         String finalReport = "{" + "\"reportFromVT\":" + objectMapper.writeValueAsString(reportFromVT) + "," +
                 "\"reportFromML\":" + objectMapper.writeValueAsString(reportFromML) + "}";
 
