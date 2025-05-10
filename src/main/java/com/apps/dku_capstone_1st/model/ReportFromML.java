@@ -6,7 +6,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import lombok.Data;
 
 @Data
-@Document(collection = "originreportfromML")
+@Document(collection = "reportfromML")
 public class ReportFromML {
     @Id
     private String _id; // 자동 생성되는 MongoDB ID

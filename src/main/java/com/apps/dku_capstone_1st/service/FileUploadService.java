@@ -24,7 +24,7 @@ public class FileUploadService {
     private Path fileStoragePath;
 
     public FileUploadService(VirusTotalController virusTotalController,
-            ReportFromVTService finalReportService, FileHashService fileHashService) {
+            ReportSearchFromVTRepoService finalReportService, FileHashService fileHashService) {
     }
 
     @PostConstruct

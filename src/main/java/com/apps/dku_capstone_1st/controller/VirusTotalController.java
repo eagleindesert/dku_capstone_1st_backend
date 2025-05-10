@@ -1,6 +1,6 @@
 package com.apps.dku_capstone_1st.controller;
 
-import com.apps.dku_capstone_1st.service.VirusTotalService;
+import com.apps.dku_capstone_1st.service.ReportFromVTService;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,9 +15,9 @@ import java.io.IOException;
 //테스트용 컨트롤러
 public class VirusTotalController {
 
-    private VirusTotalService virusTotalService;
+    private ReportFromVTService virusTotalService;
 
-    public VirusTotalController(VirusTotalService virusTotalService) {
+    public VirusTotalController(ReportFromVTService virusTotalService) {
         this.virusTotalService = virusTotalService;
     }
 

@@ -31,7 +31,7 @@ public class MainService1Controller {
     public ResponseEntity<?> uploadFile(@RequestParam("file") MultipartFile file) {
         Map<String, Object> response = new HashMap<>();
         try {
-            ReportFromVT report = mainService1.mainServiceLogic1(file);
+            String report = mainService1.mainServiceLogic1(file);
             return ResponseEntity.ok(report);
         } catch (Exception ex) {
             response.put("success", false);

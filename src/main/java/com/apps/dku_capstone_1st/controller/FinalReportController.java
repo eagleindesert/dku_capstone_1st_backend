@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.apps.dku_capstone_1st.model.reportfromVT.ReportFromVT;
 import com.apps.dku_capstone_1st.repository.ReportFromVTRepo;
-import com.apps.dku_capstone_1st.service.ReportFromVTService;
+import com.apps.dku_capstone_1st.service.ReportSearchFromVTRepoService;
 
 import java.util.List;
 import java.util.Map;
@@ -15,10 +15,10 @@ import java.util.Map;
 @RequestMapping("/json")
 public class FinalReportController {
 
-    private ReportFromVTService finalReportService;
+    private ReportSearchFromVTRepoService finalReportService;
     private ReportFromVTRepo vtOriginReportRepo;
 
-    public FinalReportController(ReportFromVTService jsonService, ReportFromVTRepo scanResultRepository) {
+    public FinalReportController(ReportSearchFromVTRepoService jsonService, ReportFromVTRepo scanResultRepository) {
         this.finalReportService = jsonService;
         this.vtOriginReportRepo = scanResultRepository;
     }

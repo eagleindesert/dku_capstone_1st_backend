@@ -1,29 +1,43 @@
 package com.apps.dku_capstone_1st.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import com.apps.dku_capstone_1st.model.reportfromVT.ReportFromVT;
-import com.apps.dku_capstone_1st.repository.ReportFromVTRepo;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import java.io.IOException;
 
-import java.util.List;
-
+//파일 리포트를 받으면 사용자에게 전송하는 동시에 MongoDB에 저장하는 서비스
 @Service
 public class ReportFromVTService {
 
-    @Autowired
-    private ReportFromVTRepo vtOriginReportRepo;
+    private OkHttpClient okHttpClient;
 
-    /**
-     * 컬렉션의 모든 문서를 조회합니다.
-     */
-    //지금은 VtOriginReportRepo에서 findAll()을 사용하여 모든 문서를 가져오고 있지만,
-    //필요에 따라 특정 조건을 만족하는 문서만 가져오는 메소드를 추가할 것임.
-    public List<ReportFromVT> findAllDocuments() {
-        return vtOriginReportRepo.findAll();
+    public ReportFromVTService(OkHttpClient okHttpClient, MongoTemplate mongoTemplate) {
+        this.okHttpClient = okHttpClient;
+
     }
 
-    public ReportFromVT findDocumentById(String id) {
-        return vtOriginReportRepo.findById(id).orElse(null);
+    @Value("${virustotal.api.key}")
+    private String apiKey;
+
+    public String getFileReport(String fileId) throws IOException { // WebClient로 바꿔서 구현해보기
+        Request request = new Request.Builder()
+                .url("https://www.virustotal.com/api/v3/files/" + fileId)
+                .get()
+                .addHeader("accept", "application/json")
+                .addHeader("x-apikey", apiKey) // VirusTotal API는 API 키가 필요합니다
+                .build();
+
+        try (Response response = okHttpClient.newCall(request).execute()) {
+            if (!response.isSuccessful()) {
+                throw new IOException("Unexpected code " + response);
+            }
+
+            String responseBody = response.body().string();
+            return responseBody;
+        }
     }
 }
