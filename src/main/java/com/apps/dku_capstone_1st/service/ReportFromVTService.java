@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import java.io.IOException;
 
-//파일 리포트를 받으면 사용자에게 전송하는 동시에 MongoDB에 저장하는 서비스
+//파일 리포트를 요청하고 받는 서비스
 @Service
 public class ReportFromVTService {
 
@@ -23,7 +23,7 @@ public class ReportFromVTService {
     @Value("${virustotal.api.key}")
     private String apiKey;
 
-    public String getFileReport(String fileId) throws IOException { // WebClient로 바꿔서 구현해보기
+    public String getFileReport(String fileId) throws IOException { 
         Request request = new Request.Builder()
                 .url("https://www.virustotal.com/api/v3/files/" + fileId)
                 .get()

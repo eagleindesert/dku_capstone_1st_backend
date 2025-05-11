@@ -8,9 +8,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.apps.dku_capstone_1st.service.MainService1;
 
-import java.util.HashMap;
-import java.util.Map;
-
 //메인 서비스를 관리하는 컨트롤러로 할 예정
 @Controller
 public class MainService1Controller {
@@ -29,11 +26,8 @@ public class MainService1Controller {
     @PostMapping("/upload")
     @ResponseBody
     public ResponseEntity<?> uploadFile(@RequestParam("file") MultipartFile file) throws Exception {
-        Map<String, Object> response = new HashMap<>();
-
         String report = mainService1.mainServiceLogic1(file);
         return ResponseEntity.ok(report);
-
     }
 
     @ExceptionHandler(Exception.class)

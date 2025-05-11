@@ -42,14 +42,6 @@ public class ReportFromMLService {
         // 예를 들어, ML 모델이 JSON 형태의 보고서를 반환한다면 해당 클래스로 변경합니다.
         String mlResponse = restTemplate.postForObject(url, requestEntity, String.class);
 
-        // mlResponse를 OriginReportFromVT 객체로 변환하는 로직이 필요합니다.
-        // 이 부분은 ML 모델의 실제 응답 형식에 따라 구현해야 합니다.
-        // 예시: ObjectMapper를 사용하여 JSON 문자열을 객체로 변환
-        // ObjectMapper objectMapper = new ObjectMapper();
-        // OriginReportFromVT reportFromML = objectMapper.readValue(mlResponse,
-        // OriginReportFromVT.class);
-        // return reportFromML;
-
         return mlResponse;
     }
 }

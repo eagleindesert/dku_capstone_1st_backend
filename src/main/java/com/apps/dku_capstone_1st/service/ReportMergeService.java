@@ -15,13 +15,13 @@ public class ReportMergeService {
     }
 
     public String mergeReports(ReportFromVT reportFromVT) throws Exception {
-        String finalReport = "{" + "\"reportFromVT\":" + objectMapper.writeValueAsString(reportFromVT) + "}";
+        String finalReport = "{" + "\"reportfromVT\":" + objectMapper.writeValueAsString(reportFromVT) + "}";
         return finalReport;
     }
 
     public String mergeReports(ReportFromVT reportFromVT, ReportFromML reportFromML) throws Exception {
-        String finalReport = "{" + "\"reportFromVT\":" + objectMapper.writeValueAsString(reportFromVT) + "," +
-                "\"reportFromML\":" + objectMapper.writeValueAsString(reportFromML) + "}";
+        String finalReport = "{" + "\"reportfromVT\":" + objectMapper.writeValueAsString(reportFromVT) + "," +
+                "\"reportfromML\":" + objectMapper.writeValueAsString(reportFromML) + "}";
         return finalReport;
     }
 }

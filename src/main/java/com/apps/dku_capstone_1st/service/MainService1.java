@@ -80,7 +80,7 @@ public class MainService1 {
             finalReport = reportMergeService.mergeReports(reportFromVT);
         }
 
-        // 최종 보고서를 사용자에게 리턴 (프로토타입 로직)
+        // 최종 보고서를 사용자에게 리턴 
         return finalReport;
     }
 }
