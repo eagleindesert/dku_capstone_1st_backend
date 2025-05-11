@@ -1,5 +1,6 @@
 package com.apps.dku_capstone_1st.controller;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -27,15 +28,18 @@ public class MainService1Controller {
 
     @PostMapping("/upload")
     @ResponseBody
-    public ResponseEntity<?> uploadFile(@RequestParam("file") MultipartFile file) {
+    public ResponseEntity<?> uploadFile(@RequestParam("file") MultipartFile file) throws Exception {
         Map<String, Object> response = new HashMap<>();
-        try {
-            String report = mainService1.mainServiceLogic1(file);
-            return ResponseEntity.ok(report);
-        } catch (Exception ex) {
-            response.put("success", false);
-            response.put("message", "파일 업로드 실패: " + ex.getMessage());
-            return ResponseEntity.badRequest().body(response);
-        }
+
+        String report = mainService1.mainServiceLogic1(file);
+        return ResponseEntity.ok(report);
+
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<String> handleExceptions(Exception ex) {
+        return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body("오류 발생: " + ex.getMessage());
     }
 }
