@@ -45,6 +45,15 @@ public class DebugController1 {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/3")
+    @ResponseBody
+    public ResponseEntity<?> checkFile() {
+        String response = reportFromMLService.getReportFromML(
+                "fa54d10d-bef1-4bc9-82b5-ce4893358b39_com.wPremierCornerstoneRealtyAgentPortal_13436064_83AED230B6C8BC91B6AD53B0A0B9EAF7.apk");
+        System.out.println(response);
+        return ResponseEntity.ok("Debug1 Success\n");
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<String> handleExceptions(Exception ex) {
         return ResponseEntity
