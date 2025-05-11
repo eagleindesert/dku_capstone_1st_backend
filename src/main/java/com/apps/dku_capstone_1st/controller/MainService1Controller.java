@@ -5,7 +5,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.apps.dku_capstone_1st.model.reportfromVT.ReportFromVT;
 import com.apps.dku_capstone_1st.service.MainService1;
 
 import java.util.HashMap;
