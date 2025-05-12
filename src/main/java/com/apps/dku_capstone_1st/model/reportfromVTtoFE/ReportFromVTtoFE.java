@@ -1,6 +1,7 @@
 package com.apps.dku_capstone_1st.model.reportfromVTtoFE;
 
 import lombok.Data;
+
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
@@ -9,7 +10,7 @@ import com.apps.dku_capstone_1st.model.reportfromVTtoFE.embedded.*;
 
 @Data
 @Document(collection = "vtapireports")
-public class ReportFromVTtoFE {
+public class ReportFromVTToFE {
 
     @Id
     private String _id; // 자동 생성되는 MongoDB ID
@@ -19,20 +20,26 @@ public class ReportFromVTtoFE {
     public static class ReportData {
         @Field("id")
         private String id;
-        private String type;
-        private Links links;
+        /*
+         * private String type;
+         * private Links links;
+         */
+
         private Attributes attributes;
 
-        @Data
-        public static class Links {
-            private String self;
-        }
+        /*
+         * @Data
+         * public static class Links {
+         * private String self;
+         * }
+         */
     }
 
     @Data
     public static class Attributes {
-        //private Map<String, AnalysisResult> lastAnalysisResults;    //Map이라 경로가 잘 안먹나 하는 의심이 드는데, 이거 맞나? 모델을 손보자
-        private EnginesList lastAnalysisResults; 
+        // private Map<String, AnalysisResult> lastAnalysisResults; //Map이라 경로가 잘 안먹나 하는
+        // 의심이 드는데, 이거 맞나? 모델을 손보자
+        private EnginesList lastAnalysisResults;
         /*
          * private List<String> capabilitiesTags;
          * private Long creationDate;
