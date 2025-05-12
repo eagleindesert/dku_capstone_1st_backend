@@ -1,8 +1,6 @@
 package com.apps.dku_capstone_1st.controller;
 
 import java.util.List;
-import java.util.Optional;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -12,23 +10,26 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.apps.dku_capstone_1st.model.reportfromVTtoFE.ReportFromVTToFE;
+import com.apps.dku_capstone_1st.model.reportfromVTtoLLM.ReportFromVTToLLM;
 import com.apps.dku_capstone_1st.repository.ReportFromVTToFERepo;
+import com.apps.dku_capstone_1st.repository.ReportFromVTToLLMRepo;
 import com.apps.dku_capstone_1st.service.ReportFromMLService;
 import com.apps.dku_capstone_1st.service.ReportSaveService;
-import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 @RequestMapping("/debug1")
 public class DebugController1 {
     ReportFromMLService reportFromMLService;
-    ReportFromVTToFERepo finalReportRepo;
+    ReportFromVTToFERepo reportFromVTToFERepo;
+    ReportFromVTToLLMRepo reportFromVTToLLMRepo;
     ReportSaveService reportSaveService;
 
-    public DebugController1(ReportFromMLService reportFromMLService, ReportFromVTToFERepo finalReportRepo,
-            ReportSaveService reportSaveService) {
+    public DebugController1(ReportFromMLService reportFromMLService, ReportFromVTToFERepo reportFromVTToFERepo,
+            ReportSaveService reportSaveService, ReportFromVTToLLMRepo reportFromVTToLLMRepo) {
         this.reportFromMLService = reportFromMLService;
-        this.finalReportRepo = finalReportRepo;
+        this.reportFromVTToFERepo = reportFromVTToFERepo;
         this.reportSaveService = reportSaveService;
+        this.reportFromVTToLLMRepo = reportFromVTToLLMRepo;
     }
 
     @GetMapping("/1")
@@ -43,7 +44,7 @@ public class DebugController1 {
     @GetMapping("/2")
     @ResponseBody
     public ResponseEntity<?> checkIfUploaded() {
-        List<ReportFromVTToFE> response = finalReportRepo.findAll();
+        List<ReportFromVTToFE> response = reportFromVTToFERepo.findAll();
         return ResponseEntity.ok(response);
     }
 
@@ -59,14 +60,8 @@ public class DebugController1 {
     @GetMapping("/4")
     @ResponseBody
     public ResponseEntity<?> checkFile2() {
-        Optional<ReportFromVTToFE> response = finalReportRepo.findBy_id(
-                "64f1b0a2c4d3e8f7c8b4567a");
-        System.out.println(response);
-        return ResponseEntity.ok("Debug4 Success\n");
-    }
-
-    public String getMethodName(@RequestParam String param) {
-        return new String();
+        List <ReportFromVTToLLM> response = reportFromVTToLLMRepo.findAll();
+        return ResponseEntity.ok(response);
     }
 
     @ExceptionHandler(Exception.class)

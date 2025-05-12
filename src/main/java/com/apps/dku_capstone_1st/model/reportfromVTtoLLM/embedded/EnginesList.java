@@ -1,6 +1,8 @@
-package com.apps.dku_capstone_1st.model.reportfromVTtoFE.embedded;
+package com.apps.dku_capstone_1st.model.reportfromVTtoLLM.embedded;
 
 import org.springframework.data.mongodb.core.mapping.Field;
+
+import com.apps.dku_capstone_1st.model.reportfromVTtoFE.embedded.AnalysisResult;
 
 import lombok.Data;
 
