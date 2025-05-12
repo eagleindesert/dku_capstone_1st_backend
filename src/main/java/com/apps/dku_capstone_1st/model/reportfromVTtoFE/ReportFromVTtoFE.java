@@ -6,7 +6,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import com.apps.dku_capstone_1st.model.reportfromVTtoLLM.embedded.EnginesList;
+import com.apps.dku_capstone_1st.model.reportfromVTtoFE.embedded.EnginesList;
 
 @Data
 @Document(collection = "vtapireports")

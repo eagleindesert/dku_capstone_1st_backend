@@ -4,10 +4,12 @@ import lombok.Data;
 
 @Data
 public class AnalysisResult {
-   /*  private String category;
-    private String engineName;
-    private String engineUpdate;
-    private String engineVersion;
-    private String method; */
+    /*
+     * private String category;
+     * private String engineName;
+     * private String engineUpdate;
+     * private String engineVersion;
+     * private String method;
+     */
     private String result;
-} 
+}
