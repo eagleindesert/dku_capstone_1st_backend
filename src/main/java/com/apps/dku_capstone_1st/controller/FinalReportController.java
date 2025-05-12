@@ -4,7 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.apps.dku_capstone_1st.model.reportfromVT.ReportFromVT;
+import com.apps.dku_capstone_1st.model.reportfromVTtoFE.ReportFromVTtoFE;
 import com.apps.dku_capstone_1st.repository.ReportFromVTRepo;
 import com.apps.dku_capstone_1st.service.ReportSearchFromVTRepoService;
 
@@ -25,15 +25,15 @@ public class FinalReportController {
 
     // 모든 스캔 결과 조회
     @GetMapping("/scanresults")
-    public ResponseEntity<List<ReportFromVT>> getAllScanResults() {
-        List<ReportFromVT> scanResults = finalReportService.findAllDocuments();
+    public ResponseEntity<List<ReportFromVTtoFE>> getAllScanResults() {
+        List<ReportFromVTtoFE> scanResults = finalReportService.findAllDocuments();
         return ResponseEntity.ok(scanResults);
     }
 
     // 특정 스캔 결과 조회
     @GetMapping("/scanresults/{id}")
-    public ResponseEntity<ReportFromVT> getScanResultById(@PathVariable("id") String id) {
-        ReportFromVT scanResult = finalReportService.findDocumentById(id);
+    public ResponseEntity<ReportFromVTtoFE> getScanResultById(@PathVariable("id") String id) {
+        ReportFromVTtoFE scanResult = finalReportService.findDocumentById(id);
         return ResponseEntity.ok(scanResult);
     }
 

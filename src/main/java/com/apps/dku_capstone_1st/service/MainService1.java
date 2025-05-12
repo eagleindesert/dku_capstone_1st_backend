@@ -6,7 +6,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import com.apps.dku_capstone_1st.model.ReportFromML;
-import com.apps.dku_capstone_1st.model.reportfromVT.ReportFromVT;
+import com.apps.dku_capstone_1st.model.reportfromVTtoFE.ReportFromVTtoFE;
 import com.apps.dku_capstone_1st.repository.ReportFromMLRepo;
 import com.apps.dku_capstone_1st.repository.ReportFromVTRepo;
 
@@ -56,7 +56,7 @@ public class MainService1 {
         String reportIdFromVT = reportSaveService.saveFileReport(responseFromVT, "vtapireports");
 
         // MongoDB에 저장된 보고서를 ReportFromVTRepo를 사용하여 조회, 보고서 리턴
-        ReportFromVT reportFromVT = reportFromVTRepo.findById(reportIdFromVT).orElse(null);
+        ReportFromVTtoFE reportFromVT = reportFromVTRepo.findById(reportIdFromVT).orElse(null);
 
         // 파일이 apk 파일이면 발생되는 추가 로직 
         ReportFromML reportFromML = null;

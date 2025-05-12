@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.apps.dku_capstone_1st.model.reportfromVT.ReportFromVT;
+import com.apps.dku_capstone_1st.model.reportfromVTtoFE.ReportFromVTtoFE;
 import com.apps.dku_capstone_1st.repository.ReportFromVTRepo;
 import com.apps.dku_capstone_1st.service.ReportFromMLService;
 import com.apps.dku_capstone_1st.service.ReportSaveService;
@@ -41,7 +41,7 @@ public class DebugController1 {
     @GetMapping("/2")
     @ResponseBody
     public ResponseEntity<?> checkIfUploaded() {
-        List<ReportFromVT> response = finalReportRepo.findAll();
+        List<ReportFromVTtoFE> response = finalReportRepo.findAll();
         return ResponseEntity.ok(response);
     }
 

@@ -3,7 +3,7 @@ package com.apps.dku_capstone_1st.service;
 import org.springframework.stereotype.Service;
 
 import com.apps.dku_capstone_1st.model.ReportFromML;
-import com.apps.dku_capstone_1st.model.reportfromVT.ReportFromVT;
+import com.apps.dku_capstone_1st.model.reportfromVTtoFE.ReportFromVTtoFE;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Service
@@ -14,12 +14,12 @@ public class ReportMergeService {
         this.objectMapper = objectMapper;
     }
 
-    public String mergeReports(ReportFromVT reportFromVT) throws Exception {
+    public String mergeReports(ReportFromVTtoFE reportFromVT) throws Exception {
         String finalReport = "{" + "\"reportfromVT\":" + objectMapper.writeValueAsString(reportFromVT) + "}";
         return finalReport;
     }
 
-    public String mergeReports(ReportFromVT reportFromVT, ReportFromML reportFromML) throws Exception {
+    public String mergeReports(ReportFromVTtoFE reportFromVT, ReportFromML reportFromML) throws Exception {
         String finalReport = "{" + "\"reportfromVT\":" + objectMapper.writeValueAsString(reportFromVT) + "," +
                 "\"reportfromML\":" + objectMapper.writeValueAsString(reportFromML) + "}";
         return finalReport;

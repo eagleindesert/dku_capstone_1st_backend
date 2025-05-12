@@ -1,4 +1,4 @@
-package com.apps.dku_capstone_1st.model.reportfromVT.embedded;
+package com.apps.dku_capstone_1st.model.reportfromVTtoFE.embedded;
 
 import org.springframework.data.mongodb.core.mapping.Field;
 
