@@ -1,6 +1,8 @@
 package com.apps.dku_capstone_1st.controller;
 
 import java.util.List;
+import java.util.Optional;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -61,6 +63,13 @@ public class DebugController1 {
     @ResponseBody
     public ResponseEntity<?> checkFile2() {
         List <ReportFromVTToLLM> response = reportFromVTToLLMRepo.findAll();
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/5")
+    @ResponseBody
+    public ResponseEntity<?> checkFile3() {
+        Optional<ReportFromVTToLLM> response = reportFromVTToLLMRepo.findBy_id("681ecfcc86c499350f051f47");
         return ResponseEntity.ok(response);
     }
 

@@ -1,15 +1,23 @@
 package com.apps.dku_capstone_1st.model.reportfromVTtoLLM.embedded;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import org.springframework.data.mongodb.core.mapping.Field;
-
-import com.apps.dku_capstone_1st.model.reportfromVTtoFE.embedded.AnalysisResult;
 
 import lombok.Data;
 
 @Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class EnginesList {
     @Field("Bkav")
     AnalysisResult bkav;
+    // Bkav 필드에 대한 커스텀 getter
+    public AnalysisResult getBkav() {
+        if (this.bkav != null && this.bkav.wouldSerializeAsEmpty()) {
+            return null; // 내용이 비어있다면 null을 반환하여 EnginesList의 NON_EMPTY 규칙에 의해 제외
+        }
+        return this.bkav;
+    }
+
     @Field("Lionic")
     AnalysisResult lionic;
     @Field("Elastic")
