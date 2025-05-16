@@ -2,8 +2,6 @@ package com.apps.dku_capstone_1st.model.reportfromVTtoFE.embedded;
 
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import com.apps.dku_capstone_1st.model.reportfromVTtoFE.embedded.AnalysisResult;
-
 import lombok.Data;
 
 @Data
