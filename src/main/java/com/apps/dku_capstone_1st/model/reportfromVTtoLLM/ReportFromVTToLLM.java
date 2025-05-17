@@ -18,7 +18,6 @@ import lombok.Data;
 
 @Data
 @Document(collection = "vtapireports")
-@JsonInclude(JsonInclude.Include.NON_NULL) // null인 필드는 JSON에 포함되지 않음
 public class ReportFromVTToLLM {
     @Id
     private String _id; // 자동 생성되는 MongoDB ID
