@@ -5,9 +5,12 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
+
+import com.apps.dku_capstone_1st.model.ReportFromLLM;
 import com.apps.dku_capstone_1st.model.ReportFromML;
 import com.apps.dku_capstone_1st.model.reportfromVTtoFE.ReportFromVTToFE;
 import com.apps.dku_capstone_1st.model.reportfromVTtoLLM.ReportFromVTToLLM;
+import com.apps.dku_capstone_1st.repository.ReportFromLLMRepo;
 import com.apps.dku_capstone_1st.repository.ReportFromMLRepo;
 import com.apps.dku_capstone_1st.repository.ReportFromVTToFERepo;
 import com.apps.dku_capstone_1st.repository.ReportFromVTToLLMRepo;
@@ -28,12 +31,15 @@ public class MainService1 {
     private ReportFromVTToFERepo reportFromVTToFERepo;
     private ReportFromVTToLLMRepo reportFromVTToLLMRepo;
     private ReportMergeService reportMergeService;
+    private ReportFromLLMService reportFromLLMService;
+    private ReportFromLLMRepo reportFromLLMRepo;
 
     public MainService1(FileUploadService fileUploadService, ReportFromVTService virusTotalService,
             FileHashService fileHashService, ReportSaveService reportSaveService,
             ReportFromMLService reportFromMLService, ReportFromMLRepo reportFromMLRepo,
             ReportFromVTToFERepo reportFromVTRepo, ReportMergeService reportMergeService,
-            ReportFromVTToLLMRepo reportFromVTToLLMRepo) {
+            ReportFromVTToLLMRepo reportFromVTToLLMRepo, ReportFromLLMService reportFromLLMService,
+            ReportFromLLMRepo reportFromLLMRepo) {
         this.fileUploadService = fileUploadService;
         this.virusTotalService = virusTotalService;
         this.fileHashService = fileHashService;
@@ -43,6 +49,8 @@ public class MainService1 {
         this.reportFromVTToFERepo = reportFromVTRepo;
         this.reportMergeService = reportMergeService;
         this.reportFromVTToLLMRepo = reportFromVTToLLMRepo;
+        this.reportFromLLMService = reportFromLLMService;
+        this.reportFromLLMRepo = reportFromLLMRepo;
     }
 
     // FinalReport를 리턴하는 메인 로직
@@ -60,12 +68,12 @@ public class MainService1 {
         // ReportSaveService를 사용하여 보고서를 MongoDB에 저장, 보고서의 ObjectId 리턴
         String reportIdFromVT = reportSaveService.saveFileReport(responseFromVT, "vtapireports");
 
-        // MongoDB에 저장된 보고서를 ReportFromVTRepo를 사용하여 조회, 보고서 리턴
-        ReportFromVTToFE reportFromVT = reportFromVTToFERepo.findById(reportIdFromVT).orElse(null);
+        // MongoDB에 저장된 보고서를 ReportFromVTToFERepo를 사용하여 조회, 보고서 리턴
+        ReportFromVTToFE reportFromVTToFE = reportFromVTToFERepo.findById(reportIdFromVT).orElse(null);
 
-        // 파일이 apk 파일이면 발생되는 추가 로직 
+        // ML 로직, 파일이 apk 파일이면 발생되는 추가 로직
         ReportFromML reportFromML = null;
-        if (response.get("isApk") == "true") {
+        if ("true".equals(response.get("isApk"))) {
 
             // apk 파일인지 체크 후, apk 파일이면 머신러닝 모델에 전송하고 보고서 받음
             String responseFromML = reportFromMLService.getReportFromML(response.get("fileName"));
@@ -77,15 +85,26 @@ public class MainService1 {
             reportFromML = reportFromMLRepo.findById(reportIdFromML).orElse(null);
         }
 
-        // 최종 보고서 생성
-        String finalReport = null;
-        if (response.get("isApk") == "true") {
-            finalReport = reportMergeService.mergeReports(reportFromVT, reportFromML);
-        } else {
-            finalReport = reportMergeService.mergeReports(reportFromVT);
+        // LLM 모델 로직, 우선적으로 apk일 때만 발생하도록 설정
+        ReportFromLLM reportFromLLM = null;
+        if ("true".equals(response.get("isApk"))) {
+            String responseFromLLM = reportFromLLMService.getReportFromLLM(response.get("fileName"),
+                    reportFromVTToLLMRepo.findBy_id(reportIdFromVT));
+
+            String reportIdFromLLM = reportSaveService.saveFileReport(responseFromLLM, "reportfromLLM");
+
+            reportFromLLM = reportFromLLMRepo.findById(reportIdFromLLM).orElse(null);
         }
 
-        // 최종 보고서를 사용자에게 리턴 
+        // 최종 보고서 생성
+        String finalReport = null;
+        if ("true".equals(response.get("isApk"))) {
+            finalReport = reportMergeService.mergeReports(reportFromVTToFE, reportFromML, reportFromLLM);
+        } else {
+            finalReport = reportMergeService.mergeReports(reportFromVTToFE);
+        }
+
+        // 최종 보고서를 사용자에게 리턴
         return finalReport;
     }
 }

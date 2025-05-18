@@ -11,12 +11,20 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.apps.dku_capstone_1st.model.ReportFromLLM;
 import com.apps.dku_capstone_1st.model.reportfromVTtoFE.ReportFromVTToFE;
 import com.apps.dku_capstone_1st.model.reportfromVTtoLLM.ReportFromVTToLLM;
+import com.apps.dku_capstone_1st.repository.ReportFromLLMRepo;
 import com.apps.dku_capstone_1st.repository.ReportFromVTToFERepo;
 import com.apps.dku_capstone_1st.repository.ReportFromVTToLLMRepo;
+import com.apps.dku_capstone_1st.service.ReportFromLLMService;
 import com.apps.dku_capstone_1st.service.ReportFromMLService;
 import com.apps.dku_capstone_1st.service.ReportSaveService;
+
+import okhttp3.Response;
+
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
 @RequestMapping("/debug1")
@@ -24,14 +32,19 @@ public class DebugController1 {
     ReportFromMLService reportFromMLService;
     ReportFromVTToFERepo reportFromVTToFERepo;
     ReportFromVTToLLMRepo reportFromVTToLLMRepo;
+    ReportFromLLMRepo reportFromLLMRepo;
     ReportSaveService reportSaveService;
+    ReportFromLLMService reportFromLLMService;
 
     public DebugController1(ReportFromMLService reportFromMLService, ReportFromVTToFERepo reportFromVTToFERepo,
-            ReportSaveService reportSaveService, ReportFromVTToLLMRepo reportFromVTToLLMRepo) {
+            ReportSaveService reportSaveService, ReportFromVTToLLMRepo reportFromVTToLLMRepo,
+            ReportFromLLMRepo reportFromLLMRepo, ReportFromLLMService reportFromLLMService) {
         this.reportFromMLService = reportFromMLService;
         this.reportFromVTToFERepo = reportFromVTToFERepo;
         this.reportSaveService = reportSaveService;
         this.reportFromVTToLLMRepo = reportFromVTToLLMRepo;
+        this.reportFromLLMRepo = reportFromLLMRepo;
+        this.reportFromLLMService = reportFromLLMService;
     }
 
     @GetMapping("/1")
@@ -62,7 +75,7 @@ public class DebugController1 {
     @GetMapping("/4")
     @ResponseBody
     public ResponseEntity<?> checkFile2() {
-        List <ReportFromVTToLLM> response = reportFromVTToLLMRepo.findAll();
+        List<ReportFromVTToLLM> response = reportFromVTToLLMRepo.findAll();
         return ResponseEntity.ok(response);
     }
 
@@ -70,6 +83,21 @@ public class DebugController1 {
     @ResponseBody
     public ResponseEntity<?> checkFile3() {
         Optional<ReportFromVTToLLM> response = reportFromVTToLLMRepo.findBy_id("681ecfcc86c499350f051f47");
+        return ResponseEntity.ok(response);
+    }
+
+    //@GetMapping("/6")
+   /*  public ResponseEntity<?> addAttribute() {
+        String response = reportFromLLMService.getReportFromLLM(
+                "1a4b597c-6c7f-4abd-b912-86dc7f7a6d42_aim.crewlink_2A78EE65EE9AEADC89E7747BAFB81083.apk","d");
+        reportSaveService.saveFileReport(response, "reportfromLLM");
+        return ResponseEntity.ok(response);
+    } */
+
+    @GetMapping("/7")
+    @ResponseBody
+    public ResponseEntity<?> checkFile4() {
+        List<ReportFromLLM> response = reportFromLLMRepo.findAll();
         return ResponseEntity.ok(response);
     }
 

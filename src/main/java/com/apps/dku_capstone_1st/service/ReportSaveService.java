@@ -21,7 +21,10 @@ public class ReportSaveService {
             savedDocument = mongoTemplate.save(document, "vtapireports");
         } else if (collectionName.equals("reportfromML")) {
             savedDocument = mongoTemplate.save(document, "reportfromML");
-        } else {
+        } else if(collectionName.equals("reportfromLLM")) {
+            savedDocument = mongoTemplate.save(document, "reportfromLLM");
+        }
+        else {
             savedDocument = null;
         }
 
