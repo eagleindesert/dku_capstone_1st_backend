@@ -3,7 +3,7 @@ package com.apps.dku_capstone_1st.service;
 import org.springframework.stereotype.Service;
 
 import com.apps.dku_capstone_1st.model.ReportFromLLM;
-import com.apps.dku_capstone_1st.model.ReportFromML;
+import com.apps.dku_capstone_1st.model.reportfromML.ReportFromML;
 import com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoFE.ReportFromVTToFE;
 import com.fasterxml.jackson.databind.ObjectMapper;
 

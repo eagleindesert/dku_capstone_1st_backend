@@ -8,7 +8,7 @@ import org.springframework.data.mongodb.repository.Update;
 import org.springframework.stereotype.Repository;
 
 import com.apps.dku_capstone_1st.model.ReportFromLLM;
-import com.apps.dku_capstone_1st.model.ReportFromML;
+import com.apps.dku_capstone_1st.model.reportfromML.ReportFromML;
 
 @Repository
 public interface ReportFromLLMRepo extends MongoRepository<ReportFromLLM, String> {
