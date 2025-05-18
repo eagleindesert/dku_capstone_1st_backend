@@ -91,7 +91,7 @@ public class MainService1 {
 
             // apk 파일과 VirusTotal에서 받은 보고서를 LLM 모델에 전송하고 보고서 받음
             String responseFromLLM = reportFromLLMService.getReportFromLLM(response.get("fileName"),
-                    reportFromVTToLLMRepo.findById(reportIdFromVT));
+                    reportFromVTToLLMRepo.findById(reportIdFromVT).orElse(null));
 
             // ReportSaveService를 사용하여 LLM 모델에서 받은 보고서를 MongoDB에 저장, 보고서의 ObjectId 리턴
             String reportIdFromLLM = reportSaveService.saveFileReport(responseFromLLM, "reportfromLLM");
