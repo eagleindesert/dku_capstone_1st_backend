@@ -71,7 +71,7 @@ public class MainService1 {
         // MongoDB에 저장된 보고서를 ReportFromVTToFERepo를 사용하여 조회, 보고서 리턴
         ReportFromVTToFE reportFromVTToFE = reportFromVTToFERepo.findById(reportIdFromVT).orElse(null);
 
-        // ML 로직, 파일이 apk 파일이면 발생되는 추가 로직
+        /* // ML 로직, 파일이 apk 파일이면 발생되는 추가 로직
         ReportFromML reportFromML = null;
         if ("true".equals(response.get("isApk"))) {
 
@@ -83,7 +83,7 @@ public class MainService1 {
 
             // MongoDB에 저장된 보고서를 ReportFromMLRepo를 사용하여 조회, 보고서 리턴
             reportFromML = reportFromMLRepo.findById(reportIdFromML).orElse(null);
-        }
+        } */
 
         // LLM 모델 로직, 우선적으로 apk일 때만 발생하도록 설정
         ReportFromLLM reportFromLLM = null;
@@ -103,7 +103,7 @@ public class MainService1 {
         // 최종 보고서 생성
         String finalReport = null;
         if ("true".equals(response.get("isApk"))) {
-            finalReport = reportMergeService.mergeReports(reportFromVTToFE, reportFromML, reportFromLLM);
+            finalReport = reportMergeService.mergeReports(reportFromVTToFE, reportFromLLM);
         } else {
             finalReport = reportMergeService.mergeReports(reportFromVTToFE);
         }

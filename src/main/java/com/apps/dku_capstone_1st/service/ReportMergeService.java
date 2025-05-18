@@ -20,9 +20,8 @@ public class ReportMergeService {
         return finalReport;
     }
 
-    public String mergeReports(ReportFromVTToFE reportFromVT, ReportFromML reportFromML, ReportFromLLM reportFromLLM) throws Exception {
+    public String mergeReports(ReportFromVTToFE reportFromVT, ReportFromLLM reportFromLLM) throws Exception {
         String finalReport = "{" + "\"reportfromVT\":" + objectMapper.writeValueAsString(reportFromVT) + "," +
-                "\"reportfromML\":" + objectMapper.writeValueAsString(reportFromML) + "," +
                 "\"reportfromLLM\":" + objectMapper.writeValueAsString(reportFromLLM) + "}";
         return finalReport;
     }
