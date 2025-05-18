@@ -3,7 +3,7 @@ package com.apps.dku_capstone_1st.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.apps.dku_capstone_1st.model.reportfromVTtoFE.ReportFromVTToFE;
+import com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoFE.ReportFromVTToFE;
 import com.apps.dku_capstone_1st.repository.ReportFromVTToFERepo;
 
 import java.util.List;

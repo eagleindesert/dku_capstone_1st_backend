@@ -1,4 +1,4 @@
-package com.apps.dku_capstone_1st.model.reportfromVTtoLLM;
+package com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoLLM;
 
 import java.util.Map;
 
@@ -7,10 +7,10 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import com.apps.dku_capstone_1st.config.jackson.CustomAnalysisResultMapSerializer;
-import com.apps.dku_capstone_1st.model.reportfromVTtoLLM.embedded.AnalysisResult;
-import com.apps.dku_capstone_1st.model.reportfromVTtoLLM.embedded.AnalysisStats;
-import com.apps.dku_capstone_1st.model.reportfromVTtoLLM.embedded.AndroGuard;
-import com.apps.dku_capstone_1st.model.reportfromVTtoLLM.embedded.EnginesList;
+import com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoLLM.embedded.AnalysisStats;
+import com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoLLM.embedded.AndroGuard;
+import com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoLLM.embedded.EnginesList;
+import com.apps.dku_capstone_1st.model.reportfromVT.shared.AnalysisResult;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 

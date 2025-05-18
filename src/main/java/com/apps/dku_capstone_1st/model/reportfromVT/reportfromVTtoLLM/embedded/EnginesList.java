@@ -1,5 +1,6 @@
-package com.apps.dku_capstone_1st.model.reportfromVTtoLLM.embedded;
+package com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoLLM.embedded;
 
+import com.apps.dku_capstone_1st.model.reportfromVT.shared.AnalysisResult;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import org.springframework.data.mongodb.core.mapping.Field;
 

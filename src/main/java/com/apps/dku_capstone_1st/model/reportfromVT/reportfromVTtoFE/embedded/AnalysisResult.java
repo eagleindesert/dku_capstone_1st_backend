@@ -1,4 +1,4 @@
-package com.apps.dku_capstone_1st.model.reportfromVTtoLLM.embedded;
+package com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoFE.embedded;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonIgnore; // Import @JsonIgnore

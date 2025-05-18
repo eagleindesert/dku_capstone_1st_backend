@@ -1,6 +1,6 @@
 package com.apps.dku_capstone_1st.config.jackson;
 
-import com.apps.dku_capstone_1st.model.reportfromVTtoLLM.embedded.AnalysisResult;
+import com.apps.dku_capstone_1st.model.reportfromVT.shared.AnalysisResult;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.JsonSerializer;
 import com.fasterxml.jackson.databind.SerializerProvider;

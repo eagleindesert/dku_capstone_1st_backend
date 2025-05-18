@@ -1,4 +1,4 @@
-package com.apps.dku_capstone_1st.model.reportfromVTtoLLM.embedded;
+package com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoLLM.embedded;
 
 import java.util.Map;
 

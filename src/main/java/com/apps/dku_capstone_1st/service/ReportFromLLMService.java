@@ -12,7 +12,7 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 
-import com.apps.dku_capstone_1st.model.reportfromVTtoLLM.ReportFromVTToLLM;
+import com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoLLM.ReportFromVTToLLM;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;

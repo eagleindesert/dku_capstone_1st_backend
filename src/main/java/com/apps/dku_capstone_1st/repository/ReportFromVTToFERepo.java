@@ -6,7 +6,7 @@ import org.springframework.data.mongodb.repository.Query;
 import org.springframework.data.mongodb.repository.Update;
 import org.springframework.stereotype.Repository;
 
-import com.apps.dku_capstone_1st.model.reportfromVTtoFE.ReportFromVTToFE;
+import com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoFE.ReportFromVTToFE;
 
 import java.util.Optional;
 

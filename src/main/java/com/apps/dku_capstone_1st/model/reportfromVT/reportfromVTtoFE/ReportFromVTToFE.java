@@ -1,12 +1,17 @@
-package com.apps.dku_capstone_1st.model.reportfromVTtoFE;
+package com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoFE;
 
 import lombok.Data;
+
+import java.util.Map;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import com.apps.dku_capstone_1st.model.reportfromVTtoFE.embedded.EnginesList;
+import com.apps.dku_capstone_1st.config.jackson.CustomAnalysisResultMapSerializer;
+import com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoFE.embedded.AnalysisStats;
+import com.apps.dku_capstone_1st.model.reportfromVT.shared.AnalysisResult;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 @Data
 @Document(collection = "vtapireports")
@@ -39,7 +44,12 @@ public class ReportFromVTToFE {
     public static class Attributes {
         // private Map<String, AnalysisResult> lastAnalysisResults; //Map이라 경로가 잘 안먹나 하는
         // 의심이 드는데, 이거 맞나? 모델을 손보자
-        private EnginesList lastAnalysisResults;
+        @Field("last_analysis_results")
+        @JsonSerialize(using = CustomAnalysisResultMapSerializer.class) // 커스텀 시리얼라이저 사용
+        private Map<String, AnalysisResult> lastAnalysisResults;
+
+        @Field("last_analysis_stats")
+        private AnalysisStats lastAnalysisStats;
         /*
          * private List<String> capabilitiesTags;
          * private Long creationDate;
