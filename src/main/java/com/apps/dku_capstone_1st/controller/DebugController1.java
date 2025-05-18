@@ -82,7 +82,7 @@ public class DebugController1 {
     @GetMapping("/5")
     @ResponseBody
     public ResponseEntity<?> checkFile3() {
-        Optional<ReportFromVTToLLM> response = reportFromVTToLLMRepo.findBy_id("681ecfcc86c499350f051f47");
+        Optional<ReportFromVTToLLM> response = reportFromVTToLLMRepo.findById("681ecfcc86c499350f051f47");
         return ResponseEntity.ok(response);
     }
 

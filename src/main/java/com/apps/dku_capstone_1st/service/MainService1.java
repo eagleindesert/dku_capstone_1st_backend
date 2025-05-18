@@ -75,7 +75,7 @@ public class MainService1 {
         ReportFromML reportFromML = null;
         if ("true".equals(response.get("isApk"))) {
 
-            // apk 파일인지 체크 후, apk 파일이면 머신러닝 모델에 전송하고 보고서 받음
+            // 머신러닝 모델에 전송하고 보고서 받음
             String responseFromML = reportFromMLService.getReportFromML(response.get("fileName"));
 
             // ReportSaveService를 사용하여 머신러닝 모델에서 받은 보고서를 MongoDB에 저장, 보고서의 ObjectId 리턴
@@ -88,11 +88,15 @@ public class MainService1 {
         // LLM 모델 로직, 우선적으로 apk일 때만 발생하도록 설정
         ReportFromLLM reportFromLLM = null;
         if ("true".equals(response.get("isApk"))) {
-            String responseFromLLM = reportFromLLMService.getReportFromLLM(response.get("fileName"),
-                    reportFromVTToLLMRepo.findBy_id(reportIdFromVT));
 
+            // apk 파일과 VirusTotal에서 받은 보고서를 LLM 모델에 전송하고 보고서 받음
+            String responseFromLLM = reportFromLLMService.getReportFromLLM(response.get("fileName"),
+                    reportFromVTToLLMRepo.findById(reportIdFromVT));
+
+            // ReportSaveService를 사용하여 LLM 모델에서 받은 보고서를 MongoDB에 저장, 보고서의 ObjectId 리턴
             String reportIdFromLLM = reportSaveService.saveFileReport(responseFromLLM, "reportfromLLM");
 
+            // MongoDB에 저장된 보고서를 ReportFromLLMRepo를 사용하여 조회, 보고서 리턴
             reportFromLLM = reportFromLLMRepo.findById(reportIdFromLLM).orElse(null);
         }
 
