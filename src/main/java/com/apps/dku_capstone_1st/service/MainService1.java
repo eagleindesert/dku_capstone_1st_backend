@@ -54,7 +54,7 @@ public class MainService1 {
     }
 
     // FinalReport를 리턴하는 메인 로직
-    public String mainServiceLogic1(MultipartFile file) throws Exception {
+    public String mainService1Logic(MultipartFile file) throws Exception {
 
         // 파일 업로드 후 디렉토리에 저장, 파일 이름 리턴
         Map<String, String> response = fileUploadService.storeFile(file);

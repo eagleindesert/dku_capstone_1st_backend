@@ -8,7 +8,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.apps.dku_capstone_1st.service.MainService1;
 
-//메인 서비스를 관리하는 컨트롤러로 할 예정
+//파일 업로드 서비스를 위한 컨트롤러
 @Controller
 public class MainService1Controller {
 
@@ -26,7 +26,7 @@ public class MainService1Controller {
     @PostMapping("/upload")
     @ResponseBody
     public ResponseEntity<?> uploadFile(@RequestParam("file") MultipartFile file) throws Exception {
-        String report = mainService1.mainServiceLogic1(file);
+        String report = mainService1.mainService1Logic(file);
         return ResponseEntity.ok(report);
     }
 

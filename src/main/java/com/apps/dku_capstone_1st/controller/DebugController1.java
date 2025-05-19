@@ -17,6 +17,7 @@ import com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoLLM.ReportFrom
 import com.apps.dku_capstone_1st.repository.ReportFromLLMRepo;
 import com.apps.dku_capstone_1st.repository.ReportFromVTToFERepo;
 import com.apps.dku_capstone_1st.repository.ReportFromVTToLLMRepo;
+import com.apps.dku_capstone_1st.service.ChatFromLLMService;
 import com.apps.dku_capstone_1st.service.ReportFromLLMService;
 import com.apps.dku_capstone_1st.service.ReportFromMLService;
 import com.apps.dku_capstone_1st.service.ReportSaveService;
@@ -35,10 +36,13 @@ public class DebugController1 {
     ReportFromLLMRepo reportFromLLMRepo;
     ReportSaveService reportSaveService;
     ReportFromLLMService reportFromLLMService;
+    ChatFromLLMService chatFromLLMService;
 
     public DebugController1(ReportFromMLService reportFromMLService, ReportFromVTToFERepo reportFromVTToFERepo,
             ReportSaveService reportSaveService, ReportFromVTToLLMRepo reportFromVTToLLMRepo,
-            ReportFromLLMRepo reportFromLLMRepo, ReportFromLLMService reportFromLLMService) {
+            ReportFromLLMRepo reportFromLLMRepo, ReportFromLLMService reportFromLLMService,
+            ChatFromLLMService chatFromLLMService) {
+        this.chatFromLLMService = chatFromLLMService;
         this.reportFromMLService = reportFromMLService;
         this.reportFromVTToFERepo = reportFromVTToFERepo;
         this.reportSaveService = reportSaveService;
@@ -86,18 +90,28 @@ public class DebugController1 {
         return ResponseEntity.ok(response);
     }
 
-    //@GetMapping("/6")
-   /*  public ResponseEntity<?> addAttribute() {
-        String response = reportFromLLMService.getReportFromLLM(
-                "1a4b597c-6c7f-4abd-b912-86dc7f7a6d42_aim.crewlink_2A78EE65EE9AEADC89E7747BAFB81083.apk","d");
-        reportSaveService.saveFileReport(response, "reportfromLLM");
-        return ResponseEntity.ok(response);
-    } */
+    // @GetMapping("/6")
+    /*
+     * public ResponseEntity<?> addAttribute() {
+     * String response = reportFromLLMService.getReportFromLLM(
+     * "1a4b597c-6c7f-4abd-b912-86dc7f7a6d42_aim.crewlink_2A78EE65EE9AEADC89E7747BAFB81083.apk"
+     * ,"d");
+     * reportSaveService.saveFileReport(response, "reportfromLLM");
+     * return ResponseEntity.ok(response);
+     * }
+     */
 
     @GetMapping("/7")
     @ResponseBody
     public ResponseEntity<?> checkFile4() {
         List<ReportFromLLM> response = reportFromLLMRepo.findAll();
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/8")
+    @ResponseBody
+    public ResponseEntity<?> checkChat() {
+        String response = chatFromLLMService.chatWithLLM("681ecfcc86c499350f051f47", "이 앱이 안전한가?");
         return ResponseEntity.ok(response);
     }
 
