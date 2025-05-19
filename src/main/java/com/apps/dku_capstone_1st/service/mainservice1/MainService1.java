@@ -1,4 +1,4 @@
-package com.apps.dku_capstone_1st.service;
+package com.apps.dku_capstone_1st.service.mainservice1;
 
 import java.util.Map;
 
@@ -14,6 +14,7 @@ import com.apps.dku_capstone_1st.repository.ReportFromLLMRepo;
 import com.apps.dku_capstone_1st.repository.ReportFromMLRepo;
 import com.apps.dku_capstone_1st.repository.ReportFromVTToFERepo;
 import com.apps.dku_capstone_1st.repository.ReportFromVTToLLMRepo;
+import com.apps.dku_capstone_1st.service.ReportSaveService;
 
 // 이 서비스는 MainService1의 비즈니스 로직을 처리함
 // 파일 업로드, 분석 요청, 결과 저장, 결과 리턴 등의 일련의 과정을 처리하는 서비스

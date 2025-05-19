@@ -1,4 +1,4 @@
-package com.apps.dku_capstone_1st.service;
+package com.apps.dku_capstone_1st.service.mainservice1;
 
 import org.springframework.stereotype.Service;
 

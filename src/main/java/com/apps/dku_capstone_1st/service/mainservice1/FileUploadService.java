@@ -1,10 +1,11 @@
-package com.apps.dku_capstone_1st.service;
+package com.apps.dku_capstone_1st.service.mainservice1;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.apps.dku_capstone_1st.controller.VirusTotalController;
+import com.apps.dku_capstone_1st.service.ReportSearchFromVTRepoService;
 
 import jakarta.annotation.PostConstruct;
 import java.io.IOException;

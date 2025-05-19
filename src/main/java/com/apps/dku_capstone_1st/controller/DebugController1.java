@@ -17,10 +17,10 @@ import com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoLLM.ReportFrom
 import com.apps.dku_capstone_1st.repository.ReportFromLLMRepo;
 import com.apps.dku_capstone_1st.repository.ReportFromVTToFERepo;
 import com.apps.dku_capstone_1st.repository.ReportFromVTToLLMRepo;
-import com.apps.dku_capstone_1st.service.ChatFromLLMService;
-import com.apps.dku_capstone_1st.service.ReportFromLLMService;
-import com.apps.dku_capstone_1st.service.ReportFromMLService;
 import com.apps.dku_capstone_1st.service.ReportSaveService;
+import com.apps.dku_capstone_1st.service.mainservice1.ReportFromLLMService;
+import com.apps.dku_capstone_1st.service.mainservice1.ReportFromMLService;
+import com.apps.dku_capstone_1st.service.mainservice2.ChatFromLLMService;
 
 import okhttp3.Response;
 

@@ -6,7 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.apps.dku_capstone_1st.service.MainService1;
+import com.apps.dku_capstone_1st.service.mainservice1.MainService1;
 
 //파일 업로드 서비스를 위한 컨트롤러
 @Controller

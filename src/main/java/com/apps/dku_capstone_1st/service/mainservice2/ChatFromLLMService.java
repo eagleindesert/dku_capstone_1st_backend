@@ -1,4 +1,4 @@
-package com.apps.dku_capstone_1st.service;
+package com.apps.dku_capstone_1st.service.mainservice2;
 
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.HttpEntity;

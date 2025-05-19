@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import com.apps.dku_capstone_1st.service.MainService2;
+import com.apps.dku_capstone_1st.service.mainservice2.MainService2;
 
 import okhttp3.Response;
 

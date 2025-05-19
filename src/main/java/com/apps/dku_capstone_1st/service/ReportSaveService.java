@@ -23,6 +23,8 @@ public class ReportSaveService {
             savedDocument = mongoTemplate.save(document, "reportfromML");
         } else if(collectionName.equals("reportfromLLM")) {
             savedDocument = mongoTemplate.save(document, "reportfromLLM");
+        } else if(collectionName.equals("chatlogwithLLM")) {
+            savedDocument = mongoTemplate.save(document, "chatlogwithLLM");
         }
         else {
             savedDocument = null;
