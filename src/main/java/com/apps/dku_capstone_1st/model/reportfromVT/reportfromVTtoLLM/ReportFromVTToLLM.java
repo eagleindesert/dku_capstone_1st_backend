@@ -31,6 +31,7 @@ public class ReportFromVTToLLM {
     }
 
     @Data
+    @JsonInclude(JsonInclude.Include.NON_NULL) // null 필드는 JSON에 포함되지 않음
     public static class Attributes {
         private AndroGuard androguard;
 
