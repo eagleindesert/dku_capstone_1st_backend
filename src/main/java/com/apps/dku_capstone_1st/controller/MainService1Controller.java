@@ -1,5 +1,6 @@
 package com.apps.dku_capstone_1st.controller;
 
+import org.bson.Document;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -26,7 +27,7 @@ public class MainService1Controller {
     @PostMapping("/upload")
     @ResponseBody
     public ResponseEntity<?> uploadFile(@RequestParam("file") MultipartFile file) throws Exception {
-        String report = mainService1.mainService1Logic(file);
+        Document report = mainService1.mainService1Logic(file);
         return ResponseEntity.ok(report);
     }
 

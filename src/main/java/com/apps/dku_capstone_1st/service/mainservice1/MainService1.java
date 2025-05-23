@@ -2,6 +2,7 @@ package com.apps.dku_capstone_1st.service.mainservice1;
 
 import java.util.Map;
 
+import org.bson.Document;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -55,7 +56,7 @@ public class MainService1 {
     }
 
     // FinalReport를 리턴하는 메인 로직
-    public String mainService1Logic(MultipartFile file) throws Exception {
+    public Document mainService1Logic(MultipartFile file) throws Exception {
 
         // 파일 업로드 후 디렉토리에 저장, 파일 이름 리턴
         Map<String, String> response = fileUploadService.storeFile(file);
@@ -102,7 +103,7 @@ public class MainService1 {
         }
 
         // 최종 보고서 생성
-        String finalReport = null;
+        Document finalReport = null;
         if ("true".equals(response.get("isApk"))) {
             finalReport = reportMergeService.mergeReports(reportFromVTToFE, reportFromLLM);
         } else {

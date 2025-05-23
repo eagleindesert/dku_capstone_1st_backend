@@ -23,6 +23,12 @@ public class AnalysisResult {
             return null; // If category is "undetected", return null to have it excluded
         } else if ("type-unsupported".equals(this.category)) {
             return null; // If category is "type-unsupported", return null
+        } else if("failure".equals(this.category)) {
+            return null; // If category is "failure", return null
+        } else if("timeout".equals(this.category)) {
+            return null; // If category is "timeout", return null
+        } else if("confirmed-timeout".equals(this.category)) {
+            return null; // If category is "confirmed-timeout", return null
         }
         return this.category; // Otherwise, return the actual value
     }
