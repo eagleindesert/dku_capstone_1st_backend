@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import com.apps.dku_capstone_1st.model.ChatLogWithLLM;
 import com.apps.dku_capstone_1st.repository.ChatLogWithLLMRepo;
 import com.apps.dku_capstone_1st.service.ReportSaveService;
+import com.apps.dku_capstone_1st.util.TimeReturnUtil;
 
 // 채팅 기능을 위한 서비스
 @Service
@@ -14,9 +15,12 @@ public class MainService2 {
     private ChatManageService chatManageService;
     private ReportSaveService reportSaveService;
     private ChatLogWithLLMRepo chatLogWithLLMRepo;
+    private TimeReturnUtil timeReturnUtil;
 
     public MainService2(ChatFromLLMService chatFromLLMService, ChatManageService chatManageService,
-            ReportSaveService reportSaveService, ChatLogWithLLMRepo chatLogWithLLMRepo) {
+            ReportSaveService reportSaveService, ChatLogWithLLMRepo chatLogWithLLMRepo,
+            TimeReturnUtil timeReturnUtil) {
+        this.timeReturnUtil = timeReturnUtil;
         this.chatLogWithLLMRepo = chatLogWithLLMRepo;
         this.reportSaveService = reportSaveService;
         this.chatManageService = chatManageService;
@@ -24,18 +28,14 @@ public class MainService2 {
 
     }
 
-    public String mainService2Logic(String id, String message) {
+    public String mainService2Logic(String id, String questionOfUser) {
 
-        String responseOfLLM = chatFromLLMService.chatWithLLM(id, message);
+        String savedChatId = chatManageService.saveChat(timeReturnUtil.getCurrentFormattedDateTime(), "user", questionOfUser);
 
-        String editedChat = chatManageService.editChat(message);
+        String answerOfLLM = chatFromLLMService.chatWithLLM(id, questionOfUser);
 
-        String savedChatId = reportSaveService.saveFileReport(editedChat, "chatlogwithLLM");
+        savedChatId = chatManageService.saveChat(timeReturnUtil.getCurrentFormattedDateTime(), "LLM", answerOfLLM);
 
-        ChatLogWithLLM chatLogWithLLM = chatLogWithLLMRepo.findById(savedChatId).orElse(null);
-
-        System.out.println(chatLogWithLLM);
-
-        return responseOfLLM;
+        return answerOfLLM;
     }
 }

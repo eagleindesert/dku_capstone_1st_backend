@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.SerializerProvider;
 
 import java.io.IOException;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class CustomAnalysisResultMapSerializer extends JsonSerializer<Map<String, AnalysisResult>> {
 
@@ -17,15 +18,24 @@ public class CustomAnalysisResultMapSerializer extends JsonSerializer<Map<String
             return;
         }
 
-        gen.writeStartObject();
-        for (Map.Entry<String, AnalysisResult> entry : valueMap.entrySet()) {
-            String key = entry.getKey();
-            AnalysisResult analysisResult = entry.getValue();
+        // Filter the map to include only entries that are not null and would not serialize as empty.
+        Map<String, AnalysisResult> filteredMap = valueMap.entrySet().stream()
+                .filter(entry -> {
+                    AnalysisResult analysisResult = entry.getValue();
+                    return analysisResult != null && !analysisResult.wouldSerializeAsEmpty();
+                })
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
 
-            // AnalysisResult가 null이 아니고, 직렬화 시 비어있지 않을 경우에만 맵에 포함
-            if (analysisResult != null && !analysisResult.wouldSerializeAsEmpty()) {
-                gen.writeObjectField(key, analysisResult);
-            }
+        // If the filtered map is empty, then the original map was effectively empty.
+        if (filteredMap.isEmpty()) {
+            gen.writeNull(); // Serialize as JSON null
+            return;
+        }
+
+        // Otherwise, serialize the non-empty filtered map.
+        gen.writeStartObject();
+        for (Map.Entry<String, AnalysisResult> entry : filteredMap.entrySet()) {
+            gen.writeObjectField(entry.getKey(), entry.getValue());
         }
         gen.writeEndObject();
     }

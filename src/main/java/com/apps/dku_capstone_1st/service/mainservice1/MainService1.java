@@ -73,34 +73,34 @@ public class MainService1 {
         // MongoDB에 저장된 보고서를 ReportFromVTToFERepo를 사용하여 조회, 보고서 리턴
         ReportFromVTToFE reportFromVTToFE = reportFromVTToFERepo.findById(reportIdFromVT).orElse(null);
 
-        /* // ML 로직, 파일이 apk 파일이면 발생되는 추가 로직
-        ReportFromML reportFromML = null;
-        if ("true".equals(response.get("isApk"))) {
+        /*
+         * // ML 로직, 파일이 apk 파일이면 발생되는 추가 로직
+         * ReportFromML reportFromML = null;
+         * if ("true".equals(response.get("isApk"))) {
+         * 
+         * // 머신러닝 모델에 전송하고 보고서 받음
+         * String responseFromML =
+         * reportFromMLService.getReportFromML(response.get("fileName"));
+         * 
+         * // ReportSaveService를 사용하여 머신러닝 모델에서 받은 보고서를 MongoDB에 저장, 보고서의 ObjectId 리턴
+         * String reportIdFromML = reportSaveService.saveFileReport(responseFromML,
+         * "reportfromML");
+         * 
+         * // MongoDB에 저장된 보고서를 ReportFromMLRepo를 사용하여 조회, 보고서 리턴
+         * reportFromML = reportFromMLRepo.findById(reportIdFromML).orElse(null);
+         * }
+         */
 
-            // 머신러닝 모델에 전송하고 보고서 받음
-            String responseFromML = reportFromMLService.getReportFromML(response.get("fileName"));
+        // LLM 모델 로직
+        // apk 파일과 VirusTotal에서 받은 보고서를 LLM 모델에 전송하고 보고서 받음
+        String responseFromLLM = reportFromLLMService.getReportFromLLM(response.get("fileName"),
+                reportFromVTToLLMRepo.findById(reportIdFromVT).orElse(null));
 
-            // ReportSaveService를 사용하여 머신러닝 모델에서 받은 보고서를 MongoDB에 저장, 보고서의 ObjectId 리턴
-            String reportIdFromML = reportSaveService.saveFileReport(responseFromML, "reportfromML");
+        // ReportSaveService를 사용하여 LLM 모델에서 받은 보고서를 MongoDB에 저장, 보고서의 ObjectId 리턴
+        String reportIdFromLLM = reportSaveService.saveFileReport(responseFromLLM, "reportfromLLM");
 
-            // MongoDB에 저장된 보고서를 ReportFromMLRepo를 사용하여 조회, 보고서 리턴
-            reportFromML = reportFromMLRepo.findById(reportIdFromML).orElse(null);
-        } */
-
-        // LLM 모델 로직, 우선적으로 apk일 때만 발생하도록 설정
-        ReportFromLLM reportFromLLM = null;
-        if ("true".equals(response.get("isApk"))) {
-
-            // apk 파일과 VirusTotal에서 받은 보고서를 LLM 모델에 전송하고 보고서 받음
-            String responseFromLLM = reportFromLLMService.getReportFromLLM(response.get("fileName"),
-                    reportFromVTToLLMRepo.findById(reportIdFromVT).orElse(null));
-
-            // ReportSaveService를 사용하여 LLM 모델에서 받은 보고서를 MongoDB에 저장, 보고서의 ObjectId 리턴
-            String reportIdFromLLM = reportSaveService.saveFileReport(responseFromLLM, "reportfromLLM");
-
-            // MongoDB에 저장된 보고서를 ReportFromLLMRepo를 사용하여 조회, 보고서 리턴
-            reportFromLLM = reportFromLLMRepo.findById(reportIdFromLLM).orElse(null);
-        }
+        // MongoDB에 저장된 보고서를 ReportFromLLMRepo를 사용하여 조회, 보고서 리턴
+        ReportFromLLM reportFromLLM = reportFromLLMRepo.findById(reportIdFromLLM).orElse(null);
 
         // 최종 보고서 생성
         Document finalReport = null;
