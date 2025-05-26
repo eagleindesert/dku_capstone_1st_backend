@@ -99,6 +99,7 @@ public class MainService1 {
          */
 
         // LLM 모델 로직
+        // LLM 모델에 전송할 보고서를 생성
         ReportFromVTToLLM reportFromVTToLLM = mongoTemplate.getConverter().read(ReportFromVTToLLM.class, rawReportFromVT);
 
         // apk 파일과 VirusTotal에서 받은 보고서를 LLM 모델에 전송하고 보고서 받음
