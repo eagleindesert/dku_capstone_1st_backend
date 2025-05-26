@@ -106,7 +106,7 @@ public class MainService1 {
         String responseFromLLM = reportFromLLMService.getReportFromLLM(response.get("fileName"),
                 reportFromVTToLLM);
 
-        // ReportSaveService를 사용하여 LLM 모델에서 받은 보고서를 MongoDB에 저장, 
+        // ReportSaveService를 사용하여 LLM 모델에서 받은 보고서를 MongoDB에 저장, rawReportFromLLM 리턴
         Document rawReportFromLLM = reportSaveService.saveFileReport(responseFromLLM,
                 "reportfromLLM");
 
