@@ -18,7 +18,7 @@ public class ReportMergeService {
         this.objectMapper = objectMapper;
     }
 
-    public Document mergeReports(ReportFromVTToFE reportFromVT) { // Changed return type and removed throws Exception
+    public Document mergeReports(ReportFromVTToFE reportFromVT) { // 그냥 finalReport=reportFromVT를 리턴하도록 변경
         Document finalReport = new Document();
         @SuppressWarnings("unchecked")
         Map<String, Object> reportFromVTMap = objectMapper.convertValue(reportFromVT, Map.class);
@@ -26,7 +26,7 @@ public class ReportMergeService {
         return finalReport;
     }
 
-    public Document mergeReports(ReportFromVTToFE reportFromVT, ReportFromLLM reportFromLLM) { // Changed return type and removed throws Exception
+    public Document mergeReports(ReportFromVTToFE reportFromVT, ReportFromLLM reportFromLLM) { 
         Document finalReport = new Document();
         @SuppressWarnings("unchecked")
         Map<String, Object> reportFromVTMap = objectMapper.convertValue(reportFromVT, Map.class);
