@@ -12,7 +12,7 @@ public class ReportSaveService {
         this.mongoTemplate = mongoTemplate;
     }
 
-    public String saveFileReport(String jsonString, String collectionName) {
+    public Document saveFileReport(String jsonString, String collectionName) {
         // String을 MongoDB Document로 변환
         Document document = Document.parse(jsonString);
         Document savedDocument;
@@ -30,6 +30,6 @@ public class ReportSaveService {
             savedDocument = null;
         }
 
-        return savedDocument.get("_id").toString(); // 저장된 문서의 ID를 반환
+        return savedDocument; // 저장된 문서를 반환
     }
 }

@@ -4,6 +4,7 @@ import java.util.Map;
 
 import org.bson.Document;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -16,6 +17,7 @@ import com.apps.dku_capstone_1st.repository.ReportFromMLRepo;
 import com.apps.dku_capstone_1st.repository.ReportFromVTToFERepo;
 import com.apps.dku_capstone_1st.repository.ReportFromVTToLLMRepo;
 import com.apps.dku_capstone_1st.service.ReportSaveService;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 // 이 서비스는 MainService1의 비즈니스 로직을 처리함
 // 파일 업로드, 분석 요청, 결과 저장, 결과 리턴 등의 일련의 과정을 처리하는 서비스
@@ -35,13 +37,18 @@ public class MainService1 {
     private ReportMergeService reportMergeService;
     private ReportFromLLMService reportFromLLMService;
     private ReportFromLLMRepo reportFromLLMRepo;
+    private ObjectMapper objectMapper;
+    private MongoTemplate mongoTemplate;
 
     public MainService1(FileUploadService fileUploadService, ReportFromVTService virusTotalService,
             FileHashService fileHashService, ReportSaveService reportSaveService,
             ReportFromMLService reportFromMLService, ReportFromMLRepo reportFromMLRepo,
             ReportFromVTToFERepo reportFromVTRepo, ReportMergeService reportMergeService,
             ReportFromVTToLLMRepo reportFromVTToLLMRepo, ReportFromLLMService reportFromLLMService,
-            ReportFromLLMRepo reportFromLLMRepo) {
+            ReportFromLLMRepo reportFromLLMRepo, ObjectMapper objectMapper,
+            MongoTemplate mongoTemplate) {
+        this.mongoTemplate = mongoTemplate;
+        this.objectMapper = objectMapper;
         this.fileUploadService = fileUploadService;
         this.virusTotalService = virusTotalService;
         this.fileHashService = fileHashService;
@@ -67,11 +74,11 @@ public class MainService1 {
         // VirusTotalService를 사용하여 파일 해시값을 VirusTotal에 전송하고 보고서 받음
         String responseFromVT = virusTotalService.getFileReport(fileHash);
 
-        // ReportSaveService를 사용하여 보고서를 MongoDB에 저장, 보고서의 ObjectId 리턴
-        String reportIdFromVT = reportSaveService.saveFileReport(responseFromVT, "vtapireports");
+        // ReportSaveService를 사용하여 보고서를 MongoDB에 저장, rawReportFromVT 리턴
+        Document rawReportFromVT = reportSaveService.saveFileReport(responseFromVT, "vtapireports");
 
-        // MongoDB에 저장된 보고서를 ReportFromVTToFERepo를 사용하여 조회, 보고서 리턴
-        ReportFromVTToFE reportFromVTToFE = reportFromVTToFERepo.findById(reportIdFromVT).orElse(null);
+        // reportFromVT 를 ReportFromVTToFE 형식으로 변환
+        ReportFromVTToFE reportFromVTToFE = mongoTemplate.getConverter().read(ReportFromVTToFE.class, rawReportFromVT);
 
         /*
          * // ML 로직, 파일이 apk 파일이면 발생되는 추가 로직
@@ -92,15 +99,18 @@ public class MainService1 {
          */
 
         // LLM 모델 로직
+        ReportFromVTToLLM reportFromVTToLLM = mongoTemplate.getConverter().read(ReportFromVTToLLM.class, rawReportFromVT);
+
         // apk 파일과 VirusTotal에서 받은 보고서를 LLM 모델에 전송하고 보고서 받음
         String responseFromLLM = reportFromLLMService.getReportFromLLM(response.get("fileName"),
-                reportFromVTToLLMRepo.findById(reportIdFromVT).orElse(null));
+                reportFromVTToLLM);
 
-        // ReportSaveService를 사용하여 LLM 모델에서 받은 보고서를 MongoDB에 저장, 보고서의 ObjectId 리턴
-        String reportIdFromLLM = reportSaveService.saveFileReport(responseFromLLM, "reportfromLLM");
+        // ReportSaveService를 사용하여 LLM 모델에서 받은 보고서를 MongoDB에 저장, 
+        Document rawReportFromLLM = reportSaveService.saveFileReport(responseFromLLM,
+                "reportfromLLM");
 
-        // MongoDB에 저장된 보고서를 ReportFromLLMRepo를 사용하여 조회, 보고서 리턴
-        ReportFromLLM reportFromLLM = reportFromLLMRepo.findById(reportIdFromLLM).orElse(null);
+        // rawReportFromLLM를 ReportFromLLM 형식으로 변환
+        ReportFromLLM reportFromLLM = mongoTemplate.getConverter().read(ReportFromLLM.class, rawReportFromLLM);
 
         // 최종 보고서 생성
         Document finalReport = null;
