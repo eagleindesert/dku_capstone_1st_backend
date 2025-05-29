@@ -30,11 +30,11 @@ public class MainService2 {
 
     public String mainService2Logic(String id, String questionOfUser) {
 
-        String savedChatId = chatManageService.saveChat(timeReturnUtil.getCurrentFormattedDateTime(), "user", questionOfUser);
+        chatManageService.saveChat(timeReturnUtil.getCurrentFormattedDateTime(), "user", questionOfUser);
 
         String answerOfLLM = chatFromLLMService.chatWithLLM(id, questionOfUser);
 
-        savedChatId = chatManageService.saveChat(timeReturnUtil.getCurrentFormattedDateTime(), "LLM", answerOfLLM);
+        chatManageService.saveChat(timeReturnUtil.getCurrentFormattedDateTime(), "LLM", answerOfLLM);
 
         return answerOfLLM;
     }

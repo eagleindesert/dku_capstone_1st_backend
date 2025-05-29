@@ -12,13 +12,13 @@ public class ChatManageService{
     @Autowired
     private ChatLogWithLLMRepo chatLogWithLLMRepo;
 
-    public String saveChat(String date, String from, String text) {
+    public ChatLogWithLLM saveChat(String date, String from, String text) {
         ChatLogWithLLM chatLog = new ChatLogWithLLM();
         chatLog.setDate(date);
         chatLog.setFrom(from);
         chatLog.setText(text);
         
         ChatLogWithLLM savedChatLog = chatLogWithLLMRepo.save(chatLog);
-        return savedChatLog.get_id();
+        return savedChatLog;
     }
 }
