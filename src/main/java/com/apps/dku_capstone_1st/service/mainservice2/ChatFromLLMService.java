@@ -28,8 +28,8 @@ public class ChatFromLLMService {
         headers.setContentType(MediaType.MULTIPART_FORM_DATA);
 
         MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
-        body.add("json_string", reportFromVTToLLMRepo.findById(id)); // "file"은 서버에서 파일을 받는 파라미터 이름이어야 합니다.
-        body.add("question", message); // JSON 문자열 추가
+        body.add("json_string", reportFromVTToLLMRepo.findById(id)); 
+        body.add("question", message);
 
         HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, headers);
 

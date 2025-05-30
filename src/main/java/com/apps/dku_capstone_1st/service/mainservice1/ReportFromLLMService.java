@@ -49,4 +49,23 @@ public class ReportFromLLMService {
 
         return LLMResponse;
     }
+
+    public String getReportFromLLM(ReportFromVTToLLM reportFromVTToLLM) {
+        String url = "http://localhost:5000/analyze"; // 머신러닝 모델의 URL
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+
+        MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
+        body.add("json_string", reportFromVTToLLM); // JSON 문자열 추가
+
+        HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, headers);
+
+        // RestTemplate을 사용하여 POST 요청 전송
+        // ML 모델의 응답 타입에 따라 String.class 부분을 변경해야 합니다.
+        // 예를 들어, ML 모델이 JSON 형태의 보고서를 반환한다면 해당 클래스로 변경합니다.
+        String LLMResponse = restTemplate.postForObject(url, requestEntity, String.class);
+
+        return LLMResponse;
+    }
 }

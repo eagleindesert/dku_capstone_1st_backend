@@ -98,13 +98,19 @@ public class MainService1 {
          * }
          */
 
-        // LLM 모델 로직
-        // LLM 모델에 전송할 보고서를 생성
-        ReportFromVTToLLM reportFromVTToLLM = mongoTemplate.getConverter().read(ReportFromVTToLLM.class, rawReportFromVT);
+        // ML/LLM 모델에 전송할 보고서를 생성
+        ReportFromVTToLLM reportFromVTToLLM = mongoTemplate.getConverter().read(ReportFromVTToLLM.class,
+                rawReportFromVT);
 
-        // apk 파일과 VirusTotal에서 받은 보고서를 LLM 모델에 전송하고 보고서 받음
-        String responseFromLLM = reportFromLLMService.getReportFromLLM(response.get("fileName"),
-                reportFromVTToLLM);
+        // VirusTotal에서 받은 보고서를 ML/LLM 모델에 전송하고 보고서 받음
+        // .apk 파일이라면 원본 파일도 같이 전송
+        String responseFromLLM = null;
+        if ("true".equals(response.get("isApk"))) {
+            responseFromLLM = reportFromLLMService.getReportFromLLM(response.get("fileName"),
+                    reportFromVTToLLM);
+        } else {
+            responseFromLLM = reportFromLLMService.getReportFromLLM(reportFromVTToLLM);
+        }
 
         // ReportSaveService를 사용하여 LLM 모델에서 받은 보고서를 MongoDB에 저장, rawReportFromLLM 리턴
         Document rawReportFromLLM = reportSaveService.saveFileReport(responseFromLLM,
@@ -114,12 +120,7 @@ public class MainService1 {
         ReportFromLLM reportFromLLM = mongoTemplate.getConverter().read(ReportFromLLM.class, rawReportFromLLM);
 
         // 최종 보고서 생성
-        Document finalReport = null;
-        if ("true".equals(response.get("isApk"))) {
-            finalReport = reportMergeService.mergeReports(reportFromVTToFE, reportFromLLM);
-        } else {
-            finalReport = reportMergeService.mergeReports(reportFromVTToFE);
-        }
+        Document finalReport = reportMergeService.mergeReports(reportFromVTToFE, reportFromLLM);
 
         // 최종 보고서를 사용자에게 리턴
         return finalReport;

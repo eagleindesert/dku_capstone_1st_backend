@@ -30,12 +30,17 @@ public class MainService2 {
 
     public String mainService2Logic(String id, String questionOfUser) {
 
+        // 사용자의 질문을 DB에 저장
         chatManageService.saveChat(timeReturnUtil.getCurrentFormattedDateTime(), "user", questionOfUser);
 
+        // LLM에 질문을 전송하여 답변을 받음
         String answerOfLLM = chatFromLLMService.chatWithLLM(id, questionOfUser);
 
-        chatManageService.saveChat(timeReturnUtil.getCurrentFormattedDateTime(), "LLM", answerOfLLM);
+        // LLM의 답변을 DB에 저장, chatLogWithLLM 리턴
+        ChatLogWithLLM chatLogWithLLM = chatManageService.saveChat(timeReturnUtil.getCurrentFormattedDateTime(), "LLM", answerOfLLM);
 
-        return answerOfLLM;
+        // MongoTemplate과 다르게, 기본적인 Repo는 Document객체의 틀에 맞춰서 저장되므로,
+        // getText() 해도 그대로 LLM의 답변이 반환됨
+        return chatLogWithLLM.getText();
     }
 }
