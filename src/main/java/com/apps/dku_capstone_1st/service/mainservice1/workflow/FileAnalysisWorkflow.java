@@ -45,18 +45,21 @@ public class FileAnalysisWorkflow {
      * @param file 분석할 파일
      * @return 최종 분석 보고서
      * @throws AnalysisException 분석 과정에서 오류 발생 시
-     */
-    public Document executeAnalysis(MultipartFile file) throws AnalysisException {
+     */    public Document executeAnalysis(MultipartFile file) throws AnalysisException {
         AnalysisContext context = new AnalysisContext();
+        String originalFileName = file.getOriginalFilename();
         
         try {
-            logger.info("파일 분석 워크플로우 시작: {}", file.getOriginalFilename());
+            logger.info("파일 분석 워크플로우 시작: {}", originalFileName);
             
-            // 1. 파일 업로드
+            // 1. 파일 업로드 (파일을 디스크에 저장)
             logger.debug("단계 1: 파일 업로드");
             fileUploadStep.execute(file, context);
             
-            // 2. 해시 계산
+            // 파일이 디스크에 저장되었으므로 MultipartFile 참조를 명시적으로 제거
+            file = null; // GC가 더 빨리 수집할 수 있도록 도움
+            
+            // 2. 해시 계산 (디스크의 파일 사용)
             logger.debug("단계 2: 파일 해시 계산");
             String fileHash = hashCalculationStep.execute(null, context);
             
@@ -71,8 +74,7 @@ public class FileAnalysisWorkflow {
             // 5. 최종 보고서 생성
             logger.debug("단계 5: 최종 보고서 생성");
             Document finalReport = reportMergeStep.execute(null, context);
-            
-            logger.info("파일 분석 워크플로우 완료: {}", file.getOriginalFilename());
+              logger.info("파일 분석 워크플로우 완료: {}", originalFileName);
             return finalReport;
             
         } catch (AnalysisException e) {
