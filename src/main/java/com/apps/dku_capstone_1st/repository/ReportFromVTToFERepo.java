@@ -35,6 +35,7 @@ public interface ReportFromVTToFERepo extends MongoRepository<ReportFromVTToFE, 
          * @param id 검색할 문서의 ID
          * @return 조건에 따라 필터링된 ReportFromVTtoFE 객체를 포함하는 Optional
          */
+        /*
         @Aggregation(pipeline = {
                         "{ $match: { '_id': ?0 } }",
                         "{ $addFields: { " +
@@ -58,7 +59,7 @@ public interface ReportFromVTToFERepo extends MongoRepository<ReportFromVTToFE, 
                                         "}}"
         })
         Optional<ReportFromVTToFE> findByIdAndFilterNullEngineResults(String id); //현재 개발 중
-
+        */
         /*
          * // SHA1으로 검색
          * Optional<ScanResult> findByDataAttributesSha1(String sha1);
