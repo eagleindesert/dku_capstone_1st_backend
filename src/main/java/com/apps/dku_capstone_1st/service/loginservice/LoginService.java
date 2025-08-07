@@ -3,8 +3,11 @@ package com.apps.dku_capstone_1st.service.loginservice;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.apps.dku_capstone_1st.model.User;;
+import org.springframework.stereotype.Service;
 
+import com.apps.dku_capstone_1st.model.User;
+
+@Service
 public class LoginService {
     // 임시 사용자 데이터 저장소 (실제로는 데이터베이스 사용)
     private Map<String, User> users = new HashMap<>();
