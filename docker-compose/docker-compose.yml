@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  spring-app:
+    build:
+      context: ../  # Dockerfile이 있는 디렉토리
+      dockerfile: Dockerfile
+    image: dockercontainerhub.azurecr.io/spring-capstone-1:latest
+    container_name: spring-capstone-1st
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mongoDB
+      - flask-app
+
+  flask-app:
+    image: dockercontainerhub.azurecr.io/flask-malware-detection:latest
+    container_name: flask-malware-app
+    ports:
+      - "5000:5000"
+    # 필요시 환경변수 추가
+
+  mongoDB:
+    image: mongodb/mongodb-community-server:latest 
+    container_name: my-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
