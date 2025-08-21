@@ -30,7 +30,7 @@ public class ReportFromLLMService {
 
     // ML 모델을 사용하여 파일 ID에 대한 보고서를 리턴하는 로직을 구현해야 함.
     public String getReportFromLLM(String fileName, ReportFromVTToLLM reportFromVTToLLM) {
-        String url = "http://localhost:5000/analyze"; // 머신러닝 모델의 URL
+        String url = "http://flask-app:5000/analyze"; // 머신러닝 모델의 URL
         Path filePath = Paths.get(uploadDir, fileName); // 파일 경로
 
         HttpHeaders headers = new HttpHeaders();

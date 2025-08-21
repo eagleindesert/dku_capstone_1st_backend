@@ -4,7 +4,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.apps.dku_capstone_1st.controller.VirusTotalController;
 import com.apps.dku_capstone_1st.service.ReportSearchFromVTRepoService;
 
 import jakarta.annotation.PostConstruct;
@@ -24,7 +23,7 @@ public class FileUploadService {
     private String uploadDir;
     private Path fileStoragePath;
 
-    public FileUploadService(VirusTotalController virusTotalController,
+    public FileUploadService(
             ReportSearchFromVTRepoService finalReportService, FileHashService fileHashService) {
     }
 
