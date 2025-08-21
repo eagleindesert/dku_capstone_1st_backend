@@ -41,4 +41,4 @@ src/main/resources/application-local.properties
 
 ### Added by me ###
 TempTestFiles
-/docker-compose/.env
+.env
