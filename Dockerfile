@@ -5,7 +5,6 @@ WORKDIR /app
 # Gradle 파일들 복사
 COPY gradle gradle
 COPY gradlew .
-COPY gradlew.bat .
 COPY build.gradle .
 COPY settings.gradle .
 
