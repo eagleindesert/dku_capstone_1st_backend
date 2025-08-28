@@ -1,14 +1,14 @@
-version: '3.8'
-
 services:
   spring-app:
     build: 
       context: ./
       dockerfile: Dockerfile
-    image: spring-app:latest
+    image: dockercontainerhub.azurecr.io/spring-capstone-backend:latest
     container_name: spring-app
     ports:
       - "8080:8080"
+    env_file:
+      - ./env/.env
     restart: unless-stopped
     depends_on:
       - my-mongodb
@@ -20,16 +20,15 @@ services:
     container_name: flask-app
     ports:
       - "5000:5000"
-    environment:
-      - FLASK_ENV=production
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
-      - OPENAI_ORG_ID=${OPENAI_ORG_ID}
+    env_file:
+      - ./env/.env
     volumes:
-      - ./uploads:/app/uploads
-      - ./.env:/app/.env:ro
+      - ./env/.env:/app/.env:ro
+      - ./env/malware_detection:/app/malware_detection:ro
     restart: unless-stopped
     networks:
       - app-network
+
 
   my-mongodb:
     image: mongodb/mongodb-community-server:latest
