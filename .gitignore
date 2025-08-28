@@ -42,3 +42,4 @@ src/main/resources/application-local.properties
 ### Added by me ###
 TempTestFiles
 .env
+env/
