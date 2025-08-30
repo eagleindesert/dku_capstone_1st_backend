@@ -2,6 +2,7 @@ package com.apps.dku_capstone_1st.controller;
 
 import com.apps.dku_capstone_1st.model.User;
 import com.apps.dku_capstone_1st.service.loginservice.LoginService;
+import com.apps.dku_capstone_1st.service.security.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,7 +17,10 @@ import java.util.Map;
 @RequestMapping("/api")
 public class AuthApiController {
     @Autowired
-    private LoginService userService;
+    private LoginService loginService;
+    
+    @Autowired
+    private UserService userService;
 
     /**
      * 로그인 API (POST /api/login)
@@ -27,7 +31,7 @@ public class AuthApiController {
     public ResponseEntity<?> login(@RequestBody Map<String, String> req, HttpSession session) {
         String username = req.get("username");
         String password = req.get("password");
-        User user = userService.authenticate(username, password);
+        User user = loginService.authenticate(username, password);
         if (user != null) {
             session.setAttribute("user", user);
             return ResponseEntity.ok(Map.of("result", "success", "username", user.getUsername()));
@@ -55,6 +59,45 @@ public class AuthApiController {
             return ResponseEntity.ok(user);
         } else {
             return ResponseEntity.status(401).body(Map.of("error", "Not logged in"));
+        }
+    }
+    
+    /**
+     * 회원가입 API (POST /api/register)
+     */
+    @PostMapping("/register")
+    public ResponseEntity<?> register(@RequestBody Map<String, String> request) {
+        try {
+            String username = request.get("username");
+            String password = request.get("password");
+            String email = request.get("email");
+            String name = request.get("name");
+
+            if (username == null || username.trim().isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of("error", "사용자명은 필수입니다."));
+            }
+            if (password == null || password.trim().isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of("error", "비밀번호는 필수입니다."));
+            }
+            if (email == null || email.trim().isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of("error", "이메일은 필수입니다."));
+            }
+            if (name == null || name.trim().isEmpty()) {
+                return ResponseEntity.badRequest().body(Map.of("error", "이름은 필수입니다."));
+            }
+
+            User user = userService.registerUser(username, password, email, name);
+            
+            return ResponseEntity.ok(Map.of(
+                "result", "success", 
+                "message", "회원가입이 완료되었습니다.",
+                "username", user.getUsername()
+            ));
+            
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().body(Map.of("error", "서버 오류가 발생했습니다."));
         }
     }
 }
