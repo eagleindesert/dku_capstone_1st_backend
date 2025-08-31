@@ -16,7 +16,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
 
 import com.apps.dku_capstone_1st.model.User;
@@ -40,8 +39,9 @@ public class AuthRestController {
     @Autowired
     private UserService userService;
     
-    // SecurityContext를 세션에 저장하기 위한 Repository
-    private SecurityContextRepository securityContextRepository = new HttpSessionSecurityContextRepository();
+    // SecurityContext를 세션에 저장하기 위한 Repository (Bean으로 주입받는 것이 더 좋음)
+    @Autowired
+    private SecurityContextRepository securityContextRepository;
 
     /**
      * REST API 로그인

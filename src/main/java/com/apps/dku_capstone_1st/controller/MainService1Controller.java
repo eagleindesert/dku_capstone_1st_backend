@@ -1,11 +1,11 @@
 package com.apps.dku_capstone_1st.controller;
 
+import java.util.Map;
 import org.bson.Document;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -13,9 +13,9 @@ import com.apps.dku_capstone_1st.service.mainservice1.MainService1;
 import com.apps.dku_capstone_1st.service.mainservice1.workflow.AnalysisException;
 
 /**
- * 파일 업로드 및 분석을 위한 컨트롤러
+ * 파일 업로드 및 분석을 위한 REST API 컨트롤러
  */
-@Controller
+@RestController
 public class MainService1Controller {
 
     private static final Logger logger = LoggerFactory.getLogger(MainService1Controller.class);
@@ -27,12 +27,17 @@ public class MainService1Controller {
     }
 
     @GetMapping("/upload")
-    public String showUploadForm() {
-        return "upload";
+    public ResponseEntity<?> getUploadInfo() {
+        return ResponseEntity.ok(Map.of(
+            "message", "파일 업로드 엔드포인트입니다.",
+            "method", "POST",
+            "endpoint", "/upload",
+            "contentType", "multipart/form-data",
+            "parameter", "file"
+        ));
     }
 
     @PostMapping("/upload")
-    @ResponseBody
     public ResponseEntity<?> uploadFile(@RequestParam("file") MultipartFile file) {
         try {
             Document report = mainService1.mainService1Logic(file);

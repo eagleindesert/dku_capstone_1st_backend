@@ -16,6 +16,8 @@ import org.springframework.security.core.session.SessionRegistryImpl;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.context.SecurityContextRepository;
 
 @Configuration
 @EnableWebSecurity
@@ -33,6 +35,11 @@ public class SecurityConfig {
     @Bean
     public SessionRegistry sessionRegistry() {
         return new SessionRegistryImpl();
+    }
+
+    @Bean
+    public SecurityContextRepository securityContextRepository() {
+        return new HttpSessionSecurityContextRepository();
     }
 
     @Bean
@@ -55,6 +62,7 @@ public class SecurityConfig {
                 .requestMatchers("/h2-console/**").permitAll() // H2 데이터베이스 콘솔
                 .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/logout").permitAll()
                 .requestMatchers("/api/auth/status").permitAll() // 인증 상태 확인용
+                .requestMatchers("/upload").authenticated() // 업로드 경로는 인증 필요
                 .requestMatchers("/api/auth/me", "/api/sessions/**").authenticated() // 인증 필요한 API
                 .anyRequest().authenticated()
             )
@@ -62,13 +70,13 @@ public class SecurityConfig {
                 .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                 .maximumSessions(10)  // 최대 세션 수 증가
                 .maxSessionsPreventsLogin(false)
-                .sessionRegistry(sessionRegistry())
+                .sessionRegistry(sessionRegistry())d
             )
-            .sessionManagement(session -> session
-                .sessionFixation().migrateSession()
+            .securityContext(context -> context
+                .securityContextRepository(securityContextRepository())
             )
             .csrf(csrf -> csrf
-                .ignoringRequestMatchers("/h2-console/**", "/api/**")
+                .ignoringRequestMatchers("/h2-console/**", "/api/**", "/upload")
             )
             .exceptionHandling(exceptions -> exceptions
                 .authenticationEntryPoint((request, response, authException) -> {
