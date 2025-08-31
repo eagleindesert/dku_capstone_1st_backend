@@ -62,8 +62,8 @@ public class SecurityConfig {
                 .requestMatchers("/h2-console/**").permitAll() // H2 데이터베이스 콘솔
                 .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/logout").permitAll()
                 .requestMatchers("/api/auth/status").permitAll() // 인증 상태 확인용
-                .requestMatchers("/upload").authenticated() // 업로드 경로는 인증 필요
                 .requestMatchers("/api/auth/me", "/api/sessions/**").authenticated() // 인증 필요한 API
+                .requestMatchers("/upload").permitAll() // 업로드도 아무나 할 수 있게 만듬
                 .anyRequest().authenticated()
             )
             .sessionManagement(session -> session
