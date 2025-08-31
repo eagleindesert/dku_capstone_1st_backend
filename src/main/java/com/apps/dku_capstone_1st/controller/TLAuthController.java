@@ -5,7 +5,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
-public class AuthController {
+public class TLAuthController {
 
     /**
      * 로그인 페이지

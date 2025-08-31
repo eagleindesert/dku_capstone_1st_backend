@@ -53,8 +53,10 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/login", "/register", "/api/register", "/h2-console/**", "/css/**", "/js/**", "/images/**").permitAll()
-                .requestMatchers("/api/login", "/api/logout").permitAll()
+                .requestMatchers("/", "/login", "/register", "/h2-console/**", "/css/**", "/js/**", "/images/**").permitAll()
+                .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/logout").permitAll()
+                .requestMatchers("/api/auth/status").permitAll() // 인증 상태 확인용
+                .requestMatchers("/api/auth/me", "/api/sessions/**").authenticated() // 인증 필요한 API
                 .anyRequest().authenticated()
             )
             .formLogin(form -> form
@@ -85,6 +87,19 @@ public class SecurityConfig {
             )
             .csrf(csrf -> csrf
                 .ignoringRequestMatchers("/h2-console/**", "/api/**")
+            )
+            .exceptionHandling(exceptions -> exceptions
+                .authenticationEntryPoint((request, response, authException) -> {
+                    // API 요청인 경우 JSON 응답 반환
+                    if (request.getRequestURI().startsWith("/api/")) {
+                        response.setStatus(401);
+                        response.setContentType("application/json;charset=UTF-8");
+                        response.getWriter().write("{\"result\":\"error\",\"message\":\"인증이 필요합니다.\"}");
+                    } else {
+                        // 일반 웹 요청인 경우 로그인 페이지로 리다이렉트
+                        response.sendRedirect("/login");
+                    }
+                })
             )
             .headers(headers -> headers
                 .frameOptions(frame -> frame.sameOrigin()) // H2 콘솔을 위해
