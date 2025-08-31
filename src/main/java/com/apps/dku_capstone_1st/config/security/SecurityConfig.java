@@ -70,7 +70,7 @@ public class SecurityConfig {
                 .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                 .maximumSessions(10)  // 최대 세션 수 증가
                 .maxSessionsPreventsLogin(false)
-                .sessionRegistry(sessionRegistry())d
+                .sessionRegistry(sessionRegistry())
             )
             .securityContext(context -> context
                 .securityContextRepository(securityContextRepository())
