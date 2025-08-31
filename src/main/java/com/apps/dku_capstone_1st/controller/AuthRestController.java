@@ -16,10 +16,15 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.context.SecurityContextRepository;
+
 import com.apps.dku_capstone_1st.model.User;
 import com.apps.dku_capstone_1st.service.security.UserService;
 
 import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * REST API 기반 인증 컨트롤러
@@ -34,6 +39,9 @@ public class AuthRestController {
     
     @Autowired
     private UserService userService;
+    
+    // SecurityContext를 세션에 저장하기 위한 Repository
+    private SecurityContextRepository securityContextRepository = new HttpSessionSecurityContextRepository();
 
     /**
      * REST API 로그인
@@ -42,7 +50,8 @@ public class AuthRestController {
      * Body: {"username": "admin", "password": "1234"}
      */
     @PostMapping(value = "/login", consumes = "application/json", produces = "application/json")
-    public ResponseEntity<?> login(@RequestBody LoginRequest request, HttpSession session) {
+    public ResponseEntity<?> login(@RequestBody LoginRequest request, HttpSession session, 
+                                 HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
         try {
             // Spring Security의 AuthenticationManager 사용
             Authentication authentication = authenticationManager.authenticate(
@@ -54,6 +63,9 @@ public class AuthRestController {
             
             // 인증 성공시 SecurityContext에 저장
             SecurityContextHolder.getContext().setAuthentication(authentication);
+            
+            // SecurityContext를 세션에 저장 (중요!)
+            securityContextRepository.saveContext(SecurityContextHolder.getContext(), httpRequest, httpResponse);
             
             // 사용자 정보 추출
             User user = (User) authentication.getPrincipal();
