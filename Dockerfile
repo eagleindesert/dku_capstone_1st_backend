@@ -19,4 +19,4 @@ FROM openjdk:17-alpine
 
 COPY --from=builder /app/build/libs/*-SNAPSHOT.war /dku_capstone_1st_backend.war
 
-ENTRYPOINT ["java","-jar","-Dspring.profiles.active=prod","/dku_capstone_1st_backend.war"]
+ENTRYPOINT ["java","-jar","/dku_capstone_1st_backend.war"]

@@ -2,25 +2,44 @@ package com.apps.dku_capstone_1st.service.mainservice1;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Optional;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 
 import com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoLLM.ReportFromVTToLLM;
+import com.apps.dku_capstone_1st.service.mock.MockLLMService;
 
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
-
+/**
+ * 수정된 ReportFromLLMService - Mock 기능 추가
+ * 
+ * 기존 코드 수정 최소화:
+ * 1. @Value와 @Autowired 추가 (3줄)
+ * 2. 각 메서드 시작 부분에 조건문 추가 (3줄씩)
+ */
 @Service
 public class ReportFromLLMService {
+    private static final Logger logger = LoggerFactory.getLogger(ReportFromLLMService.class);
+    
     @Value("${file.upload-dir}")
     private String uploadDir;
+
+    // 🔧 추가: Mock 사용 여부 설정
+    @Value("${debug.use-mock-llm:false}")
+    private boolean useMockLLM;
+
+    // 🔧 추가: Mock 서비스 주입 (개발 프로파일에서만 활성화)
+    @Autowired(required = false)
+    private MockLLMService mockLLMService;
 
     private RestTemplate restTemplate;
 
@@ -30,6 +49,16 @@ public class ReportFromLLMService {
 
     // ML 모델을 사용하여 파일 ID에 대한 보고서를 리턴하는 로직을 구현해야 함.
     public String getReportFromLLM(String fileName, ReportFromVTToLLM reportFromVTToLLM) {
+        logger.info("🔍 getReportFromLLM 호출 - useMockLLM: {}, mockLLMService: {}", useMockLLM, mockLLMService != null ? "available" : "null");
+        
+        // 🔧 추가: Mock 사용 조건 확인
+        if (useMockLLM && mockLLMService != null) {
+            logger.info("🎭 Mock LLM 서비스 사용 - fileName: {}", fileName);
+            return mockLLMService.getMockAnalysisResponse(fileName, reportFromVTToLLM);
+        }
+
+        logger.info("🌐 실제 LLM API 호출 - URL: http://flask-app:5000/analyze");
+        // 🔄 기존 코드 그대로 유지
         String url = "http://flask-app:5000/analyze"; // 머신러닝 모델의 URL
         Path filePath = Paths.get(uploadDir, fileName); // 파일 경로
 
@@ -51,6 +80,16 @@ public class ReportFromLLMService {
     }
 
     public String getReportFromLLM(ReportFromVTToLLM reportFromVTToLLM) {
+        logger.info("🔍 getReportFromLLM(오버로드) 호출 - useMockLLM: {}, mockLLMService: {}", useMockLLM, mockLLMService != null ? "available" : "null");
+        
+        // 🔧 추가: Mock 사용 조건 확인  
+        if (useMockLLM && mockLLMService != null) {
+            logger.info("🎭 Mock LLM 서비스 사용 (오버로드 메서드)");
+            return mockLLMService.getMockAnalysisResponse(reportFromVTToLLM);
+        }
+
+        logger.info("🌐 실제 LLM API 호출 (오버로드) - URL: http://localhost:5000/analyze");
+        // 🔄 기존 코드 그대로 유지
         String url = "http://localhost:5000/analyze"; // 머신러닝 모델의 URL
 
         HttpHeaders headers = new HttpHeaders();
