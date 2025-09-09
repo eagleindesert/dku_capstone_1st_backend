@@ -62,7 +62,9 @@ public class SecurityConfig {
                 .requestMatchers("/h2-console/**").permitAll() // H2 데이터베이스 콘솔
                 .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/logout").permitAll()
                 .requestMatchers("/api/auth/status").permitAll() // 인증 상태 확인용
-                .requestMatchers("/upload").permitAll() // 업로드도 아무나 할 수 있게 만듬
+                .requestMatchers("/upload", "/api/upload").permitAll() // 파일 업로드 (기존 + 새 경로)
+                .requestMatchers("/api/chat", "/api/chat/**").permitAll() // 채팅 기능
+                .requestMatchers("/api/analysis/**").permitAll() // 분석 상태 확인
                 .requestMatchers("/api/auth/me", "/api/sessions/**").authenticated() // 인증 필요한 API
                 .anyRequest().authenticated()
             )
