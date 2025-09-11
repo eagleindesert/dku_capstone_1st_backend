@@ -56,18 +56,12 @@ public class MainService1Controller {
             // 파일 분석 실행 (내부적으로 채팅 세션에 결과 저장됨)
             Document report = mainService1.mainService1Logic(file);
             
-            // 성공 응답 (채팅 연동 정보 포함)
+            // 핵심 정보만 포함한 간단한 응답
             return ResponseEntity.ok(Map.of(
                 "success", true,
                 "message", "파일 분석이 완료되었습니다.",
                 "fileName", file.getOriginalFilename(),
-                "analysisResult", report,
-                "chatIntegration", Map.of(
-                    "enabled", true,
-                    "message", "분석 결과가 채팅 세션에 자동 저장되었습니다.",
-                    "chatEndpoint", "/api/chat",
-                    "usage", "이제 채팅을 통해 분석 결과에 대해 질문할 수 있습니다."
-                )
+                "analysisResult", report
             ));
             
         } catch (AnalysisException e) {
