@@ -32,7 +32,7 @@ public class ChatManageService {
     /**
      * 새로운 채팅 세션 생성 또는 기존 세션 반환
      */
-    /* public ChatSession createOrGetSession(String sessionId, String fileName) {
+    public ChatSession createOrGetSession(String sessionId, String fileName) {
         Optional<ChatSession> existingSession = chatSessionRepository.findBySessionId(sessionId);
         
         if (existingSession.isPresent()) {
@@ -45,7 +45,7 @@ public class ChatManageService {
         logger.info("새 채팅 세션 생성: {}", sessionId);
         
         return savedSession;
-    } */
+    }
 
     /**
      * 메시지 추가 - MongoDB의 $push 연산 사용 (원자적 연산!)
