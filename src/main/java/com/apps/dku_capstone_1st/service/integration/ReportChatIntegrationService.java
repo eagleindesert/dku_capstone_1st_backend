@@ -58,8 +58,12 @@ public class ReportChatIntegrationService {
                 fileName = "unknown_file";
             }
 
-            // 세션 생성 또는 가져오기
-            chatManageService.createOrGetSession(sessionId, fileName);
+            /*
+             * 세션 생성 또는 가져오기, 현재 필요 없음. 후에 필요하면 추가
+             * 내 생각엔, 한 채팅 세션에 두개 이상의 파일을 올리는 기능을 추가할 경우에
+             * 이 기능이 필요할 것으로 보임
+             */
+            /* chatManageService.createOrGetSession(sessionId, fileName); */
 
             // REST API 응답 형태 그대로 생성
             String restApiResponse = createRestApiResponse(sessionId, finalReport, fileName);
@@ -83,7 +87,6 @@ public class ReportChatIntegrationService {
 
             // 기본 메시지라도 저장
             try {
-                chatManageService.createOrGetSession(sessionId, "unknown_file");
                 chatManageService.addMessage(sessionId, "system",
                         "파일 분석이 완료되었지만 결과 저장 중 오류가 발생했습니다.", "error");
             } catch (Exception chatError) {
