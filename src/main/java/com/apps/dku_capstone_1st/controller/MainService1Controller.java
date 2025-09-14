@@ -57,12 +57,7 @@ public class MainService1Controller {
             Document report = mainService1.mainService1Logic(file);
             
             // 핵심 정보만 포함한 간단한 응답
-            return ResponseEntity.ok(Map.of(
-                "success", true,
-                "message", "파일 분석이 완료되었습니다.",
-                "fileName", file.getOriginalFilename(),
-                "analysisResult", report
-            ));
+            return ResponseEntity.ok(report);
             
         } catch (AnalysisException e) {
             logger.error("파일 분석 오류: [{}] {}", e.getStepName(), e.getMessage());

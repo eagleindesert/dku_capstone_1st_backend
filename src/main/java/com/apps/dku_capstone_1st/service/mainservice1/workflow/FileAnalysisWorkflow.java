@@ -81,10 +81,11 @@ public class FileAnalysisWorkflow {
             Document finalReport = reportMergeStep.execute(null, context);
 
             // 6. 분석 결과를 채팅로그에 저장 (옵션, 에러가 발생해도 분석 결과는 반환)
+            Document main1Report = null;
             try {
                 logger.debug("단계 6: 분석 결과를 채팅로그에 저장");
                 String sessionId = generateSessionId(originalFileName);
-                reportChatIntegrationService.saveReportToChat(finalReport, sessionId);
+                main1Report = reportChatIntegrationService.saveReportToChat(finalReport, sessionId, originalFileName);
                 logger.debug("채팅로그 저장 완료 - 세션ID: {}", sessionId);
 
             } catch (Exception chatError) {
@@ -92,7 +93,7 @@ public class FileAnalysisWorkflow {
             }
 
             logger.info("파일 분석 워크플로우 완료: {}", originalFileName);
-            return finalReport;
+            return main1Report;
 
         } catch (AnalysisException e) {
             logger.error("파일 분석 워크플로우 실패 [{}]: {}", e.getStepName(), e.getMessage(), e);
