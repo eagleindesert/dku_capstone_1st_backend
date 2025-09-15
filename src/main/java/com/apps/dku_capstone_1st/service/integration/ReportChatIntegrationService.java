@@ -41,10 +41,11 @@ public class ReportChatIntegrationService {
     /**
      * FileAnalysisWorkflow에서 호출하는 기존 메서드와의 호환성을 위한 메서드
      * REST API 응답 형태 그대로 DB에 저장
+     * 또한 최종적 형식을 만들어 FE로도 반환
      * 
      * @param finalReport MongoDB Document 형태의 최종 분석 보고서
      * @param sessionId   세션 ID
-     * @return reportToFE 최종적으로 FE로 리턴될 보고서
+     * @return main1Report 최종적으로 FE로 리턴될 보고서
      */
     public Document saveReportToChat(org.bson.Document finalReport, String sessionId, String fileName) {
         try {
