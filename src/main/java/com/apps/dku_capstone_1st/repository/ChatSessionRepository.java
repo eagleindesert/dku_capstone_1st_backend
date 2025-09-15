@@ -18,9 +18,6 @@ public interface ChatSessionRepository extends MongoRepository<ChatSession, Stri
     // 활성 세션 조회
     List<ChatSession> findByStatus(String status);
     
-    // 분석 완료된 세션 조회
-    List<ChatSession> findByAnalysisCompleted(boolean completed);
-    
     // 특정 기간 세션 조회
     List<ChatSession> findByCreatedAtBetween(LocalDateTime start, LocalDateTime end);
 }

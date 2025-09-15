@@ -19,7 +19,6 @@ public class ChatSession {
     private String fileHash;
     private LocalDateTime createdAt;
     private LocalDateTime lastMessageAt;
-    private boolean analysisCompleted;
     private String status; // "active", "completed", "archived"
     
     // 모든 메시지를 배열로 저장 - 한 번의 쿼리로 모든 채팅!
@@ -63,7 +62,6 @@ public class ChatSession {
         this.createdAt = LocalDateTime.now();
         this.lastMessageAt = LocalDateTime.now();
         this.status = "active";
-        this.analysisCompleted = false;
     }
     
     public ChatSession(String sessionId, String fileName) {

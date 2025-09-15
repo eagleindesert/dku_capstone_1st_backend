@@ -61,17 +61,11 @@ public class ReportChatIntegrationService {
             // 세션 생성 또는 가져오기
             chatManageService.createOrGetSession(sessionId, fileName);
 
-            // REST API 응답 형태 그대로 생성
+            // REST API 응답 형태 생성
             String restApiResponse = createRestApiResponse(sessionId, finalReport, fileName);
 
             // REST API 응답 형태 그대로 DB에 저장
             chatManageService.addMessage(sessionId, "system", restApiResponse, "analysis_result");
-
-            // 파일 해시가 있으면 분석 완료 표시
-            String fileHash = finalReport.getString("fileHash");
-            if (fileHash != null) {
-                chatManageService.markAnalysisCompleted(sessionId, fileHash);
-            }
 
             logger.info("FE로 가는 REST API 응답 형태가 만들어지고 동시에 채팅 세션에 저장됨 - 세션: {}, 파일: {}", sessionId, fileName);
             Document main1Report = Document.parse(restApiResponse);
@@ -95,7 +89,7 @@ public class ReportChatIntegrationService {
     }
 
     /**
-     * REST API 응답 형태 그대로 생성
+     * REST API 응답 형태 생성
      * {
      * "sessionId": <세션 Id>,
      * "fileName" : <파일 이름>

@@ -89,19 +89,6 @@ public class ChatManageService {
     }
     
     /**
-     * 분석 완료 표시
-     */
-    public void markAnalysisCompleted(String sessionId, String fileHash) {
-        Query query = new Query(Criteria.where("sessionId").is(sessionId));
-        Update update = new Update()
-            .set("analysisCompleted", true)
-            .set("fileHash", fileHash);
-            
-        mongoTemplate.updateFirst(query, update, ChatSession.class);
-        logger.info("분석 완료 표시: {}", sessionId);
-    }
-    
-    /**
      * 세션 상태 업데이트
      */
     public void updateSessionStatus(String sessionId, String status) {
