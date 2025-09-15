@@ -74,8 +74,8 @@ public class ReportChatIntegrationService {
             }
 
             logger.info("FE로 가는 REST API 응답 형태가 만들어지고 동시에 채팅 세션에 저장됨 - 세션: {}, 파일: {}", sessionId, fileName);
-            Document reportToFE = Document.parse(restApiResponse);
-            return reportToFE;
+            Document main1Report = Document.parse(restApiResponse);
+            return main1Report;
 
         } catch (Exception e) {
             logger.error("REST API 응답 저장 중 오류 발생 - 세션: {}, 오류: {}",

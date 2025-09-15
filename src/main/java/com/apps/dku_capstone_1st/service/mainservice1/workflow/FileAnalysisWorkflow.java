@@ -1,5 +1,10 @@
 package com.apps.dku_capstone_1st.service.mainservice1.workflow;
 
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.time.Instant;
+import java.util.UUID;
+
 import org.bson.Document;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -108,15 +113,49 @@ public class FileAnalysisWorkflow {
     }
 
     /**
-     * 세션 ID를 생성합니다.
-     * 파일명과 현재 시간을 기반으로 고유한 세션 ID를 생성합니다.
+     * 시간 기반 고유 해시값으로 세션 ID를 생성합니다.
+     * 현재 시간과 UUID를 조합하여 충돌 가능성이 거의 없는 고유한 세션 ID를 생성합니다.
      * 
-     * @param fileName 원본 파일명
-     * @return 생성된 세션 ID
+     * @param fileName 원본 파일명 (로깅용, 해시 생성에는 사용되지 않음)
+     * @return 생성된 세션 ID (예: "session_a1b2c3d4e5f6...")
      */
     private String generateSessionId(String fileName) {
-        String cleanFileName = fileName != null ? fileName.replaceAll("[^a-zA-Z0-9._-]", "_") : "unknown";
-        long timestamp = System.currentTimeMillis();
-        return String.format("analysis_%s_%d", cleanFileName, timestamp);
+        try {
+            // 현재 시간 (나노초 정밀도)
+            long currentTimeNanos = System.nanoTime();
+            long currentTimeMillis = System.currentTimeMillis();
+            
+            // UUID 생성 (추가 고유성 보장)
+            String uuid = UUID.randomUUID().toString();
+            
+            // 시간 + UUID + 파일명(옵션) 조합
+            String combinedString = String.format("%d_%d_%s_%s", 
+                currentTimeNanos, currentTimeMillis, uuid, 
+                fileName != null ? fileName : "unknown");
+            
+            // SHA-256 해시 생성
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] hashBytes = digest.digest(combinedString.getBytes("UTF-8"));
+            
+            // 해시를 16진수 문자열로 변환 (앞 16자리만 사용)
+            StringBuilder hexString = new StringBuilder();
+            for (int i = 0; i < Math.min(8, hashBytes.length); i++) {
+                String hex = Integer.toHexString(0xff & hashBytes[i]);
+                if (hex.length() == 1) {
+                    hexString.append('0');
+                }
+                hexString.append(hex);
+            }
+            
+            String sessionId = "session_" + hexString.toString();
+            logger.debug("세션 ID 생성: {} (파일: {})", sessionId, fileName);
+            
+            return sessionId;
+            
+        } catch (NoSuchAlgorithmException | java.io.UnsupportedEncodingException e) {
+            // 해시 생성 실패 시 UUID 기반 대체 방법
+            logger.warn("해시 기반 세션 ID 생성 실패, UUID 사용: {}", e.getMessage());
+            return "session_" + UUID.randomUUID().toString().replace("-", "").substring(0, 16);
+        }
     }
 }
