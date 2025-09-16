@@ -47,7 +47,8 @@ public class ReportChatIntegrationService {
      * @param sessionId   세션 ID
      * @return main1Report 최종적으로 FE로 리턴될 보고서
      */
-    public Document saveReportToChat(org.bson.Document finalReport, String sessionId, String fileName) {
+    public Document saveReportToChat(org.bson.Document finalReport, String sessionId, String fileName,
+            String PK_ReportFromVT, String PK_ReportFromLLM) {
         try {
             if (finalReport == null) {
                 logger.warn("분석 결과가 null입니다. 세션: {}", sessionId);
@@ -60,7 +61,7 @@ public class ReportChatIntegrationService {
             }
 
             // 세션 생성 또는 가져오기
-            chatManageService.createOrGetSession(sessionId, fileName);
+            chatManageService.createOrGetSession(sessionId, fileName, PK_ReportFromVT, PK_ReportFromLLM);
 
             // REST API 응답 형태 생성
             String restApiResponse = createRestApiResponse(sessionId, finalReport, fileName);
@@ -77,13 +78,15 @@ public class ReportChatIntegrationService {
                     sessionId, e.getMessage(), e);
 
             // 기본 메시지라도 저장
-            try {
-                chatManageService.createOrGetSession(sessionId, "unknown_file");
-                chatManageService.addMessage(sessionId, "system",
-                        "파일 분석이 완료되었지만 결과 저장 중 오류가 발생했습니다.", "error");
-            } catch (Exception chatError) {
-                logger.error("기본 메시지 저장도 실패: {}", chatError.getMessage());
-            }
+            /*
+             * try {
+             * chatManageService.createOrGetSession(sessionId, "unknown_file");
+             * chatManageService.addMessage(sessionId, "system",
+             * "파일 분석이 완료되었지만 결과 저장 중 오류가 발생했습니다.", "error");
+             * } catch (Exception chatError) {
+             * logger.error("기본 메시지 저장도 실패: {}", chatError.getMessage());
+             * }
+             */
 
             return null;
         }

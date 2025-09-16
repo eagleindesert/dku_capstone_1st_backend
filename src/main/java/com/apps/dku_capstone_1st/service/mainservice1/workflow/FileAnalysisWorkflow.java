@@ -75,11 +75,11 @@ public class FileAnalysisWorkflow {
 
             // 3. VirusTotal 분석
             logger.debug("단계 3: VirusTotal 분석");
-            virusTotalAnalysisStep.execute(fileHash, context);
+            String PK_ReportFromVT = virusTotalAnalysisStep.execute(fileHash, context);
 
             // 4. LLM 분석
             logger.debug("단계 4: LLM 분석");
-            llmAnalysisStep.execute(null, context);
+            String PK_ReportFromLLM = llmAnalysisStep.execute(null, context);
 
             // 5. 최종 보고서 생성
             logger.debug("단계 5: 최종 보고서 생성");
@@ -90,7 +90,8 @@ public class FileAnalysisWorkflow {
             try {
                 logger.debug("단계 6: 분석 결과를 채팅로그에 저장");
                 String sessionId = generateSessionId(originalFileName);
-                main1Report = reportChatIntegrationService.saveReportToChat(finalReport, sessionId, originalFileName);
+                main1Report = reportChatIntegrationService.saveReportToChat(finalReport, sessionId, originalFileName,
+                        PK_ReportFromVT, PK_ReportFromLLM);
                 logger.debug("채팅로그 저장 완료 - 세션ID: {}", sessionId);
 
             } catch (Exception chatError) {
@@ -124,19 +125,19 @@ public class FileAnalysisWorkflow {
             // 현재 시간 (나노초 정밀도)
             long currentTimeNanos = System.nanoTime();
             long currentTimeMillis = System.currentTimeMillis();
-            
+
             // UUID 생성 (추가 고유성 보장)
             String uuid = UUID.randomUUID().toString();
-            
+
             // 시간 + UUID + 파일명(옵션) 조합
-            String combinedString = String.format("%d_%d_%s_%s", 
-                currentTimeNanos, currentTimeMillis, uuid, 
-                fileName != null ? fileName : "unknown");
-            
+            String combinedString = String.format("%d_%d_%s_%s",
+                    currentTimeNanos, currentTimeMillis, uuid,
+                    fileName != null ? fileName : "unknown");
+
             // SHA-256 해시 생성
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
             byte[] hashBytes = digest.digest(combinedString.getBytes("UTF-8"));
-            
+
             // 해시를 16진수 문자열로 변환 (앞 16자리만 사용)
             StringBuilder hexString = new StringBuilder();
             for (int i = 0; i < Math.min(8, hashBytes.length); i++) {
@@ -146,12 +147,12 @@ public class FileAnalysisWorkflow {
                 }
                 hexString.append(hex);
             }
-            
+
             String sessionId = "session_" + hexString.toString();
             logger.debug("세션 ID 생성: {} (파일: {})", sessionId, fileName);
-            
+
             return sessionId;
-            
+
         } catch (NoSuchAlgorithmException | java.io.UnsupportedEncodingException e) {
             // 해시 생성 실패 시 UUID 기반 대체 방법
             logger.warn("해시 기반 세션 ID 생성 실패, UUID 사용: {}", e.getMessage());

@@ -17,8 +17,8 @@ public class ChatSession {
 
     private String fileName;
     private String fileHash;
-    private String hashOfReportFromVT;
-    private String hashOfReportFromLLM;
+    private String PK_ReportFromVT;
+    private String PK_ReportFromLLM;
     private LocalDateTime createdAt;
     private LocalDateTime lastMessageAt;
     private String status; // "active", "completed", "archived"
@@ -67,10 +67,12 @@ public class ChatSession {
         this.status = "active";
     }
 
-    public ChatSession(String sessionId, String fileName) {
+    public ChatSession(String sessionId, String fileName, String PK_ReportFromVT, String PK_ReportFromLLM) {
         this();
         this.sessionId = sessionId;
         this.fileName = fileName;
+        this.PK_ReportFromVT = PK_ReportFromVT;
+        this.PK_ReportFromLLM = PK_ReportFromLLM;
     }
 
     public void addMessage(String sender, String content, String messageType) {
