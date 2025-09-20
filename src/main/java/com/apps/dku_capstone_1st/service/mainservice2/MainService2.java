@@ -47,16 +47,9 @@ public class MainService2 {
         // sessionId에 해당하는 문서의 pk_report_from_vt를 받음
         String pk_report_from_vt = getPKReportFromVTBySessionId(sessionId);
 
-        // 디버깅
-        logger.info("테스트 - pk_report_from_vt: {}", pk_report_from_vt);
-
         // LLM에 질문을 전송하여 답변을 받음
-        // 왜 에러가 여기서 발생 하..
         String answerOfLLM = chatFromLLMService.chatWithLLM(pk_report_from_vt, questionOfUser);
-
-        // 디버깅
-        // String answerOfLLM = "abc";
-
+        
         // LLM의 답변을 DB에 저장
         chatManageService.addMessage(sessionId, "llm", answerOfLLM, "answer_of_llm");
 

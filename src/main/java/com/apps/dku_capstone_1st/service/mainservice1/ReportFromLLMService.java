@@ -29,7 +29,7 @@ import com.apps.dku_capstone_1st.service.mock.MockLLMService;
 @Service
 public class ReportFromLLMService {
     private static final Logger logger = LoggerFactory.getLogger(ReportFromLLMService.class);
-    
+
     @Value("${file.upload-dir}")
     private String uploadDir;
 
@@ -47,10 +47,11 @@ public class ReportFromLLMService {
         this.restTemplate = restTemplate;
     }
 
-    // ML 모델을 사용하여 파일 ID에 대한 보고서를 리턴하는 로직을 구현해야 함.
+    // APK 일 경우
     public String getReportFromLLM(String fileName, ReportFromVTToLLM reportFromVTToLLM) {
-        logger.info("🔍 getReportFromLLM 호출 - useMockLLM: {}, mockLLMService: {}", useMockLLM, mockLLMService != null ? "available" : "null");
-        
+        logger.info("🔍 getReportFromLLM 호출 - useMockLLM: {}, mockLLMService: {}", useMockLLM,
+                mockLLMService != null ? "available" : "null");
+
         // 🔧 추가: Mock 사용 조건 확인
         if (useMockLLM && mockLLMService != null) {
             logger.info("🎭 Mock LLM 서비스 사용 - fileName: {}", fileName);
@@ -79,18 +80,20 @@ public class ReportFromLLMService {
         return LLMResponse;
     }
 
+    // 일반적인 모든 경우 (APK 제외)
     public String getReportFromLLM(ReportFromVTToLLM reportFromVTToLLM) {
-        logger.info("🔍 getReportFromLLM(오버로드) 호출 - useMockLLM: {}, mockLLMService: {}", useMockLLM, mockLLMService != null ? "available" : "null");
-        
-        // 🔧 추가: Mock 사용 조건 확인  
+        logger.info("🔍 getReportFromLLM(오버로드) 호출 - useMockLLM: {}, mockLLMService: {}", useMockLLM,
+                mockLLMService != null ? "available" : "null");
+
+        // 🔧 추가: Mock 사용 조건 확인
         if (useMockLLM && mockLLMService != null) {
             logger.info("🎭 Mock LLM 서비스 사용 (오버로드 메서드)");
             return mockLLMService.getMockAnalysisResponse(reportFromVTToLLM);
         }
 
-        logger.info("🌐 실제 LLM API 호출 (오버로드) - URL: http://localhost:5000/analyze");
+        logger.info("🌐 실제 LLM API 호출 (오버로드) - URL: http://flask-app:5000/analyze");
         // 🔄 기존 코드 그대로 유지
-        String url = "http://localhost:5000/analyze"; // 머신러닝 모델의 URL
+        String url = "http://flask-app:5000/analyze"; // 머신러닝 모델의 URL
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.MULTIPART_FORM_DATA);

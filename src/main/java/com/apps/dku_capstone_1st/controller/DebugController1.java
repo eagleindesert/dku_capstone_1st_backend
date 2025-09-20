@@ -22,6 +22,7 @@ import com.apps.dku_capstone_1st.service.mainservice1.ReportFromLLMService;
 import com.apps.dku_capstone_1st.service.mainservice1.ReportFromMLService;
 import com.apps.dku_capstone_1st.service.mainservice2.ChatFromLLMService;
 
+
 import okhttp3.Response;
 
 import org.springframework.web.bind.annotation.PostMapping;
@@ -86,9 +87,9 @@ public class DebugController1 {
     @GetMapping("/5")
     @ResponseBody
     public ResponseEntity<?> checkFile3() {
-        Optional<ReportFromVTToLLM> response = reportFromVTToLLMRepo.findById("681ecfcc86c499350f051f47");
+        List<ReportFromVTToLLM> response = reportFromVTToLLMRepo.findAll();
         return ResponseEntity.ok(response);
-    }
+    }   
 
     // @GetMapping("/6")
     /*
