@@ -22,7 +22,11 @@ public class ChatFromLLMService {
     }
 
     public String chatWithLLM(String id, String message){
-        String url = "http://localhost:5000/question"; // LLM 모델의 URL
+        String url = "http://flask-app:5000/question"; // LLM 모델의 URL
+
+        // 디버깅
+        //System.out.println("id: " + id);
+        //System.out.println("message: " + message);
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.MULTIPART_FORM_DATA);

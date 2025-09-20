@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 import com.apps.dku_capstone_1st.repository.ChatLogWithLLMRepo;
 import com.apps.dku_capstone_1st.service.ReportSaveService;
 import com.apps.dku_capstone_1st.util.TimeReturnUtil;
+import com.apps.dku_capstone_1st.repository.ReportFromVTToLLMRepo;
 
 // 채팅 기능을 위한 서비스
 @Service
@@ -24,17 +25,18 @@ public class MainService2 {
     private ChatLogWithLLMRepo chatLogWithLLMRepo;
     private TimeReturnUtil timeReturnUtil;
     private MongoTemplate mongoTemplate;
+    private ReportFromVTToLLMRepo reportFromVTToLLMRepo;
 
     public MainService2(ChatFromLLMService chatFromLLMService, ChatManageService chatManageService,
             ReportSaveService reportSaveService, ChatLogWithLLMRepo chatLogWithLLMRepo,
-            TimeReturnUtil timeReturnUtil, MongoTemplate mongoTemplate) {
+            TimeReturnUtil timeReturnUtil, MongoTemplate mongoTemplate, ReportFromVTToLLMRepo reportFromVTToLLMRepo) {
         this.timeReturnUtil = timeReturnUtil;
         this.chatLogWithLLMRepo = chatLogWithLLMRepo;
         this.reportSaveService = reportSaveService;
         this.chatManageService = chatManageService;
         this.chatFromLLMService = chatFromLLMService;
         this.mongoTemplate = mongoTemplate;
-
+        this.reportFromVTToLLMRepo = reportFromVTToLLMRepo;
     }
 
     public String mainService2Logic(String sessionId, String questionOfUser) {
