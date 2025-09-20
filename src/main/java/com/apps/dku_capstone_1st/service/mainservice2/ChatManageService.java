@@ -32,7 +32,8 @@ public class ChatManageService {
     /**
      * 새로운 채팅 세션 생성 또는 기존 세션 반환
      */
-    public ChatSession createOrGetSession(String sessionId, String fileName, String PK_ReportFromVT, String PK_ReportFromLLM) {
+    public ChatSession createOrGetSession(String sessionId, String fileName, String PK_ReportFromVT,
+            String PK_ReportFromLLM) {
         Optional<ChatSession> existingSession = chatSessionRepository.findBySessionId(sessionId);
 
         if (existingSession.isPresent()) {
@@ -137,6 +138,44 @@ public class ChatManageService {
     // 기존 호환성을 위한 메서드들
     public void saveChat(String date, String from, String text) {
         saveChat(date, from, text, null);
+    }
+
+    /**
+     * sessionId로 해당 세션의 pk_report_from_vt를 조회 (DAO 방식)
+     * 
+     * @param sessionId 세션 ID (_id 역할)
+     * @return pk_report_from_vt 또는 null (세션이 없거나 pk_report_from_vt가 없는 경우)
+     */
+    public String getPKReportFromVTBySessionId(String sessionId) {
+        try {
+            // MongoDB 쿼리로 직접 pk_report_from_vt 필드만 조회하여 성능 최적화
+            Query query = new Query(Criteria.where("_id").is(sessionId));
+            query.fields().include("pk_report_from_vt");
+            
+            // Document로 직접 조회하여 null 처리 안전성 보장
+            org.bson.Document document = mongoTemplate.findOne(query, org.bson.Document.class, "chat_sessions");
+
+            // 디버깅
+            // logger.debug("테스트 - doc: {}", document);
+            // System.out.println("테스트 - doc: " + document);
+
+            if (document != null) {
+                String pkReportFromVT = document.getString("pk_report_from_vt");
+
+                logger.debug("pk_report_from_vt 조회 성공 - sessionId: {}, pk_report_from_vt: {}", 
+                           sessionId, pkReportFromVT);
+                
+                return pkReportFromVT;
+            } else {
+                logger.warn("세션을 찾을 수 없음 - sessionId: {}", sessionId);
+                return null;
+            }
+            
+        } catch (Exception e) {
+            logger.error("pk_report_from_vt 조회 중 오류 발생 - sessionId: {}, 오류: {}", 
+                        sessionId, e.getMessage(), e);
+            return null;
+        }
     }
 
     public void saveChat(String date, String from, String text, String sessionId) {
