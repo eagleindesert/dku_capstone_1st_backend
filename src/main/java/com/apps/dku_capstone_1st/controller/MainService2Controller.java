@@ -27,35 +27,35 @@ public class MainService2Controller {
 
     /**
      * 채팅 메시지 처리 (기존 방식 유지)
-     * @param id 세션 ID 또는 컨텍스트 ID
+     * 
+     * @param sessionId      세션 ID 또는 컨텍스트 ID
      * @param message 사용자 메시지
      * @return LLM 응답
      */
     @PostMapping("/chat")
     public ResponseEntity<?> sendMessage(
-            @RequestParam("id") String id, 
+            @RequestParam("sessionId") String sessionId,
             @RequestParam("message") String message) {
-        
+
         try {
-            logger.info("채팅 요청 - ID: {}, 메시지: {}", id, message);
-            
-            String response = mainService2.mainService2Logic(id, message);
-            
-            return ResponseEntity.ok(Map.of(
-                "success", true,
-                "response", response,
-                "sessionId", id
-            ));
-            
+            logger.info("채팅 요청 - ID: {}, 메시지: {}", sessionId, message);
+
+            String response = mainService2.mainService2Logic(sessionId, message);
+
+            return ResponseEntity
+                    .status(HttpStatus.OK)
+                    .body(Map.of(
+                            "sessionId", sessionId,
+                            "response: ", response));
+
         } catch (Exception e) {
             logger.error("채팅 처리 중 오류 발생: {}", e.getMessage(), e);
             return ResponseEntity
-                .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(Map.of(
-                    "success", false,
-                    "error", "CHAT_ERROR",
-                    "message", "채팅 처리 중 오류가 발생했습니다: " + e.getMessage()
-                ));
+                    .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of(
+                            "success", false,
+                            "error", "CHAT_ERROR",
+                            "message", "채팅 처리 중 오류가 발생했습니다: " + e.getMessage()));
         }
     }
 
@@ -65,15 +65,13 @@ public class MainService2Controller {
     @GetMapping("/chat/status")
     public ResponseEntity<?> getChatStatus() {
         return ResponseEntity.ok(Map.of(
-            "service", "MainService2 (Chat)",
-            "status", "active",
-            "endpoint", "/api/chat",
-            "method", "POST",
-            "parameters", Map.of(
-                "id", "세션 ID 또는 컨텍스트 ID",
-                "message", "사용자 메시지"
-            )
-        ));
+                "service", "MainService2 (Chat)",
+                "status", "active",
+                "endpoint", "/api/chat",
+                "method", "POST",
+                "parameters", Map.of(
+                        "id", "세션 ID 또는 컨텍스트 ID",
+                        "message", "사용자 메시지")));
     }
 
     @ExceptionHandler(Exception.class)
@@ -82,9 +80,8 @@ public class MainService2Controller {
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(Map.of(
-                    "success", false,
-                    "error", "INTERNAL_ERROR", 
-                    "message", "서버 내부 오류가 발생했습니다: " + ex.getMessage()
-                ));
+                        "success", false,
+                        "error", "INTERNAL_ERROR",
+                        "message", "서버 내부 오류가 발생했습니다: " + ex.getMessage()));
     }
 }
