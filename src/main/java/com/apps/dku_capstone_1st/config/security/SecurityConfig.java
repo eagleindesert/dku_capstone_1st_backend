@@ -32,11 +32,14 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder(12);
     }
 
+    // Redis 세션 사용 시 Spring Session이 자동으로 SessionRegistry를 관리합니다.
+    // 하지만 API에서 세션 정보를 조회하기 위해 유지합니다.
     @Bean
     public SessionRegistry sessionRegistry() {
         return new SessionRegistryImpl();
     }
 
+    // Redis 세션 사용 시에도 SecurityContextRepository는 유지합니다.
     @Bean
     public SecurityContextRepository securityContextRepository() {
         return new HttpSessionSecurityContextRepository();
@@ -65,6 +68,7 @@ public class SecurityConfig {
                 .requestMatchers("/upload", "/api/upload").permitAll() // 파일 업로드 (기존 + 새 경로)
                 .requestMatchers("/api/chat", "/api/chat/**").permitAll() // 채팅 기능
                 .requestMatchers("/api/analysis/**").permitAll() // 분석 상태 확인
+                .requestMatchers("/api/redis/**").permitAll() // Redis 세션 테스트용 (개발 단계에서만)
                 .requestMatchers("/api/auth/me", "/api/sessions/**").authenticated() // 인증 필요한 API
                 .anyRequest().authenticated()
             )

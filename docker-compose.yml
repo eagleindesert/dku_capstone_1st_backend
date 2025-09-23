@@ -12,6 +12,7 @@ services:
     restart: unless-stopped
     depends_on:
       - my-mongodb
+      - redis-server
     networks:
       - app-network
 
@@ -29,7 +30,6 @@ services:
     networks:
       - app-network
 
-
   my-mongodb:
     image: mongodb/mongodb-community-server:latest
     container_name: my-mongodb
@@ -41,8 +41,21 @@ services:
     networks:
       - app-network
 
+  redis-server:
+    image: redis:7-alpine
+    container_name: redis-server
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    networks:
+      - app-network
+
 volumes:
   mongodb_data:
+  redis_data:
 
 networks:
   app-network:
