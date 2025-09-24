@@ -1,7 +1,7 @@
-package com.apps.dku_capstone_1st.service.userchat;
+package com.apps.dku_capstone_1st.service.chatsofuser;
 
-import com.apps.dku_capstone_1st.model.UserChats;
-import com.apps.dku_capstone_1st.repository.UserChatsRepository;
+import com.apps.dku_capstone_1st.model.ChatsOfUser;
+import com.apps.dku_capstone_1st.repository.ChatsOfUserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,25 +13,25 @@ import java.util.Optional;
 
 @Service
 @Transactional
-public class UserChatsService {
+public class ChatsOfUserService {
 
-    private static final Logger logger = LoggerFactory.getLogger(UserChatsService.class);
+    private static final Logger logger = LoggerFactory.getLogger(ChatsOfUserService.class);
 
     @Autowired
-    private UserChatsRepository userChatsRepository;
+    private ChatsOfUserRepository chatsOfUserRepository;
 
     /**
      * 사용자 채팅 세션 저장
      */
-    public UserChats saveUserChatSession(String username, String sessionId, String fileName) {
+    public ChatsOfUser saveUserChatSession(String username, String sessionId, String fileName) {
         try {
             logger.info("새 채팅 세션 저장: {} - {} - {}", username, sessionId, fileName);
-            UserChats userChat = new UserChats();
-            userChat.setUsername(username);
-            userChat.setSessionId(sessionId);
-            userChat.setFileName(fileName);
-            userChat.setCreatedAt(java.time.LocalDateTime.now());
-            return userChatsRepository.save(userChat);
+            ChatsOfUser chatsOfUser = new ChatsOfUser();
+            chatsOfUser.setUsername(username);
+            chatsOfUser.setSessionId(sessionId);
+            chatsOfUser.setFileName(fileName);
+            chatsOfUser.setCreatedAt(java.time.LocalDateTime.now());
+            return chatsOfUserRepository.save(chatsOfUser);
         } catch (Exception e) {
             logger.error("사용자 채팅 세션 저장 실패: {}", e.getMessage(), e);
             throw new RuntimeException("채팅 세션 저장 중 오류가 발생했습니다", e);
@@ -42,16 +42,16 @@ public class UserChatsService {
      * 사용자의 모든 채팅 세션 조회
      */
     @Transactional(readOnly = true)
-    public List<UserChats> getUserChatSessions(String username) {
-        return userChatsRepository.findByUsername(username);
+    public List<ChatsOfUser> getUserChatSessions(String username) {
+        return chatsOfUserRepository.findByUsername(username);
     }
 
     /**
      * 세션 ID로 채팅 조회
      */
     @Transactional(readOnly = true)
-    public Optional<UserChats> getChatBySessionId(String sessionId) {
-        return userChatsRepository.findBySessionId(sessionId);
+    public Optional<ChatsOfUser> getChatBySessionId(String sessionId) {
+        return chatsOfUserRepository.findBySessionId(sessionId);
     }
 
     /**
@@ -59,7 +59,7 @@ public class UserChatsService {
      */
     @Transactional(readOnly = true)
     public Long getUserChatCount(String username) {
-        return userChatsRepository.countByUsername(username);
+        return chatsOfUserRepository.countByUsername(username);
     }
 
     /**
@@ -67,9 +67,9 @@ public class UserChatsService {
      */
     public boolean deleteChatSession(String sessionId) {
         try {
-            Optional<UserChats> userChat = userChatsRepository.findBySessionId(sessionId);
+            Optional<ChatsOfUser> userChat = chatsOfUserRepository.findBySessionId(sessionId);
             if (userChat.isPresent()) {
-                userChatsRepository.delete(userChat.get());
+                chatsOfUserRepository.delete(userChat.get());
                 logger.info("채팅 세션 삭제 완료: {}", sessionId);
                 return true;
             } else {

@@ -4,9 +4,9 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
-@Table(name = "user_chats")
+@Table(name = "chats_of_user")
 @Data
-public class UserChats {
+public class ChatsOfUser {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

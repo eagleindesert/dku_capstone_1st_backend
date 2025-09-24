@@ -15,7 +15,7 @@ import org.springframework.web.multipart.MultipartFile;
 import com.apps.dku_capstone_1st.model.User;
 import com.apps.dku_capstone_1st.service.mainservice1.MainService1;
 import com.apps.dku_capstone_1st.service.mainservice1.workflow.AnalysisException;
-import com.apps.dku_capstone_1st.service.userchat.UserChatsService;
+import com.apps.dku_capstone_1st.service.chatsofuser.ChatsOfUserService;
 
 /**
  * 파일 업로드 및 분석을 위한 REST API 컨트롤러
@@ -30,7 +30,7 @@ public class MainService1Controller {
     private final MainService1 mainService1;
 
     @Autowired
-    private UserChatsService userChatsService;
+    private ChatsOfUserService chatsOfUserService;
 
     public MainService1Controller(MainService1 mainService1) {
         this.mainService1 = mainService1;
@@ -79,10 +79,10 @@ public class MainService1Controller {
             // 분석 완료 후 채팅 세션 ID 가져오기
             String sessionId = extractSessionIdFromReport(report);
 
-            // UserChats에 사용자-세션 매핑 저장
+            // ChatsOfUser에 사용자-세션 매핑 저장
             if (sessionId != null && !username.equals("anonymous")) {
                 try {
-                    userChatsService.saveUserChatSession(username, sessionId, file.getOriginalFilename());
+                    chatsOfUserService.saveUserChatSession(username, sessionId, file.getOriginalFilename());
                     logger.info("사용자 채팅 세션 매핑 저장 완료: {} -> {}", username, sessionId);
                 } catch (Exception e) {
                     logger.error("사용자 채팅 세션 매핑 저장 실패: {}", e.getMessage(), e);

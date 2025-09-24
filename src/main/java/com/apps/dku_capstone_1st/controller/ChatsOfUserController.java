@@ -1,8 +1,8 @@
 package com.apps.dku_capstone_1st.controller;
 
 import com.apps.dku_capstone_1st.model.User;
-import com.apps.dku_capstone_1st.model.UserChats;
-import com.apps.dku_capstone_1st.service.userchat.UserChatsService;
+import com.apps.dku_capstone_1st.model.ChatsOfUser;
+import com.apps.dku_capstone_1st.service.chatsofuser.ChatsOfUserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,13 +18,13 @@ import java.util.Map;
  * 사용자별 채팅 세션 관리 API
  */
 @RestController
-@RequestMapping("/api/user-chats")
-public class UserChatsController {
+@RequestMapping("/api/chats-of-user")
+public class ChatsOfUserController {
 
-    private static final Logger logger = LoggerFactory.getLogger(UserChatsController.class);
+    private static final Logger logger = LoggerFactory.getLogger(ChatsOfUserController.class);
 
     @Autowired
-    private UserChatsService userChatsService;
+    private ChatsOfUserService chatsOfUserService;
 
     /**
      * 현재 로그인한 사용자의 채팅 세션 목록 조회
@@ -42,8 +42,8 @@ public class UserChatsController {
             User user = (User) authentication.getPrincipal();
             String username = user.getUsername();
             
-            List<UserChats> chatSessions = userChatsService.getUserChatSessions(username);
-            Long chatCount = userChatsService.getUserChatCount(username);
+            List<ChatsOfUser> chatSessions = chatsOfUserService.getUserChatSessions(username);
+            Long chatCount = chatsOfUserService.getUserChatCount(username);
             
             return ResponseEntity.ok(Map.of(
                 "username", username,
@@ -73,7 +73,7 @@ public class UserChatsController {
             User user = (User) authentication.getPrincipal();
             String username = user.getUsername();
             
-            var userChat = userChatsService.getChatBySessionId(sessionId);
+            var userChat = chatsOfUserService.getChatBySessionId(sessionId);
             
             if (userChat.isEmpty()) {
                 return ResponseEntity.status(404).body(Map.of("error", "채팅 세션을 찾을 수 없습니다."));
@@ -108,7 +108,7 @@ public class UserChatsController {
             User user = (User) authentication.getPrincipal();
             String username = user.getUsername();
             
-            var userChat = userChatsService.getChatBySessionId(sessionId);
+            var userChat = chatsOfUserService.getChatBySessionId(sessionId);
             
             if (userChat.isEmpty()) {
                 return ResponseEntity.status(404).body(Map.of("error", "채팅 세션을 찾을 수 없습니다."));
@@ -119,7 +119,7 @@ public class UserChatsController {
                 return ResponseEntity.status(403).body(Map.of("error", "삭제 권한이 없습니다."));
             }
             
-            boolean deleted = userChatsService.deleteChatSession(sessionId);
+            boolean deleted = chatsOfUserService.deleteChatSession(sessionId);
             
             if (deleted) {
                 return ResponseEntity.ok(Map.of("message", "채팅 세션이 삭제되었습니다."));
