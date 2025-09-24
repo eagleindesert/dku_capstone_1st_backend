@@ -70,6 +70,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/analysis/**").permitAll() // 분석 상태 확인
                 .requestMatchers("/api/redis/**").permitAll() // Redis 세션 테스트용 (개발 단계에서만)
                 .requestMatchers("/api/auth/me", "/api/sessions/**").authenticated() // 인증 필요한 API
+                .requestMatchers("/api/user-chats/**").authenticated() // 사용자 채팅 세션 관리 (인증 필요)
                 .anyRequest().authenticated()
             )
             .sessionManagement(session -> session
