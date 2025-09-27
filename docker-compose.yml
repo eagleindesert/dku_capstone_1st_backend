@@ -53,9 +53,24 @@ services:
     networks:
       - app-network
 
+  h2-database:
+    image: buildo/h2database:latest
+    container_name: h2-database
+    ports:
+      - "9092:9092"  # H2 TCP 서버 포트
+      - "8082:8082"  # H2 웹 콘솔 포트
+    volumes:
+      - h2_data:/opt/h2-data
+    environment:
+      - H2_OPTIONS=-tcp -tcpAllowOthers -tcpPort 9092 -web -webAllowOthers -webPort 8082 -baseDir /opt/h2-data
+    restart: unless-stopped
+    networks:
+      - app-network
+
 volumes:
   mongodb_data:
   redis_data:
+  h2_data:
 
 networks:
   app-network:
