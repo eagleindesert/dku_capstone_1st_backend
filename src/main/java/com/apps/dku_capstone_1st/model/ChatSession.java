@@ -22,12 +22,14 @@ public class ChatSession {
     private LocalDateTime createdAt;
     private LocalDateTime lastMessageAt;
     private String status; // "active", "completed", "archived"
+    private Long messageIdCounter = 0L; // 메시지 ID 자동 증가를 위한 카운터
 
     // 모든 메시지를 배열로 저장 - 한 번의 쿼리로 모든 채팅!
     private List<ChatMessage> messages = new ArrayList<>();
 
     @Data
     public static class ChatMessage {
+        private Long messageId; // 메시지 고유 ID (자동 증가)
         private LocalDateTime timestamp;
         private String sender; // "user", "system", "llm"
         private String content;
@@ -58,6 +60,14 @@ public class ChatSession {
 
         public String getMessageType() {
             return messageType;
+        }
+        
+        public Long getMessageId() {
+            return messageId;
+        }
+        
+        public void setMessageId(Long messageId) {
+            this.messageId = messageId;
         }
     }
 

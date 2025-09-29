@@ -53,17 +53,32 @@ public class ChatManageService {
      */
     public void addMessage(String sessionId, String sender, String content, String messageType) {
         try {
+            // 먼저 현재 세션을 조회하여 messageIdCounter를 가져온다
+            Query findQuery = new Query(Criteria.where("sessionId").is(sessionId));
+            ChatSession existingSession = mongoTemplate.findOne(findQuery, ChatSession.class);
+            
+            if (existingSession == null) {
+                throw new RuntimeException("세션을 찾을 수 없습니다: " + sessionId);
+            }
+            
+            // messageIdCounter 증가 및 새 메시지 생성
+            Long nextMessageId = (existingSession.getMessageIdCounter() != null ? 
+                existingSession.getMessageIdCounter() : 0L) + 1L;
+            
             ChatMessage message = new ChatMessage(sender, content, messageType);
+            // setter를 사용하여 messageId 설정
+            message.setMessageId(nextMessageId);
 
-            // MongoDB의 atomic $push 연산
+            // MongoDB의 atomic 연산으로 messageIdCounter와 메시지 동시 업데이트
             Query query = new Query(Criteria.where("sessionId").is(sessionId));
             Update update = new Update()
                     .push("messages", message)
-                    .set("lastMessageAt", LocalDateTime.now());
+                    .set("lastMessageAt", LocalDateTime.now())
+                    .set("messageIdCounter", nextMessageId); // 카운터도 업데이트
 
             mongoTemplate.updateFirst(query, update, ChatSession.class);
 
-            logger.debug("메시지 추가 완료 - 세션: {}, 발신자: {}", sessionId, sender);
+            logger.debug("메시지 추가 완료 - 세션: {}, 발신자: {}, messageId: {}", sessionId, sender, nextMessageId);
 
         } catch (Exception e) {
             logger.error("메시지 추가 실패 - 세션: {}, 오류: {}", sessionId, e.getMessage(), e);
