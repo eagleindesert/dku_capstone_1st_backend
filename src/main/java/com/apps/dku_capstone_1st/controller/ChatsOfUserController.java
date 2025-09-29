@@ -25,6 +25,9 @@ public class ChatsOfUserController {
 
     @Autowired
     private ChatsOfUserService chatsOfUserService;
+    
+    @Autowired
+    private com.apps.dku_capstone_1st.service.mainservice2.ChatManageService chatManageService;
 
     /**
      * 현재 로그인한 사용자의 채팅 세션 목록 조회
@@ -80,11 +83,23 @@ public class ChatsOfUserController {
             }
             
             // 본인의 채팅인지 확인
-            if (!userChat.get().getUsername().equals(username)) {
+            ChatsOfUser chatOfUser = userChat.get();
+            if (!username.equals(chatOfUser.getUsername())) {
                 return ResponseEntity.status(403).body(Map.of("error", "접근 권한이 없습니다."));
             }
             
-            return ResponseEntity.ok(userChat.get());
+            // 실제 채팅 메시지 조회 (ChatSession에서)
+            var chatSession = chatManageService.getSession(sessionId);
+            
+            if (chatSession.isEmpty()) {
+                return ResponseEntity.status(404).body(Map.of("error", "채팅 메시지를 찾을 수 없습니다."));
+            }
+            
+            // ChatSession의 messages 리스트만 반환
+            return ResponseEntity.ok(Map.of(
+                "sessionId", sessionId,
+                "messages", chatSession.get().getMessages()
+            ));
             
         } catch (Exception e) {
             logger.error("채팅 세션 조회 오류: {}", e.getMessage(), e);
@@ -115,7 +130,7 @@ public class ChatsOfUserController {
             }
             
             // 본인의 채팅인지 확인
-            if (!userChat.get().getUsername().equals(username)) {
+            if (!username.equals(userChat.get().getUsername())) {
                 return ResponseEntity.status(403).body(Map.of("error", "삭제 권한이 없습니다."));
             }
             
