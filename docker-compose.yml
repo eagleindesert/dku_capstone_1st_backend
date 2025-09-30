@@ -12,6 +12,7 @@ services:
     restart: unless-stopped
     depends_on:
       - my-mongodb
+      - redis-server
     networks:
       - app-network
 
@@ -29,7 +30,6 @@ services:
     networks:
       - app-network
 
-
   my-mongodb:
     image: mongodb/mongodb-community-server:latest
     container_name: my-mongodb
@@ -41,8 +41,36 @@ services:
     networks:
       - app-network
 
+  redis-server:
+    image: redis:7-alpine
+    container_name: redis-server
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  h2-database:
+    image: oscarfonts/h2:latest
+    container_name: h2-database
+    ports:
+      - "9092:1521"  # H2 TCP 서버 포트
+      - "8082:81"    # H2 웹 콘솔 포트
+    volumes:
+      - h2_data:/opt/h2-data
+    environment:
+      - H2_OPTIONS=-ifNotExists
+    restart: unless-stopped
+    networks:
+      - app-network
+
 volumes:
   mongodb_data:
+  redis_data:
+  h2_data:
 
 networks:
   app-network:

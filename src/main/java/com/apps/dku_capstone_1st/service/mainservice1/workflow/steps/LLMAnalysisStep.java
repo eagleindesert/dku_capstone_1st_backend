@@ -16,7 +16,7 @@ import com.apps.dku_capstone_1st.service.mainservice1.workflow.AnalysisStep;
  * LLM 분석 단계
  */
 @Component
-public class LLMAnalysisStep implements AnalysisStep<Void, ReportFromLLM> {
+public class LLMAnalysisStep implements AnalysisStep<Void, String> {
     
     private final ReportFromLLMService reportFromLLMService;
     private final ReportSaveService reportSaveService;
@@ -32,7 +32,7 @@ public class LLMAnalysisStep implements AnalysisStep<Void, ReportFromLLM> {
     }
     
     @Override
-    public ReportFromLLM execute(Void input, AnalysisContext context) throws AnalysisException {
+    public String execute(Void input, AnalysisContext context) throws AnalysisException {
         try {
             ReportFromVTToLLM reportFromVTToLLM = context.get(AnalysisContext.Keys.VT_LLM_REPORT, ReportFromVTToLLM.class);
             if (reportFromVTToLLM == null) {
@@ -52,6 +52,11 @@ public class LLMAnalysisStep implements AnalysisStep<Void, ReportFromLLM> {
             
             // MongoDB에 저장
             Document rawReportFromLLM = reportSaveService.saveFileReport(responseFromLLM, "reportfromLLM");
+            
+            // rawReportFromLLM의 PK 추출
+            String reportId = rawReportFromLLM.get("_id").toString();
+            
+            // context에 저장
             context.put(AnalysisContext.Keys.LLM_RAW_REPORT, rawReportFromLLM);
             
             // ReportFromLLM 형식으로 변환
@@ -59,7 +64,7 @@ public class LLMAnalysisStep implements AnalysisStep<Void, ReportFromLLM> {
                 .read(ReportFromLLM.class, rawReportFromLLM);
             context.put(AnalysisContext.Keys.LLM_REPORT, reportFromLLM);
             
-            return reportFromLLM;
+            return reportId;
         } catch (Exception e) {
             throw new AnalysisException(getStepName(), "LLM 분석 실패", e);
         }

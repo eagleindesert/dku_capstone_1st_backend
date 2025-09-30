@@ -24,7 +24,7 @@ public class ReportFromVTToFE {
     @Data
     public static class ReportData {
         @Field("id")
-        private String id;
+        private String id_SHA256;
         /*
          * private String type;
          * private Links links;

@@ -22,6 +22,7 @@ import com.apps.dku_capstone_1st.service.mainservice1.ReportFromLLMService;
 import com.apps.dku_capstone_1st.service.mainservice1.ReportFromMLService;
 import com.apps.dku_capstone_1st.service.mainservice2.ChatFromLLMService;
 
+
 import okhttp3.Response;
 
 import org.springframework.web.bind.annotation.PostMapping;
@@ -86,9 +87,9 @@ public class DebugController1 {
     @GetMapping("/5")
     @ResponseBody
     public ResponseEntity<?> checkFile3() {
-        Optional<ReportFromVTToLLM> response = reportFromVTToLLMRepo.findById("681ecfcc86c499350f051f47");
+        List<ReportFromVTToLLM> response = reportFromVTToLLMRepo.findAll();
         return ResponseEntity.ok(response);
-    }
+    }   
 
     // @GetMapping("/6")
     /*
@@ -113,6 +114,18 @@ public class DebugController1 {
     public ResponseEntity<?> checkChat() {
         String response = chatFromLLMService.chatWithLLM("681ecfcc86c499350f051f47", "이 앱이 안전한가?");
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/test-mock-llm")
+    @ResponseBody
+    public ResponseEntity<?> testMockLLM() {
+        try {
+            // Mock 데이터를 사용한 LLM 테스트
+            String response = reportFromLLMService.getReportFromLLM(new ReportFromVTToLLM());
+            return ResponseEntity.ok("🎭 Mock LLM 테스트 완료:\n" + response);
+        } catch (Exception e) {
+            return ResponseEntity.ok("❌ Mock LLM 테스트 실패: " + e.getMessage());
+        }
     }
 
     @ExceptionHandler(Exception.class)
