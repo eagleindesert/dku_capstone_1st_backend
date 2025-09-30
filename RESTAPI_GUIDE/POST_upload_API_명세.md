@@ -11,7 +11,7 @@
 - **URL**: `/api/upload`
 - **Method**: POST
 - **Content-Type**: multipart/form-data
-- **인증**: 선택적 (로그인된 사용자는 세션에 자동 연동)
+- **인증**: 선택적 (로그인된 사용자는 세션 DB에 자동 연동)
 
 ### 요청 파라미터
 | 필드 | 타입 | 필수 | 설명 |
@@ -98,15 +98,14 @@
 
 ### 사용자 인증별 동작
 
-#### 인증된 사용자
-- 분석 결과가 사용자의 채팅 세션에 자동 저장
-- `ChatsOfUserService`를 통해 사용자-세션 매핑 생성
-- 추후 채팅 이력에서 분석 결과 조회 가능
+#### 로그인한 사용자
+- 분석 결과가 사용자의 채팅 세션에 자동 저장 
+- 추후 채팅 이력에서 분석 결과 로그 조회 가능
 
 #### 비인증 사용자 (익명)
 - 파일 분석 기능은 정상 동작
-- 채팅 세션 연동은 수행되지 않음
-- 일회성 분석 결과만 제공
+- 익명이므로 채팅 세션 연동은 수행되지 않음
+- 물론 /api/upload를 통한 분석 결과와 /api/chat은 사용 가능
 
 ### 에러 코드 상세
 
@@ -121,37 +120,4 @@
 
 ### 사용 예시
 
-#### cURL을 사용한 파일 업로드
-```bash
-curl -X POST http://localhost:8080/api/upload \
-  -H "Content-Type: multipart/form-data" \
-  -F "file=@/path/to/suspicious_file.exe" \
-  -b "JSESSIONID=세션쿠키값"
-```
-
-#### JavaScript (FormData 사용)
-```javascript
-const formData = new FormData();
-formData.append('file', fileInput.files[0]);
-
-fetch('/api/upload', {
-  method: 'POST',
-  body: formData,
-  credentials: 'include' // 세션 쿠키 포함
-})
-.then(response => response.json())
-.then(data => {
-  console.log('분석 결과:', data);
-});
-```
-
-### 보안 고려사항
-- 업로드 파일 크기 제한 적용
-- 허용된 파일 형식만 업로드 가능
-- 분석 과정에서 격리된 환경 사용
-- 악성 파일이 시스템에 영향을 주지 않도록 샌드박스 처리
-
-### 성능 고려사항
-- 대용량 파일의 경우 분석 시간이 오래 걸릴 수 있음
-- VirusTotal API 호출 제한으로 인한 지연 가능
-- LLM 분석은 비동기 처리로 최적화됨
+**POSTMAN 사용**

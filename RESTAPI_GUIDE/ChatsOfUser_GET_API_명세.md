@@ -64,10 +64,8 @@
 ```
 
 ### 사용 예시
-```bash
-curl -X GET http://localhost:8080/api/chats-of-user/my-sessions \
-  -H "Cookie: JSESSIONID=세션쿠키값"
-```
+
+**POSTMAN 사용**
 
 ---
 
@@ -158,26 +156,17 @@ curl -X GET http://localhost:8080/api/chats-of-user/my-sessions \
 ### 보안 검증
 1. **인증 확인**: 로그인된 사용자인지 확인
 2. **소유권 확인**: 요청한 세션이 현재 사용자의 것인지 확인
-3. **존재 확인**: ChatsOfUser 테이블과 ChatSession 테이블 모두에서 데이터 존재 확인
 
 ### 사용 예시
-```bash
-curl -X GET http://localhost:8080/api/chats-of-user/session/chat_session_001 \
-  -H "Cookie: JSESSIONID=세션쿠키값"
-```
+
+**POSTMAN 사용**
 
 ---
 
 ## 공통 사항
 
 ### 인증 방식
-- **세션 기반 인증**: Spring Security SecurityContext 사용
-- **자동 인증 확인**: 모든 엔드포인트에서 로그인 상태 자동 검증
-
-### 데이터 구조
-- **ChatsOfUser**: 사용자-세션 매핑 정보 저장
-- **ChatSession**: 실제 채팅 메시지 내용 저장
-- **이중 검증**: 두 테이블 모두에서 데이터 존재 확인
+- **세션 기반 인증**
 
 ### 에러 처리
 - **401**: 인증되지 않은 사용자

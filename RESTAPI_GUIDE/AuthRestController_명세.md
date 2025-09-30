@@ -223,11 +223,6 @@ REST API 기반 인증 컨트롤러로, JSON 요청/응답을 통해 로그인, 
 
 ### 인증 방식
 - **세션 기반 인증**: 로그인 성공 시 서버에서 세션을 생성하고 클라이언트는 세션 쿠키를 통해 인증 상태를 유지
-- **SecurityContext**: Spring Security의 SecurityContext를 사용하여 인증 정보 관리
-
-### 세션 관리
-- 로그인 성공 시 `SecurityContextRepository`를 통해 세션에 보안 컨텍스트 저장
-- 로그아웃 시 세션 무효화 및 SecurityContext 정리
 
 ### 에러 처리
 - 입력값 검증 오류: 400 Bad Request
@@ -236,37 +231,9 @@ REST API 기반 인증 컨트롤러로, JSON 요청/응답을 통해 로그인, 
 
 ### 보안 고려사항
 - 비밀번호는 암호화되어 저장 (UserService에서 처리)
-- CSRF 보호 적용 가능
-- 세션 고정 공격 방지
 
 ---
 
 ## 사용 예시
 
-### 로그인 요청 예시
-```bash
-curl -X POST http://localhost:8080/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{
-    "username": "admin",
-    "password": "1234"
-  }'
-```
-
-### 회원가입 요청 예시
-```bash
-curl -X POST http://localhost:8080/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{
-    "username": "newuser",
-    "password": "password123",
-    "email": "user@example.com",
-    "name": "홍길동"
-  }'
-```
-
-### 현재 사용자 정보 조회 예시
-```bash
-curl -X GET http://localhost:8080/api/auth/me \
-  -H "Cookie: JSESSIONID=세션ID"
-```
+**POSTMAN 사용**
