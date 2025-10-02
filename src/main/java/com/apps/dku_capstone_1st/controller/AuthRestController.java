@@ -80,7 +80,9 @@ public class AuthRestController {
                 "email", user.getEmail(),
                 "role", user.getRole()
             ));
-            response.put("sessionId", session.getId());
+
+            // 헷갈릴 가능성 있어 제외
+            //response.put("sessionId", session.getId());
             
             return ResponseEntity.ok(response);
             
