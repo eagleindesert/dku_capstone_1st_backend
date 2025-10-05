@@ -8,12 +8,15 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.apps.dku_capstone_1st.model.ChatSession;
 import com.apps.dku_capstone_1st.model.ReportFromLLM;
 import com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoFE.ReportFromVTToFE;
 import com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoLLM.ReportFromVTToLLM;
+import com.apps.dku_capstone_1st.repository.ChatSessionRepository;
 import com.apps.dku_capstone_1st.repository.ReportFromLLMRepo;
 import com.apps.dku_capstone_1st.repository.ReportFromVTToFERepo;
 import com.apps.dku_capstone_1st.repository.ReportFromVTToLLMRepo;
@@ -38,11 +41,12 @@ public class DebugController1 {
     ReportSaveService reportSaveService;
     ReportFromLLMService reportFromLLMService;
     ChatFromLLMService chatFromLLMService;
+    ChatSessionRepository chatSessionRepository;
 
     public DebugController1(ReportFromMLService reportFromMLService, ReportFromVTToFERepo reportFromVTToFERepo,
             ReportSaveService reportSaveService, ReportFromVTToLLMRepo reportFromVTToLLMRepo,
             ReportFromLLMRepo reportFromLLMRepo, ReportFromLLMService reportFromLLMService,
-            ChatFromLLMService chatFromLLMService) {
+            ChatFromLLMService chatFromLLMService, ChatSessionRepository chatSessionRepository) {
         this.chatFromLLMService = chatFromLLMService;
         this.reportFromMLService = reportFromMLService;
         this.reportFromVTToFERepo = reportFromVTToFERepo;
@@ -50,6 +54,7 @@ public class DebugController1 {
         this.reportFromVTToLLMRepo = reportFromVTToLLMRepo;
         this.reportFromLLMRepo = reportFromLLMRepo;
         this.reportFromLLMService = reportFromLLMService;
+        this.chatSessionRepository = chatSessionRepository;
     }
 
     @GetMapping("/1")
@@ -84,11 +89,11 @@ public class DebugController1 {
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/5")
+    @PostMapping("/5")
     @ResponseBody
-    public ResponseEntity<?> checkFile3() {
-        List<ReportFromVTToLLM> response = reportFromVTToLLMRepo.findAll();
-        return ResponseEntity.ok(response);
+    public ResponseEntity<?> checkSpecVTToLLMDocument(@RequestParam String id) {
+        Optional<ReportFromVTToLLM> response = reportFromVTToLLMRepo.findById(id);
+        return ResponseEntity.ok(response.get());
     }   
 
     // @GetMapping("/6")
@@ -113,6 +118,13 @@ public class DebugController1 {
     @ResponseBody
     public ResponseEntity<?> checkChat() {
         String response = chatFromLLMService.chatWithLLM("681ecfcc86c499350f051f47", "이 앱이 안전한가?");
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/9")
+    @ResponseBody
+    public ResponseEntity<?> checkSpecChatSession(@RequestParam String sessionId){
+        Optional<ChatSession> response = chatSessionRepository.findBySessionId(sessionId);
         return ResponseEntity.ok(response);
     }
 
