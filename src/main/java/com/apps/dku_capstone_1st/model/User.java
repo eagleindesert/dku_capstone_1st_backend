@@ -33,6 +33,9 @@ public class User implements UserDetails {
     
     @Column(nullable = false)
     private String role = "USER";
+
+    @Column(nullable = false)
+    private String level = "novice"
     
     @Column(nullable = false)
     private boolean enabled = true;

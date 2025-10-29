@@ -1,4 +1,4 @@
-package com.apps.dku_capstone_1st.service.security;
+package com.apps.dku_capstone_1st.service.loginservice;
 
 import com.apps.dku_capstone_1st.model.User;
 import com.apps.dku_capstone_1st.repository.UserRepository;

@@ -1,6 +1,5 @@
 package com.apps.dku_capstone_1st.config.security;
 
-import com.apps.dku_capstone_1st.service.security.CustomUserDetailsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,6 +17,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
+
+import com.apps.dku_capstone_1st.service.loginservice.CustomUserDetailsService;
 
 @Configuration
 @EnableWebSecurity

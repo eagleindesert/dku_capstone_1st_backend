@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.security.web.context.SecurityContextRepository;
 
 import com.apps.dku_capstone_1st.model.User;
-import com.apps.dku_capstone_1st.service.security.UserService;
+import com.apps.dku_capstone_1st.service.loginservice.UserService;
 
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.HttpServletRequest;
