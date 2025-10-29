@@ -34,8 +34,8 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private String role = "USER";
 
-    @Column(nullable = false)
-    private String level = "novice"
+    @Column(nullable = false, columnDefinition = "VARCHAR(255) DEFAULT 'novice'")
+    private String level = "novice";
     
     @Column(nullable = false)
     private boolean enabled = true;
@@ -59,6 +59,7 @@ public class User implements UserDetails {
         this.email = email;
         this.name = name;
         this.role = "USER";
+        this.level = "novice";
         this.enabled = true;
         this.accountNonExpired = true;
         this.accountNonLocked = true;
@@ -116,6 +117,10 @@ public class User implements UserDetails {
         return role;
     }
 
+    public String getLevel() {
+        return level;
+    }
+
     // Setter 메서드들
     public void setId(Long id) {
         this.id = id;
@@ -139,6 +144,10 @@ public class User implements UserDetails {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public void setLevel(String level) {
+        this.level = level;
     }
 
     public void setEnabled(boolean enabled) {
