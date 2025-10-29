@@ -11,11 +11,14 @@ import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 
+import com.apps.dku_capstone_1st.model.User;
 import com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoLLM.ReportFromVTToLLM;
 import com.apps.dku_capstone_1st.service.mock.MockLLMService;
 
@@ -47,6 +50,24 @@ public class ReportFromLLMService {
         this.restTemplate = restTemplate;
     }
 
+    /**
+     * 현재 로그인한 사용자의 level을 가져오는 헬퍼 메서드
+     */
+    private String getCurrentUserLevel() {
+        try {
+            Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+            if (authentication != null && authentication.getPrincipal() instanceof User) {
+                User user = (User) authentication.getPrincipal();
+                return user.getLevel();
+            }
+            logger.warn("⚠️ 인증된 사용자를 찾을 수 없음, 기본값 'novice' 반환");
+            return "novice"; // 기본값
+        } catch (Exception e) {
+            logger.error("❌ 사용자 level 조회 중 오류 발생", e);
+            return "novice"; // 기본값
+        }
+    }
+
     // APK 일 경우
     public String getReportFromLLM(String fileName, ReportFromVTToLLM reportFromVTToLLM) {
         logger.info("🔍 getReportFromLLM 호출 - useMockLLM: {}, mockLLMService: {}", useMockLLM,
@@ -63,12 +84,17 @@ public class ReportFromLLMService {
         String url = "http://flask-app:5000/analyze"; // 머신러닝 모델의 URL
         Path filePath = Paths.get(uploadDir, fileName); // 파일 경로
 
+        // 현재 사용자의 level 가져오기
+        String userLevel = getCurrentUserLevel();
+        logger.info("👤 현재 사용자 level: {}", userLevel);
+
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.MULTIPART_FORM_DATA);
 
         MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
         body.add("file", new FileSystemResource(filePath)); // "file"은 서버에서 파일을 받는 파라미터 이름이어야 합니다.
         body.add("json_string", reportFromVTToLLM); // JSON 문자열 추가
+        body.add("user_level", userLevel); // 사용자 level 추가
 
         HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, headers);
 
@@ -95,11 +121,16 @@ public class ReportFromLLMService {
         // 🔄 기존 코드 그대로 유지
         String url = "http://flask-app:5000/analyze"; // 머신러닝 모델의 URL
 
+        // 현재 사용자의 level 가져오기
+        String userLevel = getCurrentUserLevel();
+        logger.info("👤 현재 사용자 level: {}", userLevel);
+
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.MULTIPART_FORM_DATA);
 
         MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
         body.add("json_string", reportFromVTToLLM); // JSON 문자열 추가
+        body.add("user_level", userLevel); // 사용자 level 추가
 
         HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, headers);
 
