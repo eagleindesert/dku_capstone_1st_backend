@@ -77,7 +77,8 @@ public class AuthRestController {
                     "username", user.getUsername(),
                     "name", user.getName(),
                     "email", user.getEmail(),
-                    "role", user.getRole()));
+                    "role", user.getRole(),
+                    "level", user.getLevel()));
 
             // 헷갈릴 가능성 있어 제외
             // response.put("sessionId", session.getId());
@@ -220,7 +221,8 @@ public class AuthRestController {
     }
 
     @PostMapping("/setlevel")
-    public ResponseEntity<?> setLevel(@RequestParam String level) {
+    public ResponseEntity<?> setLevel(@RequestParam String level,
+            HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
         if (authentication == null || !authentication.isAuthenticated() ||
@@ -230,15 +232,39 @@ public class AuthRestController {
 
         User user = (User) authentication.getPrincipal();
 
-        Map<String, Object> response = new HashMap<>();
+        // level 유효성 검사
+        if (level == null || level.trim().isEmpty()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "level은 필수입니다."));
+        }
 
-        user.setLevel(level);
+        // level 값 검증 (허용된 값만 가능)
+        String normalizedLevel = level.trim().toLowerCase();
+        if (!normalizedLevel.equals("novice") &&
+                !normalizedLevel.equals("intermediate") &&
+                !normalizedLevel.equals("expert") &&
+                !normalizedLevel.equals("auto")) {
+            return ResponseEntity.badRequest().body(Map.of(
+                    "error", "유효하지 않은 level입니다. (허용값: novice, intermediate, expert, auto)"));
+        }
+
+        // Service 레이어를 통해 DB에 영속 저장
+        User updatedUser = userService.setUserLevel(user, normalizedLevel);
         
-        // 여기를 service 레이어랑 이어서, service 레이어에서 repo로 영속 저장
-        // 또한 auth, loginservice.. 등을 모두 usercontroller 등으로 이름 변경해야할듯 
+        // 업데이트된 Authentication 객체를 SecurityContext에 저장
+        Authentication updatedAuth = new UsernamePasswordAuthenticationToken(
+            updatedUser,  // 세션의 user 객체 사용
+            authentication.getCredentials(), 
+            updatedUser.getAuthorities()
+        );
+        SecurityContextHolder.getContext().setAuthentication(updatedAuth);
+        
+        // SecurityContext를 명시적으로 Redis에 저장
+        securityContextRepository.saveContext(SecurityContextHolder.getContext(), httpRequest, httpResponse);
 
-        response.put("level", user.getLevel());
+        Map<String, Object> response = new HashMap<>();
         response.put("status", "success");
+        response.put("message", "사용자 레벨이 업데이트되었습니다.");
+        response.put("level", updatedUser.getLevel());
 
         return ResponseEntity.ok(response);
     }

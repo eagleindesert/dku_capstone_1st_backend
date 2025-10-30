@@ -52,13 +52,17 @@ public class ReportFromLLMService {
 
     /**
      * 현재 로그인한 사용자의 level을 가져오는 헬퍼 메서드
+     * Redis 세션에서 최신 정보를 조회 (AuthRestController의 setLevel에서 Redis 동기화됨)
      */
     private String getCurrentUserLevel() {
         try {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
             if (authentication != null && authentication.getPrincipal() instanceof User) {
-                User user = (User) authentication.getPrincipal();
-                return user.getLevel();
+                User sessionUser = (User) authentication.getPrincipal();
+                
+                logger.info("✅ Redis 세션에서 사용자 level 조회 성공 - username: {}, level: {}", 
+                        sessionUser.getUsername(), sessionUser.getLevel());
+                return sessionUser.getLevel();
             }
             logger.warn("⚠️ 인증된 사용자를 찾을 수 없음, 기본값 'novice' 반환");
             return "novice"; // 기본값

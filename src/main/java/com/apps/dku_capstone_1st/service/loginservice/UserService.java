@@ -77,6 +77,11 @@ public class UserService {
         return userRepository.save(user);
     }
 
+    public User setUserLevel(User user, String level){
+        user.setLevel(level);
+        return userRepository.save(user);
+    }
+
     public User updateUser(User user) {
         return userRepository.save(user);
     }
