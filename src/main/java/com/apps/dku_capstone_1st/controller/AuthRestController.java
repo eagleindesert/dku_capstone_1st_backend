@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import org.springframework.security.web.context.SecurityContextRepository;
@@ -35,10 +36,10 @@ public class AuthRestController {
 
     @Autowired
     private AuthenticationManager authenticationManager;
-    
+
     @Autowired
     private UserService userService;
-    
+
     // SecurityContext를 세션에 저장하기 위한 Repository (Bean으로 주입받는 것이 더 좋음)
     @Autowired
     private SecurityContextRepository securityContextRepository;
@@ -50,47 +51,44 @@ public class AuthRestController {
      * Body: {"username": "admin", "password": "1234"}
      */
     @PostMapping(value = "/login", consumes = "application/json", produces = "application/json")
-    public ResponseEntity<?> login(@RequestBody LoginRequest request, HttpSession session, 
-                                 HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
+    public ResponseEntity<?> login(@RequestBody LoginRequest request, HttpSession session,
+            HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
         try {
             // Spring Security의 AuthenticationManager 사용
             Authentication authentication = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(
-                    request.getUsername(), 
-                    request.getPassword()
-                )
-            );
-            
+                    new UsernamePasswordAuthenticationToken(
+                            request.getUsername(),
+                            request.getPassword()));
+
             // 인증 성공시 SecurityContext에 저장
             SecurityContextHolder.getContext().setAuthentication(authentication);
-            
+
             // SecurityContext를 세션에 저장 (중요!)
             securityContextRepository.saveContext(SecurityContextHolder.getContext(), httpRequest, httpResponse);
-            
+
             // 사용자 정보 추출
             User user = (User) authentication.getPrincipal();
-            
+
             Map<String, Object> response = new HashMap<>();
             response.put("result", "success");
             response.put("message", "로그인 성공");
             response.put("user", Map.of(
-                "id", user.getId(),
-                "username", user.getUsername(),
-                "name", user.getName(),
-                "email", user.getEmail(),
-                "role", user.getRole()
-            ));
+                    "id", user.getId(),
+                    "username", user.getUsername(),
+                    "name", user.getName(),
+                    "email", user.getEmail(),
+                    "role", user.getRole()));
 
             // 헷갈릴 가능성 있어 제외
-            //response.put("sessionId", session.getId());
-            
+            // response.put("sessionId", session.getId());
+
             return ResponseEntity.ok(response);
-            
+
         } catch (AuthenticationException e) {
             Map<String, Object> errorResponse = new HashMap<>();
             errorResponse.put("result", "error");
             errorResponse.put("message", "로그인 실패: " + e.getMessage());
-            
+
             return ResponseEntity.status(401).body(errorResponse);
         }
     }
@@ -104,21 +102,21 @@ public class AuthRestController {
         try {
             // 세션 무효화
             session.invalidate();
-            
+
             // SecurityContext 정리
             SecurityContextHolder.clearContext();
-            
+
             Map<String, Object> response = new HashMap<>();
             response.put("result", "success");
             response.put("message", "로그아웃 성공");
-            
+
             return ResponseEntity.ok(response);
-            
+
         } catch (Exception e) {
             Map<String, Object> errorResponse = new HashMap<>();
             errorResponse.put("result", "error");
             errorResponse.put("message", "로그아웃 실패: " + e.getMessage());
-            
+
             return ResponseEntity.status(500).body(errorResponse);
         }
     }
@@ -146,25 +144,23 @@ public class AuthRestController {
 
             // 사용자 등록
             User user = userService.registerUser(
-                request.getUsername(), 
-                request.getPassword(), 
-                request.getEmail(), 
-                request.getName()
-            );
-            
+                    request.getUsername(),
+                    request.getPassword(),
+                    request.getEmail(),
+                    request.getName());
+
             Map<String, Object> response = new HashMap<>();
             response.put("result", "success");
             response.put("message", "회원가입이 완료되었습니다.");
             response.put("user", Map.of(
-                "id", user.getId(),
-                "username", user.getUsername(),
-                "name", user.getName(),
-                "email", user.getEmail(),
-                "role", user.getRole()
-            ));
-            
+                    "id", user.getId(),
+                    "username", user.getUsername(),
+                    "name", user.getName(),
+                    "email", user.getEmail(),
+                    "role", user.getRole()));
+
             return ResponseEntity.ok(response);
-            
+
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         } catch (Exception e) {
@@ -179,24 +175,24 @@ public class AuthRestController {
     @GetMapping("/me")
     public ResponseEntity<?> getCurrentUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        
-        if (authentication == null || !authentication.isAuthenticated() || 
-            "anonymousUser".equals(authentication.getPrincipal())) {
+
+        if (authentication == null || !authentication.isAuthenticated() ||
+                "anonymousUser".equals(authentication.getPrincipal())) {
             return ResponseEntity.status(401).body(Map.of("error", "로그인이 필요합니다."));
         }
-        
+
         User user = (User) authentication.getPrincipal();
-        
+
         Map<String, Object> response = new HashMap<>();
         response.put("result", "success");
         response.put("user", Map.of(
-            "id", user.getId(),
-            "username", user.getUsername(),
-            "name", user.getName(),
-            "email", user.getEmail(),
-            "role", user.getRole()
-        ));
-        
+                "id", user.getId(),
+                "username", user.getUsername(),
+                "name", user.getName(),
+                "email", user.getEmail(),
+                "role", user.getRole(),
+                "level", user.getLevel()));
+
         return ResponseEntity.ok(response);
     }
 
@@ -207,11 +203,11 @@ public class AuthRestController {
     @GetMapping("/status")
     public ResponseEntity<?> getAuthStatus() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        
+
         Map<String, Object> response = new HashMap<>();
-        
-        if (authentication != null && authentication.isAuthenticated() && 
-            !"anonymousUser".equals(authentication.getPrincipal())) {
+
+        if (authentication != null && authentication.isAuthenticated() &&
+                !"anonymousUser".equals(authentication.getPrincipal())) {
             User user = (User) authentication.getPrincipal();
             response.put("authenticated", true);
             response.put("username", user.getUsername());
@@ -219,7 +215,31 @@ public class AuthRestController {
         } else {
             response.put("authenticated", false);
         }
+
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/setlevel")
+    public ResponseEntity<?> setLevel(@RequestParam String level) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null || !authentication.isAuthenticated() ||
+                "anonymousUser".equals(authentication.getPrincipal())) {
+            return ResponseEntity.status(401).body(Map.of("error", "로그인이 필요합니다."));
+        }
+
+        User user = (User) authentication.getPrincipal();
+
+        Map<String, Object> response = new HashMap<>();
+
+        user.setLevel(level);
         
+        // 여기를 service 레이어랑 이어서, service 레이어에서 repo로 영속 저장
+        // 또한 auth, loginservice.. 등을 모두 usercontroller 등으로 이름 변경해야할듯 
+
+        response.put("level", user.getLevel());
+        response.put("status", "success");
+
         return ResponseEntity.ok(response);
     }
 
@@ -230,10 +250,21 @@ public class AuthRestController {
         private String username;
         private String password;
 
-        public String getUsername() { return username; }
-        public void setUsername(String username) { this.username = username; }
-        public String getPassword() { return password; }
-        public void setPassword(String password) { this.password = password; }
+        public String getUsername() {
+            return username;
+        }
+
+        public void setUsername(String username) {
+            this.username = username;
+        }
+
+        public String getPassword() {
+            return password;
+        }
+
+        public void setPassword(String password) {
+            this.password = password;
+        }
     }
 
     /**
@@ -245,13 +276,36 @@ public class AuthRestController {
         private String email;
         private String name;
 
-        public String getUsername() { return username; }
-        public void setUsername(String username) { this.username = username; }
-        public String getPassword() { return password; }
-        public void setPassword(String password) { this.password = password; }
-        public String getEmail() { return email; }
-        public void setEmail(String email) { this.email = email; }
-        public String getName() { return name; }
-        public void setName(String name) { this.name = name; }
+        public String getUsername() {
+            return username;
+        }
+
+        public void setUsername(String username) {
+            this.username = username;
+        }
+
+        public String getPassword() {
+            return password;
+        }
+
+        public void setPassword(String password) {
+            this.password = password;
+        }
+
+        public String getEmail() {
+            return email;
+        }
+
+        public void setEmail(String email) {
+            this.email = email;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public void setName(String name) {
+            this.name = name;
+        }
     }
 }
