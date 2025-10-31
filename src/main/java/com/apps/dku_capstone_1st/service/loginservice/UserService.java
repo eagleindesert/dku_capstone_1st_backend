@@ -1,4 +1,4 @@
-package com.apps.dku_capstone_1st.service.security;
+package com.apps.dku_capstone_1st.service.loginservice;
 
 import com.apps.dku_capstone_1st.model.User;
 import com.apps.dku_capstone_1st.repository.UserRepository;
@@ -74,6 +74,11 @@ public class UserService {
         user.setName(name);
         user.setRole("USER");
 
+        return userRepository.save(user);
+    }
+
+    public User setUserLevel(User user, String level){
+        user.setLevel(level);
         return userRepository.save(user);
     }
 

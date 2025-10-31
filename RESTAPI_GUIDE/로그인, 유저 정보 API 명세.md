@@ -1,4 +1,4 @@
-# AuthRestController API 명세서
+# 로그인, 유저 정보 API 명세서
 
 ## 개요
 REST API 기반 인증 컨트롤러로, JSON 요청/응답을 통해 로그인, 회원가입, 사용자 정보 조회 등의 인증 관련 기능을 제공합니다.
@@ -175,7 +175,8 @@ REST API 기반 인증 컨트롤러로, JSON 요청/응답을 통해 로그인, 
     "username": "string",
     "name": "string",
     "email": "string",
-    "role": "string"
+    "role": "string",
+    "level": "string"
   }
 }
 ```
@@ -215,6 +216,82 @@ REST API 기반 인증 컨트롤러로, JSON 요청/응답을 통해 로그인, 
 {
   "authenticated": false
 }
+```
+
+---
+
+### 6. 사용자 레벨 설정 API
+
+#### `POST /api/auth/setlevel`
+
+현재 로그인된 사용자의 난이도 레벨을 설정합니다. 설정된 레벨은 H2 데이터베이스와 Redis 세션 모두에 저장됩니다.
+
+**요청**
+- **Method**: POST
+- **URL**: `/api/auth/setlevel`
+- **Content-Type**: application/x-www-form-urlencoded
+- **인증**: 세션 기반 인증 필요
+
+**요청 Parameters**
+```
+level=string
+```
+
+| 필드 | 타입 | 필수 | 설명 |
+|------|------|------|------|
+| level | string | Y | 사용자 레벨 (novice, intermediate, expert, auto 중 하나) |
+
+**허용되는 레벨 값**
+- `novice`: 초보자 수준
+- `intermediate`: 중급자 수준
+- `expert`: 전문가 수준
+- `auto`: 자동 조정
+
+**응답**
+
+**성공 응답 (200 OK)**
+```json
+{
+  "status": "success",
+  "message": "사용자 레벨이 업데이트되었습니다.",
+  "level": "novice"
+}
+```
+
+**실패 응답 (400 Bad Request) - 레벨 누락**
+```json
+{
+  "error": "level은 필수입니다."
+}
+```
+
+**실패 응답 (400 Bad Request) - 유효하지 않은 레벨**
+```json
+{
+  "error": "유효하지 않은 level입니다. (허용값: novice, intermediate, expert, auto)"
+}
+```
+
+**실패 응답 (401 Unauthorized) - 미인증 사용자**
+```json
+{
+  "error": "로그인이 필요합니다."
+}
+```
+
+**예시**
+```bash
+# curl 사용 예시
+curl -X POST "http://localhost:8080/api/auth/setlevel?level=intermediate" \
+  -H "Cookie: SESSION=your-session-id"
+
+# JavaScript fetch 사용 예시
+fetch('/api/auth/setlevel?level=expert', {
+  method: 'POST',
+  credentials: 'include'
+})
+.then(response => response.json())
+.then(data => console.log(data));
 ```
 
 ---
