@@ -14,11 +14,11 @@ import com.apps.dku_capstone_1st.service.mainservice1.workflow.AnalysisStep;
  * 파일 업로드 처리 단계
  */
 @Component
-public class FileUploadStep implements AnalysisStep<MultipartFile, Void> {
+public class FileSaveStep implements AnalysisStep<MultipartFile, Void> {
     
     private final FileSaveService fileUploadService;
     
-    public FileUploadStep(FileSaveService fileUploadService) {
+    public FileSaveStep(FileSaveService fileUploadService) {
         this.fileUploadService = fileUploadService;
     }
     
