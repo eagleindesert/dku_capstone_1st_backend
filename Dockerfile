@@ -1,4 +1,4 @@
-FROM openjdk:17-alpine AS builder
+FROM eclipse-temurin:17-jdk-alpine AS builder
 
 WORKDIR /app
 
@@ -15,7 +15,7 @@ COPY src src
 RUN ./gradlew clean build -x test
 
 # 실행 단계
-FROM openjdk:17-alpine
+FROM eclipse-temurin:17-jre-alpine
 
 COPY --from=builder /app/build/libs/*-SNAPSHOT.war /dku_capstone_1st_backend.war
 

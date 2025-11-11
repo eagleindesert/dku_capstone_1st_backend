@@ -13,6 +13,7 @@ services:
     depends_on:
       - my-mongodb
       - redis-server
+      - postgresql-db
     networks:
       - app-network
 
@@ -67,10 +68,43 @@ services:
     networks:
       - app-network
 
+  postgresql-db:
+    image: postgres:16-alpine
+    container_name: postgresql-db
+    ports:
+      - "5432:5432"
+    env_file:
+      - ./env/.env
+    volumes:
+      - postgresql_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin
+    ports:
+      - "5050:80"  # pgAdmin 웹 콘솔 포트
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@admin.com
+      - PGADMIN_DEFAULT_PASSWORD=admin
+      - PGADMIN_CONFIG_SERVER_MODE=False
+      - PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED=False
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    restart: unless-stopped
+    depends_on:
+      - postgresql-db
+    networks:
+      - app-network
+
 volumes:
   mongodb_data:
   redis_data:
   h2_data:
+  postgresql_data:
+  pgadmin_data:
 
 networks:
   app-network:
