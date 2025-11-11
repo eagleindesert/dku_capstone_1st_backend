@@ -5,7 +5,7 @@ import java.util.Map;
 import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.apps.dku_capstone_1st.service.mainservice1.FileUploadService;
+import com.apps.dku_capstone_1st.service.mainservice1.FileSaveService;
 import com.apps.dku_capstone_1st.service.mainservice1.workflow.AnalysisContext;
 import com.apps.dku_capstone_1st.service.mainservice1.workflow.AnalysisException;
 import com.apps.dku_capstone_1st.service.mainservice1.workflow.AnalysisStep;
@@ -16,9 +16,9 @@ import com.apps.dku_capstone_1st.service.mainservice1.workflow.AnalysisStep;
 @Component
 public class FileUploadStep implements AnalysisStep<MultipartFile, Void> {
     
-    private final FileUploadService fileUploadService;
+    private final FileSaveService fileUploadService;
     
-    public FileUploadStep(FileUploadService fileUploadService) {
+    public FileUploadStep(FileSaveService fileUploadService) {
         this.fileUploadService = fileUploadService;
     }
     
