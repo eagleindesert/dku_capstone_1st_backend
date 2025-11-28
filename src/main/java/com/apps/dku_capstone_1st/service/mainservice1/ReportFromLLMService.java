@@ -21,6 +21,7 @@ import org.springframework.web.client.RestTemplate;
 import com.apps.dku_capstone_1st.model.User;
 import com.apps.dku_capstone_1st.model.reportfromVT.reportfromVTtoLLM.ReportFromVTToLLM;
 import com.apps.dku_capstone_1st.service.mock.MockLLMService;
+import com.fasterxml.jackson.databind.ObjectMapper; // 추가 임포트
 
 /**
  * 수정된 ReportFromLLMService - Mock 기능 추가
@@ -46,8 +47,13 @@ public class ReportFromLLMService {
 
     private RestTemplate restTemplate;
 
-    public ReportFromLLMService(RestTemplate restTemplate) {
+    // ObjectMapper를 DI로 주입
+    private final ObjectMapper objectMapper;
+
+    // 생성자에서 ObjectMapper 주입
+    public ReportFromLLMService(RestTemplate restTemplate, ObjectMapper objectMapper) {
         this.restTemplate = restTemplate;
+        this.objectMapper = objectMapper;
     }
 
     /**
@@ -59,8 +65,8 @@ public class ReportFromLLMService {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
             if (authentication != null && authentication.getPrincipal() instanceof User) {
                 User sessionUser = (User) authentication.getPrincipal();
-                
-                logger.info("✅ Redis 세션에서 사용자 level 조회 성공 - username: {}, level: {}", 
+
+                logger.info("✅ Redis 세션에서 사용자 level 조회 성공 - username: {}, level: {}",
                         sessionUser.getUsername(), sessionUser.getLevel());
                 return sessionUser.getLevel();
             }
@@ -97,7 +103,13 @@ public class ReportFromLLMService {
 
         MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
         body.add("file", new FileSystemResource(filePath)); // "file"은 서버에서 파일을 받는 파라미터 이름이어야 합니다.
-        body.add("json_string", reportFromVTToLLM); // JSON 문자열 추가
+        try {
+            String jsonString = objectMapper.writeValueAsString(reportFromVTToLLM); // 객체를 JSON 문자열로 변환
+            body.add("json_string", jsonString); // JSON 문자열 추가
+        } catch (Exception e) {
+            logger.error("JSON 변환 오류: {}", e.getMessage());
+            throw new RuntimeException("JSON 변환 실패");
+        }
         body.add("user_level", userLevel); // 사용자 level 추가
 
         HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, headers);
@@ -133,7 +145,13 @@ public class ReportFromLLMService {
         headers.setContentType(MediaType.MULTIPART_FORM_DATA);
 
         MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
-        body.add("json_string", reportFromVTToLLM); // JSON 문자열 추가
+        try {
+            String jsonString = objectMapper.writeValueAsString(reportFromVTToLLM); // 객체를 JSON 문자열로 변환
+            body.add("json_string", jsonString); // JSON 문자열 추가
+        } catch (Exception e) {
+            logger.error("JSON 변환 오류: {}", e.getMessage());
+            throw new RuntimeException("JSON 변환 실패");
+        }
         body.add("user_level", userLevel); // 사용자 level 추가
 
         HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, headers);

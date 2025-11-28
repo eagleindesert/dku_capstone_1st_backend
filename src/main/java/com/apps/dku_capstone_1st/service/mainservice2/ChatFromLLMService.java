@@ -25,11 +25,14 @@ public class ChatFromLLMService {
     private RestTemplate restTemplate;
     private ReportFromVTToLLMRepo reportFromVTToLLMRepo;
 
-    private final ObjectMapper objectMapper = new ObjectMapper();  // ObjectMapper 추가
+    // ObjectMapper를 DI로 주입 (Spring의 기본 Bean 사용)
+    private final ObjectMapper objectMapper;
 
-    public ChatFromLLMService(RestTemplate restTemplate, ReportFromVTToLLMRepo reportFromVTToLLMRepo) {
+    // 생성자에서 주입
+    public ChatFromLLMService(RestTemplate restTemplate, ReportFromVTToLLMRepo reportFromVTToLLMRepo, ObjectMapper objectMapper) {
         this.reportFromVTToLLMRepo = reportFromVTToLLMRepo;
         this.restTemplate = restTemplate;
+        this.objectMapper = objectMapper;  // DI 주입
     }
 
     /**
