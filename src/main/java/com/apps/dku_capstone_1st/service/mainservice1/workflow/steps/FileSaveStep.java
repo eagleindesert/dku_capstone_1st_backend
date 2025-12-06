@@ -5,7 +5,7 @@ import java.util.Map;
 import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.apps.dku_capstone_1st.service.mainservice1.FileUploadService;
+import com.apps.dku_capstone_1st.service.mainservice1.FileSaveService;
 import com.apps.dku_capstone_1st.service.mainservice1.workflow.AnalysisContext;
 import com.apps.dku_capstone_1st.service.mainservice1.workflow.AnalysisException;
 import com.apps.dku_capstone_1st.service.mainservice1.workflow.AnalysisStep;
@@ -14,11 +14,11 @@ import com.apps.dku_capstone_1st.service.mainservice1.workflow.AnalysisStep;
  * 파일 업로드 처리 단계
  */
 @Component
-public class FileUploadStep implements AnalysisStep<MultipartFile, Void> {
+public class FileSaveStep implements AnalysisStep<MultipartFile, Void> {
     
-    private final FileUploadService fileUploadService;
+    private final FileSaveService fileUploadService;
     
-    public FileUploadStep(FileUploadService fileUploadService) {
+    public FileSaveStep(FileSaveService fileUploadService) {
         this.fileUploadService = fileUploadService;
     }
     

@@ -56,7 +56,7 @@ public class MockLLMConfiguration {
         private final MockLLMService mockService;
         
         public ReportFromLLMServiceWrapper(ReportFromLLMService originalService, MockLLMService mockService) {
-            super(null); // RestTemplate은 Mock에서 사용하지 않음
+            super(null, null); // RestTemplate은 Mock에서 사용하지 않음
             this.originalService = originalService;
             this.mockService = mockService;
         }
@@ -80,7 +80,7 @@ public class MockLLMConfiguration {
         private final MockLLMService mockService;
         
         public ChatFromLLMServiceWrapper(ChatFromLLMService originalService, MockLLMService mockService) {
-            super(null, null); // RestTemplate과 Repository는 Mock에서 사용하지 않음  
+            super(null, null, null); // RestTemplate과 Repository는 Mock에서 사용하지 않음  
             this.originalService = originalService;
             this.mockService = mockService;
         }

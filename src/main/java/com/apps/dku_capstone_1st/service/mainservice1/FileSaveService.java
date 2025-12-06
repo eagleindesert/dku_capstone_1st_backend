@@ -18,12 +18,12 @@ import java.util.Map;
 import java.util.UUID;
 
 @Service
-public class FileUploadService {
+public class FileSaveService {
     @Value("${file.upload-dir}")
     private String uploadDir;
     private Path fileStoragePath;
 
-    public FileUploadService(
+    public FileSaveService(
             ReportSearchFromVTRepoService finalReportService, FileHashService fileHashService) {
     }
 
@@ -39,6 +39,12 @@ public class FileUploadService {
 
     public Map<String, String> storeFile(MultipartFile file) throws NoSuchAlgorithmException {
         try {
+            // 파일 크기 체크 (30MB = 30 * 1024 * 1024 bytes)
+            long maxFileSize = 30 * 1024 * 1024;
+            if (file.getSize() > maxFileSize) {
+                throw new IllegalArgumentException("파일 크기가 30MB를 초과합니다. 현재 파일 크기: " + (file.getSize() / 1024 / 1024) + "MB");
+            }
+
             Map<String, String> response = new HashMap<>();
 
             // apk 파일인지 체크

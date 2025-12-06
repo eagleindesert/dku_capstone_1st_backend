@@ -11,7 +11,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.apps.dku_capstone_1st.service.mainservice1.workflow.steps.FileUploadStep;
+import com.apps.dku_capstone_1st.service.mainservice1.workflow.steps.FileSaveStep;
 import com.apps.dku_capstone_1st.service.mainservice1.workflow.steps.HashCalculationStep;
 import com.apps.dku_capstone_1st.service.mainservice1.workflow.steps.LLMAnalysisStep;
 import com.apps.dku_capstone_1st.service.mainservice1.workflow.steps.ReportMergeStep;
@@ -26,7 +26,7 @@ public class FileAnalysisWorkflow {
 
     private static final Logger logger = LoggerFactory.getLogger(FileAnalysisWorkflow.class);
 
-    private final FileUploadStep fileUploadStep;
+    private final FileSaveStep fileUploadStep;
     private final HashCalculationStep hashCalculationStep;
     private final VirusTotalAnalysisStep virusTotalAnalysisStep;
     private final LLMAnalysisStep llmAnalysisStep;
@@ -34,7 +34,7 @@ public class FileAnalysisWorkflow {
     private final ReportChatIntegrationService reportChatIntegrationService;
 
     public FileAnalysisWorkflow(
-            FileUploadStep fileUploadStep,
+            FileSaveStep fileUploadStep,
             HashCalculationStep hashCalculationStep,
             VirusTotalAnalysisStep virusTotalAnalysisStep,
             LLMAnalysisStep llmAnalysisStep,
